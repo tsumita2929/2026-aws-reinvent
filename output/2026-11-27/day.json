@@ -1,0 +1,4 @@
+{
+  "headline": "Neptune Graph Sessions が登場、CloudWatch は PromQL クエリが追加料金なしに",
+  "summary": "ゼロまで縮小する **Neptune Graph Sessions** が登場。CloudWatch では AWS サービスのメトリクスを**追加料金なし**で PromQL クエリできるようになり、Timestream for InfluxDB 3 はクラスターの役割ごとにサイズを変えられるようになった。"
+}

@@ -1,0 +1,4 @@
+{
+  "headline": "開幕初日はこれまでに 1 件。Interconnect - last mile が AT&T 経由で一般提供",
+  "summary": "拠点から AWS への閉域接続 **AWS Interconnect - last mile** が、Lumen に続き **AT&T** 経由でも一般提供に。99.99% の可用性 SLA、離れた 2 拠点・4 本の冗長リンクと MACsec 暗号化が既定で、帯域は **1〜100 Gbps** で変えられる。提供はバージニア北部メトロから。"
+}
