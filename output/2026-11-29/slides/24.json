@@ -29,14 +29,14 @@
         "id": "admin",
         "icon": "user",
         "label": "管理者",
-        "col": 2,
+        "col": 1,
         "row": 1
       },
       {
         "id": "conn",
         "box": true,
         "label": "ツールの設定\nアクションの承認",
-        "col": 3,
+        "col": 2,
         "row": 1,
         "badge": "NEW"
       },
@@ -57,16 +57,16 @@
       {
         "id": "core",
         "box": true,
-        "label": "認証・ルーティング\n・ツール実行",
+        "label": "認証・ルーティング・\nツール実行",
         "col": 3,
         "row": 2
       },
       {
         "id": "tools",
         "box": true,
-        "label": "GitHub・Stripe\n・MCP など",
+        "label": "GitHub・Stripe・\nMCP など",
         "col": 4,
-        "row": 2
+        "row": 1
       }
     ],
     "edges": [
@@ -85,7 +85,8 @@
         "from": "conn",
         "to": "core",
         "dashed": true,
-        "label": "承認範囲"
+        "label": "承認範囲",
+        "route": "hv"
       },
       {
         "from": "harness",
@@ -94,7 +95,8 @@
       {
         "from": "core",
         "to": "tools",
-        "accent": true
+        "accent": true,
+        "route": "hv"
       }
     ],
     "caption": "承認済みのツールセットは呼び出しのたびに AgentCore が強制する"

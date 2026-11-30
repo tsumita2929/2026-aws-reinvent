@@ -2,6 +2,7 @@
   "service": "Amazon CloudWatch",
   "icon": "cloudwatch",
   "kind": "プレビュー",
+  "pick": true,
   "title": "CloudWatch が閾値なしで異常を先回りして検出",
   "lead": "新機能 **observations** がサービスと AI エージェントの「平常」を学習し、関連する異常をまとめて**影響範囲の大きい順**に示す。",
   "points": [

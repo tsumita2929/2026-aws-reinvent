@@ -2,6 +2,7 @@
   "service": "AWS Glue",
   "icon": "glue",
   "kind": "一般提供",
+  "pick": true,
   "title": "AWS Glue 6.1 で Spark ジョブが最大 40% 低コストに",
   "lead": "Glue 6.0（既定の x86 ワーカー）比で**最大 35% 高速・最大 40% 低コスト**。ジョブのロジックは変更不要で、リネージとシステムテーブルも組み込み。",
   "points": [
