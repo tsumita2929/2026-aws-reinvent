@@ -2,6 +2,7 @@
   "service": "AWS IAM",
   "icon": "iam",
   "kind": "プレビュー",
+  "pick": true,
   "title": "IAM Credential Broker で外部システムの認証を一元化",
   "lead": "Snowflake・Salesforce・Azure などへの **OAuth トークンと API キー**を 1 組の API で提供。アプリごとに認証処理を作り直さずに済む。",
   "points": [

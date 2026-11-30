@@ -415,6 +415,12 @@ svg.diagram text.num { font-family: var(--f-num); }
 .cv-picks img, .cv-picks .noicon { width: 50px; height: 50px; flex: none; }
 .cv-picks .pk-t { font-size: 25px; font-weight: 700; line-height: 1.35; display: -webkit-box;
   -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* 注目が 5 件のときは 1 件ずつを詰めて、4 件のときと同じ高さに収める */
+.cv-picks.many { gap: 10px; }
+.cv-picks.many a { padding-top: 6px; padding-bottom: 6px; }
+.cv-picks.many .pk-no { margin: -6px 0; width: 66px; font-size: 36px; }
+.cv-picks.many img, .cv-picks.many .noicon { width: 42px; height: 42px; }
+.cv-picks.many .pk-t { font-size: 22px; }
 
 /* ---------- 目次 ---------- */
 .agenda .title { margin-top: 0; display: flex; align-items: baseline; gap: 22px; }
