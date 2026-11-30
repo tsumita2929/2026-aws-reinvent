@@ -1,0 +1,113 @@
+{
+  "service": "Amazon Bedrock AgentCore",
+  "icon": "agentcore",
+  "kind": "プレビュー",
+  "title": "AgentCore harness に外部ツールをコンソールから接続",
+  "lead": "管理者がツールを**一度設定してアクションを承認**すれば、開発者は**認証情報や Gateway を扱わずに**エージェントへ付けられる。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "これまでは複雑な gateway の構成を、ワークフローの中で直接管理する必要があった。"
+    },
+    {
+      "head": "接続先",
+      "text": "AWS が保守するカタログ（GitHub、Atlassian、Stripe、PagerDuty、Linear、Zapier など）か、互換性のある公開 MCP エンドポイント。"
+    },
+    {
+      "head": "注意",
+      "text": "プライベート VPC のターゲットや gateway の直接制御が必要なら、引き続き AgentCore gateway を使う。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "admin",
+        "icon": "user",
+        "label": "管理者",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "id": "conn",
+        "box": true,
+        "label": "ツールの設定\nアクションの承認",
+        "col": 3,
+        "row": 1,
+        "badge": "NEW"
+      },
+      {
+        "id": "dev",
+        "icon": "user",
+        "label": "開発者",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "id": "harness",
+        "icon": "agentcore",
+        "label": "AgentCore\nharness",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "id": "core",
+        "box": true,
+        "label": "認証・ルーティング\n・ツール実行",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "id": "tools",
+        "box": true,
+        "label": "GitHub・Stripe\n・MCP など",
+        "col": 4,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "admin",
+        "to": "conn",
+        "step": 1
+      },
+      {
+        "from": "dev",
+        "to": "harness",
+        "step": 2,
+        "label": "アタッチ"
+      },
+      {
+        "from": "conn",
+        "to": "core",
+        "dashed": true,
+        "label": "承認範囲"
+      },
+      {
+        "from": "harness",
+        "to": "core"
+      },
+      {
+        "from": "core",
+        "to": "tools",
+        "accent": true
+      }
+    ],
+    "caption": "承認済みのツールセットは呼び出しのたびに AgentCore が強制する"
+  },
+  "facts": [
+    {
+      "label": "提供状況",
+      "value": "パブリックプレビュー"
+    },
+    {
+      "label": "リージョン",
+      "value": "AgentCore ドキュメント記載のリージョン"
+    }
+  ],
+  "note": "対応リージョンは原文ではリンク先の一覧参照のみ。具体名は書かない。"
+}

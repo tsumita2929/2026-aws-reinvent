@@ -1,0 +1,51 @@
+{
+  "service": "Multicloud Placement Advisor (MPA)",
+  "icon": null,
+  "category": "Multicloud-and-Hybrid",
+  "kind": "OSS 公開",
+  "title": "ワークロードの置き場所を根拠付きで採点する OSS が登場",
+  "lead": "どのクラウドに置くかを、惰性やベンダーとの関係・社内政治ではなく、**再現性があり説明できる数値**で判断する。",
+  "points": [
+    {
+      "head": "5 つのリスク",
+      "text": "判断の偏り、ロックインと移植性、財務、集中、コンプライアンス・規制の 5 つの判断リスクを扱う。"
+    },
+    {
+      "head": "AI の補助",
+      "text": "**Amazon Bedrock** のモデルが質問への回答を補助。推論・入力・計算はすべて監査可能で、簡単な Q&A 用の AI チャットもある。"
+    },
+    {
+      "head": "使うには",
+      "text": "**Apache 2.0** で GitHub に公開。clone して自分で評価するか、AWS のアカウントチームにウォークスルーを頼める。"
+    }
+  ],
+  "visual": {
+    "type": "steps",
+    "title": "3 層のフレームワーク",
+    "items": [
+      {
+        "title": "優先度に重みを付ける",
+        "text": "戦略上の観点ごとに、自社の重みを設定"
+      },
+      {
+        "title": "ワークロードについて答える",
+        "text": "技術的な移植性と組織の体制に関する質問。Bedrock が回答を補助"
+      },
+      {
+        "title": "根拠のあるスコアを得る",
+        "text": "多属性効用理論で算出し、カイ二乗検定で有意性を検証"
+      }
+    ]
+  },
+  "facts": [
+    {
+      "label": "ライセンス",
+      "value": "Apache 2.0"
+    },
+    {
+      "label": "入手先",
+      "value": "GitHub（awslabs）"
+    }
+  ],
+  "note": "料金・リージョンの記載なし（OSS ツール）。Bedrock 利用時の費用についても記載なし。リポジトリ: github.com/awslabs/multicloud-workload-placement-advisor"
+}

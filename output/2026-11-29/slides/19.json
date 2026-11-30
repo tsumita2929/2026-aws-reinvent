@@ -1,0 +1,100 @@
+{
+  "service": "Amazon EMR",
+  "icon": "emr",
+  "kind": "新機能",
+  "title": "Amazon EMR の利用状況をシステムテーブルで SQL 分析",
+  "lead": "EC2・EKS・Serverless 上の Spark ジョブとセッションの利用データが、**数分以内**に S3 Tables の**読み取り専用 Iceberg テーブル**へ集まる。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "これまで利用データはクラスターやアプリごとにコンソール・API・ログで確認。全 EMR 環境の分を**1 か所**で検索・集計・結合できる。"
+    },
+    {
+      "head": "うれしい点",
+      "text": "`job_runs`・`job_lifecycle` で失敗や長時間のジョブを特定し、vCPU・メモリをアプリやプリンシパル別に集計。独自 ETL は不要。"
+    },
+    {
+      "head": "対象と条件",
+      "text": "**EMR 8.2 以降**の Spark ワークロード。スキーマ・パーティション・コンパクションは AWS が管理。コンソールか API で有効化。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      3,
+      3
+    ],
+    "nodes": [
+      {
+        "id": "emr",
+        "icon": "emr",
+        "label": "Amazon EMR\nの Spark ジョブ",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "id": "st",
+        "icon": "s3 tables",
+        "label": "システムテーブル\n(S3 Tables)",
+        "col": 2,
+        "row": 2,
+        "badge": "NEW"
+      },
+      {
+        "id": "athena",
+        "icon": "athena",
+        "label": "Amazon Athena",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "id": "redshift",
+        "icon": "redshift",
+        "label": "Amazon Redshift",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "id": "duck",
+        "box": true,
+        "label": "DuckDB など\n対応エンジン",
+        "col": 3,
+        "row": 3
+      }
+    ],
+    "edges": [
+      {
+        "from": "emr",
+        "to": "st",
+        "accent": true,
+        "label": "自動収集"
+      },
+      {
+        "from": "st",
+        "to": "athena",
+        "route": "vh"
+      },
+      {
+        "from": "st",
+        "to": "redshift",
+        "label": "SQL"
+      },
+      {
+        "from": "st",
+        "to": "duck",
+        "route": "vh"
+      }
+    ],
+    "caption": "オープンな Apache Iceberg 形式なので EMR 自身からもクエリできる"
+  },
+  "facts": [
+    {
+      "label": "リージョン",
+      "value": "バージニア北部・オハイオ・東京"
+    },
+    {
+      "label": "対象",
+      "value": "Amazon EMR 8.2 以降の Spark"
+    }
+  ]
+}

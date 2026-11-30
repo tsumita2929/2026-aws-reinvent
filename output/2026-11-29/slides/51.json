@@ -1,0 +1,111 @@
+{
+  "service": "AWS Quick",
+  "icon": null,
+  "category": "Business-Applications",
+  "kind": "プレビュー",
+  "title": "AWS Quick が仕事の変化を拾い、先回りでフォローアップ",
+  "lead": "見逃した会議や参加していないスレッドの変化も、**プロンプトなし**で拾い、**あなたのやり方で**フォローアップを準備する。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "質問への回答や Feed での更新集約に加え、メール・会議・チャット・ドキュメント・ダッシュボード・ニュースから重要な変化を見つける。"
+    },
+    {
+      "head": "緊急度で仕分け",
+      "text": "例: 新しい価格が出たら、約束した提案書を修正し、急ぎならスマホに通知。急がないものは Quick や Feed で待つ。"
+    },
+    {
+      "head": "安心な点",
+      "text": "利用者の設定は不要で、既存の権限の範囲で動く。出典を示し、**承認なしには何も送らない**。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "mail",
+        "icon": "email",
+        "label": "メール・会議\nチャット",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "doc",
+        "icon": "document",
+        "label": "ドキュメント・\nダッシュボード等",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "id": "quick",
+        "box": true,
+        "label": "AWS Quick\n変化を検出",
+        "col": 2,
+        "row": 1.5,
+        "badge": "NEW"
+      },
+      {
+        "id": "draft",
+        "box": true,
+        "label": "フォローアップ\nを準備",
+        "col": 3,
+        "row": 1.5
+      },
+      {
+        "id": "phone",
+        "icon": "mobile",
+        "label": "急ぎは\nスマホに通知",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "feed",
+        "box": true,
+        "label": "急がないものは\nQuick / Feed",
+        "col": 4,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "mail",
+        "to": "quick"
+      },
+      {
+        "from": "doc",
+        "to": "quick"
+      },
+      {
+        "from": "quick",
+        "to": "draft",
+        "accent": true
+      },
+      {
+        "from": "draft",
+        "to": "phone",
+        "route": "vh"
+      },
+      {
+        "from": "draft",
+        "to": "feed",
+        "route": "vh"
+      }
+    ],
+    "caption": "プロジェクトや優先度など、Quick が既に知っていることを起点に判断する"
+  },
+  "facts": [
+    {
+      "label": "提供状況",
+      "value": "プレビュー（管理者が申し込み）"
+    },
+    {
+      "label": "リージョン",
+      "value": "AWS Quick が使える全リージョン"
+    }
+  ],
+  "note": "AWS Quick の公式アイコンがパッケージに無い（Amazon Quick Suite はあるが同一サービスかを原文で確認できない）ため icon: null と box にした"
+}

@@ -1,0 +1,133 @@
+{
+  "service": "AWS Payments Manager",
+  "icon": null,
+  "category": "Cloud-Financial-Management",
+  "kind": "新サービス",
+  "title": "AWS Payments Manager が支払いの不一致を自動で検出",
+  "lead": "財務部門向けの **Microsoft Teams アプリ**。調達ポータルの記録と AWS の売掛金記録を**1 画面で突き合わせ**、不一致を自動で示す。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "これまでは SAP Ariba や Coupa の記録を表計算とメールで手作業で照合。見落としが延滞料やアカウント制限につながっていた。"
+    },
+    {
+      "head": "うれしい点",
+      "text": "全支払いアカウントの課題を 1 つの一覧に。調達ポータルと AWS 両方の期日から出すスコアで、遅れの原因が支払いか請求書の到着かを見分けられる。"
+    },
+    {
+      "head": "対象と条件",
+      "text": "**追加料金なし**。連携先は SAP Ariba と Coupa。Zip・Tradeshift・iNotas・Taulia は 2027 年に対応予定。"
+    }
+  ],
+  "visual": {
+    "type": "compare",
+    "left": {
+      "label": "これまで：手作業で照合",
+      "diagram": {
+        "grid": [
+          3,
+          1
+        ],
+        "nodes": [
+          {
+            "id": "p",
+            "box": true,
+            "label": "調達\nポータル",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "u",
+            "icon": "user",
+            "label": "経理担当",
+            "col": 2,
+            "row": 1
+          },
+          {
+            "id": "a",
+            "box": true,
+            "label": "AWS の\n売掛金記録",
+            "col": 3,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "p",
+            "to": "u",
+            "dashed": true
+          },
+          {
+            "from": "a",
+            "to": "u",
+            "dashed": true
+          }
+        ]
+      },
+      "items": [
+        "表計算とメールで突き合わせ",
+        "見落とすと延滞料が発生",
+        "アカウント制限のリスク"
+      ]
+    },
+    "right": {
+      "label": "これから：Teams で一元表示",
+      "diagram": {
+        "grid": [
+          3,
+          1
+        ],
+        "nodes": [
+          {
+            "id": "p",
+            "box": true,
+            "label": "調達\nポータル",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "m",
+            "icon": "generic-application",
+            "label": "Payments\nManager",
+            "col": 2,
+            "row": 1,
+            "highlight": true
+          },
+          {
+            "id": "a",
+            "box": true,
+            "label": "AWS の\n売掛金記録",
+            "col": 3,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "p",
+            "to": "m"
+          },
+          {
+            "from": "a",
+            "to": "m"
+          }
+        ]
+      },
+      "items": [
+        "ERP と AWS の記録を 1 画面に",
+        "不一致を自動で指摘",
+        "今すぐ対応すべきものを把握"
+      ]
+    },
+    "caption": "AWS が開発・運用し新たなベンダーを挟まないので、支払いデータの閲覧者を自社で管理できる"
+  },
+  "facts": [
+    {
+      "label": "料金",
+      "value": "追加料金なし"
+    },
+    {
+      "label": "提供形態",
+      "value": "Microsoft Teams アプリ"
+    }
+  ]
+}

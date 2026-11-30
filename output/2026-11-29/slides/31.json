@@ -1,0 +1,94 @@
+{
+  "service": "Amazon S3 Tables",
+  "icon": "s3",
+  "kind": "新機能",
+  "title": "S3 Tables に行を直接書き込める PutRows API",
+  "lead": "1 回の API 呼び出しで Iceberg テーブルへ行を書き込める。\n自前でストリーミング取り込みを組むより**コストを最大 80% 削減**。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "これまではマイクロバッチ用のコンピュート、小さなファイルのコンパクション、形式変換を自前で用意していた。今後は S3 Tables が受け持つ。"
+    },
+    {
+      "head": "書き込み方",
+      "text": "JSON か Avro OCF で送る。複数のプロデューサーが同じテーブルに同時に書いても調整は不要。スキーマ検証・Parquet 化・コンパクションは自動。"
+    },
+    {
+      "head": "使うには",
+      "text": "AWS CLI / AWS SDK / S3 Tables API から。データは Athena・Redshift・Spark・DuckDB など Iceberg 対応エンジンでクエリできる。"
+    }
+  ],
+  "visual": [
+    {
+      "type": "metrics",
+      "items": [
+        {
+          "value": "最大80%",
+          "label": "コスト削減",
+          "note": "ほぼリアルタイムが必要な処理で、自前の取り込み比"
+        },
+        {
+          "value": "約1分",
+          "label": "クエリできるまで",
+          "note": "PutRows が受け付けてから"
+        }
+      ]
+    },
+    {
+      "type": "architecture",
+      "grid": [
+        3,
+        1
+      ],
+      "nodes": [
+        {
+          "id": "p",
+          "icon": "generic-application",
+          "label": "アプリ・デバイス\n・サービス",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "t",
+          "icon": "amazon-simple-storage-service-s3-tables",
+          "label": "Amazon S3 Tables\n(Iceberg)",
+          "col": 2,
+          "row": 1,
+          "highlight": true
+        },
+        {
+          "id": "e",
+          "box": true,
+          "label": "Iceberg 対応\nエンジン",
+          "col": 3,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "p",
+          "to": "t",
+          "label": "PutRows",
+          "accent": true
+        },
+        {
+          "from": "e",
+          "to": "t",
+          "label": "クエリ"
+        }
+      ],
+      "caption": "Athena・Redshift・Spark・DuckDB などでクリックストリームやログをほぼリアルタイムに分析"
+    }
+  ],
+  "facts": [
+    {
+      "label": "形式",
+      "value": "JSON / Avro OCF"
+    },
+    {
+      "label": "リージョン",
+      "value": "提供リージョンは PutRows のドキュメント参照"
+    }
+  ],
+  "note": "提供リージョンと料金は原文に記載なし（ドキュメント・料金ページへのリンクのみ）。"
+}

@@ -1,0 +1,106 @@
+{
+  "service": "Amazon S3 Tables（システムテーブル）",
+  "icon": "amazon-simple-storage-service-s3-tables",
+  "category": "Analytics",
+  "kind": "機能強化",
+  "title": "システムテーブルが 20 サービス・100 超に拡大",
+  "lead": "20 の AWS サービスのメタデータを、**100 以上の Apache Iceberg テーブル**として自分のアカウントの S3 Tables に公開。最新の状態に保たれる。",
+  "points": [
+    {
+      "head": "2 種類のテーブル",
+      "text": "リソーステーブルは DB クラスターやストリーム、バケットなどの設定一覧。オペレーションテーブルはクエリやジョブ実行などの履歴。"
+    },
+    {
+      "head": "うれしい点",
+      "text": "サービスをまたいで結合できる。例: Athena のクエリに **90 日間**読まれていない AWS Glue テーブルを一覧する。"
+    },
+    {
+      "head": "分析の可視化",
+      "text": "EMR と Glue にジョブ / セッション履歴が追加。SageMaker Unified Studio で、遅くなったクエリや失敗したジョブを**可視化**できる。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      3,
+      3
+    ],
+    "nodes": [
+      {
+        "id": "src",
+        "box": true,
+        "label": "20 の\nAWS サービス",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "id": "s3t",
+        "icon": "amazon-simple-storage-service-s3-tables",
+        "label": "S3 Tables\n(システムテーブル)",
+        "col": 2,
+        "row": 2,
+        "badge": "100+"
+      },
+      {
+        "id": "athena",
+        "icon": "athena",
+        "label": "Amazon\nAthena",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "id": "redshift",
+        "icon": "redshift",
+        "label": "Amazon\nRedshift",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "id": "other",
+        "box": true,
+        "label": "Iceberg 対応\nエンジン",
+        "col": 3,
+        "row": 3
+      }
+    ],
+    "edges": [
+      {
+        "from": "src",
+        "to": "s3t",
+        "label": "公開",
+        "accent": true
+      },
+      {
+        "from": "athena",
+        "to": "s3t",
+        "route": "hv",
+        "label": "クエリ"
+      },
+      {
+        "from": "redshift",
+        "to": "s3t"
+      },
+      {
+        "from": "other",
+        "to": "s3t",
+        "route": "hv"
+      }
+    ],
+    "caption": "Kiro などのエージェントからも AWS Agent Toolkit のスキルでクエリできる"
+  },
+  "facts": [
+    {
+      "label": "EMR テーブル",
+      "value": "バージニア北部・オハイオ・東京"
+    },
+    {
+      "label": "Glue テーブル",
+      "value": "オハイオ"
+    },
+    {
+      "label": "可視化",
+      "value": "SageMaker Unified Studio の全リージョン"
+    }
+  ],
+  "note": "その他のシステムテーブルのリージョンは「サービスごとに異なる」とだけ書かれている。20 サービスの一覧は原文に無い。"
+}

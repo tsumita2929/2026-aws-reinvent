@@ -1,0 +1,107 @@
+{
+  "service": "Amazon S3 Storage Lens",
+  "icon": "s3",
+  "kind": "機能強化",
+  "title": "S3 Storage Lens が S3 Tables のメトリクスに対応",
+  "lead": "Iceberg テーブルの**ストレージ構成と増加**を、**自前の分析基盤なし**で追える。個々のテーブルから組織全体まで、どの単位でも見られる。",
+  "points": [
+    {
+      "head": "これまで",
+      "text": "テーブルのメタデータを走査し、バケットやアカウントをまたいで集計するパイプラインを自分で作って運用する必要があった。"
+    },
+    {
+      "head": "無料のメトリクス",
+      "text": "Storage Lens のダッシュボードで、テーブルのストレージレイアウトと増加を追い、手当てが必要なテーブルを見つける。"
+    },
+    {
+      "head": "advanced tier",
+      "text": "任意の advanced tier では、**メタデータの肥大化**・偏ったパーティション・メンテナンス無効のテーブルなども特定できる。"
+    }
+  ],
+  "visual": {
+    "type": "compare",
+    "left": {
+      "label": "これまで：自前で集計",
+      "diagram": {
+        "grid": [
+          2,
+          1
+        ],
+        "nodes": [
+          {
+            "id": "t",
+            "icon": "amazon-simple-storage-service-s3-tables",
+            "label": "S3 Tables",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "p",
+            "box": true,
+            "label": "自作の集計\nパイプライン",
+            "col": 2,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "t",
+            "to": "p"
+          }
+        ]
+      },
+      "items": [
+        "メタデータを走査する仕組み",
+        "アカウント横断の集計も自作"
+      ]
+    },
+    "right": {
+      "label": "これから：Storage Lens で見る",
+      "diagram": {
+        "grid": [
+          2,
+          1
+        ],
+        "nodes": [
+          {
+            "id": "t",
+            "icon": "amazon-simple-storage-service-s3-tables",
+            "label": "S3 Tables",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "l",
+            "icon": "amazon-simple-storage-service-s3-storage-lens",
+            "label": "S3 Storage\nLens",
+            "col": 2,
+            "row": 1,
+            "highlight": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "t",
+            "to": "l",
+            "accent": true
+          }
+        ]
+      },
+      "items": [
+        "レイアウトと増加は無料で表示",
+        "詳しい診断は advanced tier"
+      ]
+    }
+  },
+  "facts": [
+    {
+      "label": "リージョン",
+      "value": "GovCloud (US)・中国を除く全リージョン"
+    },
+    {
+      "label": "料金",
+      "value": "ダッシュボードの基本メトリクスは無料"
+    }
+  ],
+  "note": "advanced tier の料金は原文に記載なし。"
+}

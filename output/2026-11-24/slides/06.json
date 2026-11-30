@@ -1,0 +1,100 @@
+{
+  "service": "Amazon Bedrock",
+  "icon": "bedrock",
+  "kind": "機能強化",
+  "title": "AWS GovCloud (US) の bedrock-runtime で\nDaybreak Red が利用可能に",
+  "lead": "OpenAI のサイバーセキュリティ特化モデル **Daybreak Red: GPT-5.6 Cyber** を、**US Gov Geo のクロスリージョン推論（CRIS）**プロファイル経由で呼び出せる。",
+  "points": [
+    {
+      "head": "このモデルとは",
+      "text": "脆弱性調査・エクスプロイト再現・緩和策の開発など、**認可されたタスク**向け。拒否のしきい値を下げ、本人確認・監視・アクセス制御を強化。"
+    },
+    {
+      "head": "データの扱い",
+      "text": "推論データはモデルの学習に使われない。OpenAI とのデータ共有へのオプトインも不要。"
+    },
+    {
+      "head": "使うには",
+      "text": "OpenAI の **Daybreak access** に登録が必要。承認後、アカウントチームと AWS でのアクセスを申請する。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      1
+    ],
+    "groups": [
+      {
+        "kind": "region",
+        "label": "AWS GovCloud (US)",
+        "cells": [
+          2,
+          1,
+          4,
+          1
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "app",
+        "icon": "generic-application",
+        "label": "適格な\n利用者のアプリ",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "rt",
+        "icon": "bedrock",
+        "label": "Amazon Bedrock\nbedrock-runtime",
+        "col": 2,
+        "row": 1,
+        "badge": "NEW"
+      },
+      {
+        "id": "cris",
+        "box": true,
+        "label": "US Gov Geo\nCRIS プロファイル",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "id": "model",
+        "box": true,
+        "label": "Daybreak Red:\nGPT-5.6 Cyber",
+        "col": 4,
+        "row": 1
+      }
+    ],
+    "edges": [
+      {
+        "from": "app",
+        "to": "rt",
+        "label": "推論",
+        "accent": true,
+        "dx": -18
+      },
+      {
+        "from": "rt",
+        "to": "cris"
+      },
+      {
+        "from": "cris",
+        "to": "model"
+      }
+    ],
+    "caption": "利用には OpenAI の Daybreak access への登録と、AWS でのアクセス申請が必要"
+  },
+  "facts": [
+    {
+      "label": "リージョン",
+      "value": "AWS GovCloud (US)"
+    },
+    {
+      "label": "対象",
+      "value": "適格な顧客（登録・承認制）"
+    }
+  ],
+  "note": "bedrock-mantle エンドポイントでの提供リージョンは原文では『ドキュメント参照』のみで記載なし。料金の記載なし。"
+}

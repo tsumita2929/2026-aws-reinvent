@@ -1,0 +1,29 @@
+{
+  "service": "Amazon RDS for SQL Server",
+  "icon": "rds",
+  "kind": "機能強化",
+  "title": "1 インスタンスあたりの DB 数上限が 100 から 500 に",
+  "lead": "1 つの DB インスタンスに置けるデータベースが**最大 500**に。SaaS やマルチテナントで、DB を**少ないインスタンスに集約**できる。",
+  "points": [
+    {"head": "何が変わった", "text": "これまでは上限 100。多くの DB を持つ環境では、複数の DB インスタンスに分散させる必要があった。"},
+    {"head": "うれしい点", "text": "集約すると監視・パッチ適用の対象が減り、**ライセンスとインフラの費用**も下がる。"},
+    {"head": "対象と条件", "text": "**4 vCPU 以上**（xlarge 以上、バースト可能クラスを除く）。RDS が対応する全 SQL Server バージョンで使える。"}
+  ],
+  "visual": [
+    {"type": "metrics", "items": [
+      {"value": "500", "label": "1 インスタンスの DB 数上限", "note": "従来は 100"},
+      {"value": "4 vCPU", "label": "以上のインスタンスが対象", "note": "バースト可能クラスを除く"}
+    ]},
+    {"type": "table", "head": ["デプロイ", "上限 500 の対象エディション"], "highlight_col": 1,
+     "rows": [
+       ["Single-AZ", "Enterprise・Standard（各 Developer を含む）・Web"],
+       ["Multi-AZ", "Enterprise・Enterprise Developer（Always On AG）・Web"],
+       ["従来の上限のまま", "Database Mirroring の Multi-AZ、Standard の Multi-AZ"]
+     ]}
+  ],
+  "facts": [
+    {"label": "リージョン", "value": "RDS for SQL Server の全リージョン"},
+    {"label": "対象", "value": "4 vCPU 以上（xlarge 以上）"}
+  ],
+  "note": "有効化の手順（自動か設定変更か）は原文に記載なし。Multi-AZ の『using Always On Availability Groups』が Web にもかかるかは原文から読み切れないため、Enterprise / Enterprise Developer の後ろに付けた。"
+}

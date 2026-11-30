@@ -1,0 +1,89 @@
+{
+  "service": "Amazon CloudWatch",
+  "icon": "cloudwatch",
+  "kind": "プレビュー",
+  "title": "CloudWatch で関数単位のプロファイリングが可能に",
+  "lead": "**OpenTelemetry ネイティブ**の「profiles」が登場。**CPU とメモリを多く使う関数**を突き止め、実行中のアプリのボトルネックを探せる。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "コストの高い関数を見つけてフレームグラフで表示。OTel 属性で絞り込み、**2 つの期間を比較**してデプロイによる性能劣化も確かめられる。"
+    },
+    {
+      "head": "AI エージェント",
+      "text": "Omni では自然言語の質問にエージェントがプロファイルを読んで回答。コーディングエージェントは本番の計測値をもとに最適化できる。"
+    },
+    {
+      "head": "使うには",
+      "text": "OpenTelemetry 互換の任意のプロファイラでアプリを計装する。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      3,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "app",
+        "icon": "generic-application",
+        "label": "アプリ\n(OTel プロファイラ)",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "cw",
+        "icon": "cloudwatch",
+        "label": "CloudWatch\nprofiles",
+        "col": 2,
+        "row": 1,
+        "highlight": true
+      },
+      {
+        "id": "dev",
+        "icon": "user",
+        "label": "開発者",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "id": "agent",
+        "box": true,
+        "label": "コーディング\nエージェント",
+        "col": 3,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "app",
+        "to": "cw",
+        "label": "送信",
+        "accent": true
+      },
+      {
+        "from": "cw",
+        "to": "dev",
+        "label": "比較・分析"
+      },
+      {
+        "from": "cw",
+        "to": "agent",
+        "route": "vh",
+        "label": "計測値"
+      }
+    ],
+    "caption": "フレームグラフで、どの関数が CPU とメモリを多く使っているかが分かる"
+  },
+  "facts": [
+    {
+      "label": "料金",
+      "value": "プレビュー期間中は追加料金なし"
+    },
+    {
+      "label": "リージョン",
+      "value": "全商用リージョン（テルアビブ・バーレーン・UAE を除く）"
+    }
+  ]
+}

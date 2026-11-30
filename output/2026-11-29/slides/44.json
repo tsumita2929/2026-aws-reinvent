@@ -1,0 +1,80 @@
+{
+  "service": "Amazon OpenSearch Service",
+  "icon": "opensearch",
+  "kind": "機能強化",
+  "title": "OpenSearch Service が 1 兆規模のベクトル検索に対応",
+  "lead": "1 つのドメインで**兆規模のベクトル**を保存・検索できる。コスト最適化ベクトルストレージなら、既定設定よりベクトルあたり **40 倍以上安く**運用できる。",
+  "points": [
+    {
+      "head": "うれしい点",
+      "text": "エージェントの会話やツール結果でベクトルは数千億規模へ。コストのためにデータを消さず、**コーパス全体**を検索できる。"
+    },
+    {
+      "head": "仕組み",
+      "text": "よく検索されるデータはホット層に置き、残りは低コストのストレージ上で検索・書き込みを続けられる。"
+    },
+    {
+      "head": "使うには",
+      "text": "OpenSearch 3.9 で **OI2 インスタンス**のドメインを作成する。"
+    }
+  ],
+  "visual": [
+    {
+      "type": "metrics",
+      "items": [
+        {
+          "value": "25ms未満",
+          "label": "p90 レイテンシー",
+          "note": "ホットデータ"
+        },
+        {
+          "value": "90%超",
+          "label": "リコール"
+        },
+        {
+          "value": "40倍以上",
+          "label": "ベクトルあたりの低コスト",
+          "note": "既定設定比"
+        }
+      ]
+    },
+    {
+      "type": "tiles",
+      "cols": 3,
+      "title": "コスト最適化ベクトルストレージの中身",
+      "items": [
+        {
+          "label": "half_float",
+          "note": "32-bit float の半分の容量"
+        },
+        {
+          "label": "OI2 ウォームノード",
+          "note": "キャッシュの 5 倍のデータ"
+        },
+        {
+          "label": "1-bit コード＋再スコア",
+          "note": "リコールを高く保つ"
+        },
+        {
+          "label": "メモリ最適化検索",
+          "note": "使う部分だけ読み込む"
+        },
+        {
+          "label": "GPU でインデックス構築",
+          "note": "取り込みを高速化"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "label": "バージョン",
+      "value": "OpenSearch 3.9 以降"
+    },
+    {
+      "label": "リージョン",
+      "value": "コスト最適化ストレージは 12 リージョン（東京を含む）"
+    }
+  ],
+  "note": "リージョン 12 か所はコスト最適化ベクトルストレージの対応リージョン（N. Virginia, Ohio, Oregon, Canada Central, Frankfurt, Ireland, London, Spain, Mumbai, Singapore, Sydney, Tokyo）。料金の具体額は原文になし。"
+}

@@ -1,0 +1,29 @@
+{
+  "service": "Amazon EC2",
+  "icon": "ec2",
+  "kind": "新機能",
+  "title": "EC2 に最大 48TB メモリの U8inh インスタンスが登場",
+  "lead": "EC2 で**最もメモリが多い**インスタンス。**最大 2,064 vCPU・48TB** で、最大規模の SAP HANA インメモリ DB 向けに作られた。",
+  "points": [
+    {"head": "何が変わった", "text": "HPE Compute Scale-Up Server 3250 が基盤。Intel Xeon 6（Granite Rapids）と第 6 世代 AWS Nitro System を搭載。"},
+    {"head": "U7inh との比較", "text": "U7inh-32TB 比で EBS IOPS が **43% 増**。aSAPS は U7inh 比で 20% 高い。複数ノード構成を 1 台に集約できる。"},
+    {"head": "使うには", "text": "AWS のアカウントチームに問い合わせる。RISE with SAP プログラムでも利用できる。"}
+  ],
+  "visual": [
+    {"type": "metrics", "items": [
+      {"value": "48TB", "label": "メモリ", "note": "EC2 インスタンスで最大"},
+      {"value": "2,064", "label": "vCPU", "note": "最大"},
+      {"value": "50%", "label": "ネットワーク・EBS 帯域の増加", "note": "U7inh-32TB 比"}
+    ]},
+    {"type": "tiles", "title": "SAP 認定済み", "cols": 3, "items": [
+      {"label": "Business Suite\non HANA"},
+      {"label": "S/4HANA"},
+      {"label": "Data Mart Solutions\non HANA"},
+      {"label": "Business Warehouse\non HANA"},
+      {"label": "BW/4HANA"}
+    ]}
+  ],
+  "facts": [
+    {"label": "リージョン", "value": "米国東部（バージニア北部）・米国西部（オレゴン）"}
+  ]
+}

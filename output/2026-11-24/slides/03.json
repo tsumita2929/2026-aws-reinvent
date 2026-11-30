@@ -1,0 +1,120 @@
+{
+  "service": "Amazon OpenSearch Service",
+  "icon": "opensearch",
+  "kind": "新機能",
+  "title": "OpenSearch の新エンジンが分散 JOIN とクエリ DSL に対応",
+  "lead": "PPL / SQL の **1 クエリ**で、エラーログをトレースやデプロイ情報と結び付けられる。関連データを 1 つのインデックスに**コピーする必要がない**。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "新エンジンが**分散 JOIN**・高カーディナリティ集計・query DSL に対応。JOIN と集計はデータノードに分散して実行。"
+    },
+    {
+      "head": "うれしい点",
+      "text": "数百万のホスト・ユーザー・テナントにわたる障害の影響を測れる。routing key で関連ドキュメントを同じシャードに置ける。"
+    },
+    {
+      "head": "使うには",
+      "text": "ドメインを **OpenSearch 3.9** の新エンジンで作成またはアップグレード。query DSL の既存アプリも、対応ワークロードなら書き換え不要。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      3
+    ],
+    "nodes": [
+      {
+        "id": "user",
+        "icon": "users",
+        "label": "エンジニア・\nAI エージェント",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "id": "app",
+        "icon": "generic-application",
+        "label": "既存のアプリ・\nアラート",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "os",
+        "icon": "opensearch",
+        "label": "新エンジン\nOpenSearch 3.9",
+        "col": 2,
+        "row": 2,
+        "highlight": true
+      },
+      {
+        "id": "logs",
+        "icon": "logs",
+        "label": "ログ",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "traces",
+        "icon": "amazon-opensearch-service-traces",
+        "label": "トレース",
+        "col": 4,
+        "row": 2
+      },
+      {
+        "id": "meta",
+        "box": true,
+        "label": "オーナー・\nデプロイ情報",
+        "col": 4,
+        "row": 3
+      }
+    ],
+    "edges": [
+      {
+        "from": "user",
+        "to": "os",
+        "label": "PPL / SQL",
+        "accent": true
+      },
+      {
+        "from": "app",
+        "to": "os",
+        "label": "query DSL",
+        "route": "hv"
+      },
+      {
+        "from": "os",
+        "to": "logs",
+        "dir": "none"
+      },
+      {
+        "from": "os",
+        "to": "traces",
+        "dir": "none",
+        "label": "分散 JOIN",
+        "accent": true
+      },
+      {
+        "from": "os",
+        "to": "meta",
+        "dir": "none"
+      }
+    ],
+    "caption": "別々のインデックスのまま 1 クエリで結合できる"
+  },
+  "facts": [
+    {
+      "label": "バージョン",
+      "value": "OpenSearch 3.9（新エンジン）"
+    },
+    {
+      "label": "料金",
+      "value": "追加料金なし"
+    },
+    {
+      "label": "リージョン",
+      "value": "東京を含む 12 リージョン"
+    }
+  ],
+  "note": "対象リージョン: 米国東部 2・米国西部（オレゴン）・カナダ（中部）・ムンバイ・シンガポール・シドニー・東京・フランクフルト・アイルランド・ロンドン・スペイン（計 12）。query DSL のメリットは『supported analytics workloads』に限る。"
+}

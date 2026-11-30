@@ -1,0 +1,52 @@
+{
+  "service": "Amazon EC2",
+  "icon": "ec2",
+  "kind": "プレビュー",
+  "title": "EC2 M9i インスタンスがプレビュー、M8i 比で最大 47% 高速",
+  "lead": "Intel の次世代 Xeon（コードネーム **Diamond Rapids**）を搭載した汎用インスタンス。ネットワークと EBS の帯域も M8i より広がった。",
+  "points": [
+    {
+      "head": "どれだけ速い",
+      "text": "M8i 比でコンピューティング性能が**最大 47%** 向上。Java ワークロードは最大 47%、CPU での推論は**最大 67%** 高速。"
+    },
+    {
+      "head": "向く用途",
+      "text": "Web・アプリサーバー、マイクロサービス、データベース、分析、ゲーム、キャッシュ、エージェント型 AI や CPU での AI 推論。"
+    },
+    {
+      "head": "使うには",
+      "text": "Amazon EC2 M9i のページからプレビューへのアクセスを申請する。AWS Nitro System 上に構築。"
+    }
+  ],
+  "visual": {
+    "type": "metrics",
+    "items": [
+      {
+        "value": "47%",
+        "label": "コンピュート性能",
+        "note": "M8i 比で最大"
+      },
+      {
+        "value": "67%",
+        "label": "CPU での推論",
+        "note": "M8i 比で最大"
+      },
+      {
+        "value": "65%",
+        "label": "Web アプリ",
+        "note": "NGINX など・M8i 比で最大"
+      }
+    ],
+    "caption": "Java ワークロードも最大 47% 高速。ネットワークと EBS の帯域も向上"
+  },
+  "facts": [
+    {
+      "label": "提供状況",
+      "value": "プレビュー（要申請）"
+    },
+    {
+      "label": "プロセッサー",
+      "value": "Intel 次世代 Xeon"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "skip": "本文を取得できず",
+  "note": "DynamoDB のリンク https://aws.amazon.com/aws-iot-core-custom-domains-credential-provider が 404。fetch_updates.py を再実行しても 404、/about-aws/whats-new/2026/11/<slug>/ も 404。見出し（機械翻訳）は『AWS IoT Core が AWS IoT クレデンシャルプロバイダー用のカスタムドメイン名に対応』。"
+}

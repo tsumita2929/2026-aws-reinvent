@@ -1,0 +1,84 @@
+{
+  "service": "Amazon SageMaker AI",
+  "icon": "sagemaker",
+  "kind": "新機能",
+  "title": "AI 資産を Glue Data Catalog に自動登録しリネージも追跡",
+  "lead": "モデル・特徴量グループ・評価器・データセットを自動でカタログ化。どのモデルも**元データまで数分で**たどれる。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "管理者が Glue コンソールで**一度オンにする**だけで、既存・新規の AI 資産がメタデータ付きで登録される。"
+    },
+    {
+      "head": "リネージ",
+      "text": "学習・ファインチューニング・デプロイの OpenLineage イベントと Glue・EMR のリネージを**列レベル**までつなぐ。"
+    },
+    {
+      "head": "使い方",
+      "text": "SageMaker AI Studio で検索・注釈付け・再利用。監査チームは S3 tables の資産とリネージを Athena などから SQL で調べる。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      3,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "etl",
+        "box": true,
+        "label": "AWS Glue・\nAmazon EMR",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "id": "sm",
+        "icon": "sagemaker",
+        "label": "Amazon\nSageMaker AI",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "id": "cat",
+        "icon": "aws-glue-data-catalog",
+        "label": "AWS Glue\nData Catalog",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "id": "dev",
+        "icon": "users",
+        "label": "AI 開発者・\nデータスチュワード",
+        "col": 3,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "sm",
+        "to": "cat",
+        "accent": true,
+        "label": "自動登録"
+      },
+      {
+        "from": "etl",
+        "to": "cat",
+        "label": "リネージ"
+      },
+      {
+        "from": "cat",
+        "to": "dev",
+        "label": "検索・再利用"
+      }
+    ],
+    "caption": "モデル・特徴量グループ・評価器・データセットが対象。Studio から使える"
+  },
+  "facts": [
+    {
+      "label": "リージョン",
+      "value": "SageMaker AI Studio の提供リージョン（中国・GovCloud (US) を除く）"
+    }
+  ],
+  "note": "料金の記載なし。提供状況（GA / プレビュー）の明記なし。"
+}

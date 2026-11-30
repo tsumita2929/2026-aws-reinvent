@@ -1,0 +1,32 @@
+{
+  "service": "Amazon CloudWatch",
+  "icon": "cloudwatch",
+  "kind": "機能強化",
+  "title": "AWS サービスのメトリクスを追加料金なしで PromQL クエリ",
+  "lead": "「ベーシックエンリッチメント」が**無料**に。AWS サービスが発行するメトリクスを **OpenTelemetry 形式**に変換する。",
+  "points": [
+    {"head": "何が変わった", "text": "リソースを特定できるメトリクス（例: EC2 の `CPUUtilization`）が OTel データポイントになる。"},
+    {"head": "付与される属性", "text": "**ARN・クラウドプロバイダー・リージョン・アカウント ID** と発行元サービス名。元のディメンションも属性に。"},
+    {"head": "注意", "text": "**リソースタグ**をラベルに使うには有料の「リソースタグエンリッチメント」を選ぶ。"}
+  ],
+  "visual": {"type": "architecture", "grid": [4, 2],
+    "groups": [{"kind": "aws-cloud", "cells": [1, 1, 3, 2]}],
+    "nodes": [
+      {"id": "ec2", "icon": "ec2", "label": "Amazon EC2\nなど", "col": 1, "row": 1},
+      {"id": "cw", "icon": "cloudwatch", "label": "Amazon\nCloudWatch", "col": 2, "row": 1},
+      {"id": "otel", "box": true, "label": "OTel 形式の\nメトリクス", "col": 3, "row": 1, "badge": "無料"},
+      {"id": "user", "icon": "user", "label": "利用者", "col": 4, "row": 1},
+      {"id": "api", "box": true, "label": "既存の\nCloudWatch API", "col": 2, "row": 2}
+    ],
+    "edges": [
+      {"from": "ec2", "to": "cw", "step": 1, "label": "発行"},
+      {"from": "cw", "to": "otel", "step": 2, "label": "属性付与", "accent": true},
+      {"from": "user", "to": "otel", "step": 3, "label": "PromQL"},
+      {"from": "cw", "to": "api", "dashed": true, "dir": "none", "label": "従来どおり"}
+    ],
+    "caption": "CloudWatch Omni をセットアップすると既定で有効"},
+  "facts": [
+    {"label": "料金", "value": "追加料金なし"},
+    {"label": "リージョン", "value": "CloudWatch OTel メトリクス対応の全リージョン"}
+  ]
+}

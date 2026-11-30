@@ -1,0 +1,120 @@
+{
+  "service": "Amazon Bedrock AgentCore",
+  "icon": "agentcore",
+  "kind": "機能強化",
+  "title": "AgentCore Runtime が x86 のエージェントに対応",
+  "lead": "これまで Runtime は **ARM64 のみ**。x86 ネイティブのライブラリやベンダーバイナリに頼るエージェントも、**クロスコンパイルせず**そのまま動く。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "Runtime v2 で **x86_64** を選べる。ハードウェア分離の microVM セッションと、コールドスタート時間は他の v2 エージェントと同じ。"
+    },
+    {
+      "head": "v2 の余裕",
+      "text": "1 セッション**最大 8 vCPU・32 GB**、イメージは最大 10 GB。S3 バケットや S3 Files のファイルシステムもマウントできる。"
+    },
+    {
+      "head": "使うには",
+      "text": "`CreateAgentRuntime` / `UpdateAgentRuntime` API、AgentCore CLI、マネジメントコンソールで x86 を選ぶ。"
+    }
+  ],
+  "visual": {
+    "type": "compare",
+    "left": {
+      "label": "これまで：ARM64 のみ",
+      "diagram": {
+        "grid": [
+          3,
+          1
+        ],
+        "nodes": [
+          {
+            "id": "img",
+            "box": true,
+            "label": "x86 依存の\nエージェント",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "cc",
+            "box": true,
+            "label": "クロス\nコンパイル",
+            "col": 2,
+            "row": 1
+          },
+          {
+            "id": "rt",
+            "icon": "agentcore",
+            "label": "Runtime\n(ARM64)",
+            "col": 3,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "img",
+            "to": "cc"
+          },
+          {
+            "from": "cc",
+            "to": "rt"
+          }
+        ]
+      },
+      "items": [
+        "ARM64 向けにビルドし直す",
+        "イメージを再検証してから配置"
+      ]
+    },
+    "right": {
+      "label": "これから：x86 を選べる",
+      "diagram": {
+        "grid": [
+          3,
+          1
+        ],
+        "nodes": [
+          {
+            "id": "img",
+            "box": true,
+            "label": "x86 依存の\nエージェント",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "rt",
+            "icon": "agentcore",
+            "label": "Runtime v2\n(x86_64)",
+            "col": 3,
+            "row": 1,
+            "highlight": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "img",
+            "to": "rt",
+            "accent": true,
+            "label": "そのまま"
+          }
+        ]
+      },
+      "items": [
+        "コードを変えずにデプロイ",
+        "同じ microVM 分離と起動時間"
+      ]
+    },
+    "caption": "build warmup hook でセッションを温めた状態で開始できる"
+  },
+  "facts": [
+    {
+      "label": "対象",
+      "value": "AgentCore Runtime v2"
+    },
+    {
+      "label": "リージョン",
+      "value": "AgentCore Runtime v2 の対応リージョン"
+    }
+  ],
+  "note": "料金は AgentCore pricing ページへの参照のみで、原文に金額の記載なし。S3 Files の VPC 外アクセスは既定でオフ・同一リージョンのみ、という条件は紙面の都合で省略。"
+}

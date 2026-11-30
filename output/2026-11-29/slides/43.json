@@ -1,0 +1,115 @@
+{
+  "service": "Amazon S3 Files",
+  "icon": "s3",
+  "kind": "機能強化",
+  "title": "S3 Files を VPC 外のエージェントからマウント可能に",
+  "lead": "AgentCore Runtime や Lambda MicroVM で動くエージェントが、**VPC の設定なし**で S3 のデータをファイルとして扱える。Amazon EFS も同じく対応。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "これらの環境は既定で VPC につながらず、マウントには VPC アクセスの設定が必要だった。今後は設定なしでマウントできる。"
+    },
+    {
+      "head": "うれしい点",
+      "text": "エージェント用の共有ファイルストレージを、すぐに用意して使い始められ、スケールもしやすい。"
+    },
+    {
+      "head": "注意",
+      "text": "VPC 外からのアクセスは**既定でオフ**。許可した IAM ロール・ユーザーだけが使え、エージェントはファイルシステムと**同じリージョン**に置く。"
+    }
+  ],
+  "visual": {
+    "type": "compare",
+    "left": {
+      "label": "これまで：VPC アクセスの設定が必要",
+      "diagram": {
+        "grid": [
+          3,
+          1
+        ],
+        "nodes": [
+          {
+            "id": "a",
+            "icon": "agentcore",
+            "label": "AgentCore\nRuntime など",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "s",
+            "icon": "s3",
+            "label": "Amazon\nS3 Files",
+            "col": 3,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "a",
+            "to": "s",
+            "label": "VPC 設定が必要",
+            "dashed": true
+          }
+        ]
+      },
+      "items": [
+        "実行環境ごとに VPC を設定",
+        "既定では VPC に接続されない"
+      ]
+    },
+    "right": {
+      "label": "これから：VPC 外から直接",
+      "diagram": {
+        "grid": [
+          3,
+          1
+        ],
+        "nodes": [
+          {
+            "id": "a",
+            "icon": "agentcore",
+            "label": "AgentCore\nRuntime など",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "s",
+            "icon": "s3",
+            "label": "Amazon\nS3 Files",
+            "col": 3,
+            "row": 1,
+            "highlight": true
+          }
+        ],
+        "edges": [
+          {
+            "from": "a",
+            "to": "s",
+            "label": "直接マウント",
+            "accent": true
+          }
+        ]
+      },
+      "items": [
+        "VPC の設定なしでマウント",
+        "許可した IAM ロール・ユーザーのみ",
+        "追加料金なし"
+      ]
+    },
+    "caption": "Lambda MicroVM 上のエージェント、Amazon EFS のファイルシステムでも同様"
+  },
+  "facts": [
+    {
+      "label": "料金",
+      "value": "追加料金なし"
+    },
+    {
+      "label": "リージョン",
+      "value": "S3 Files / EFS の提供リージョンすべて"
+    },
+    {
+      "label": "対象",
+      "value": "Amazon S3 Files・Amazon EFS"
+    }
+  ]
+}

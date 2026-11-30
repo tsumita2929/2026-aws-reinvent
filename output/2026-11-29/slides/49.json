@@ -1,0 +1,113 @@
+{
+  "service": "Amazon ECR Public",
+  "icon": "ecr",
+  "kind": "新機能",
+  "title": "Amazon ECR Public で有料イメージの購入・pull が可能に",
+  "lead": "パブリッシャーは AWS Marketplace で**有料のコンテナイメージ**を販売。購入者は**無料イメージと同じレジストリ**からそのまま pull できる。",
+  "points": [
+    {
+      "head": "購入する側",
+      "text": "ECR Public Gallery でも購入でき、すぐに pull できる。**Amazon Inspector** の脆弱性スキャン結果を購入の前後に確認できる。"
+    },
+    {
+      "head": "運用面",
+      "text": "IAM ポリシーで pull できるプリンシパルを制限。pull through cache でプライベートレジストリに同期することもできる。"
+    },
+    {
+      "head": "販売する側",
+      "text": "プレミアムリポジトリを Marketplace の製品に紐付ける。**pull のたびに購読を確認**し、課金は Marketplace が担う。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "pub",
+        "box": true,
+        "label": "パブリッシャー",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "repo",
+        "icon": "ecr",
+        "label": "Amazon ECR Public\nプレミアムリポジトリ",
+        "col": 2,
+        "row": 1,
+        "badge": "NEW"
+      },
+      {
+        "id": "check",
+        "box": true,
+        "label": "pull ごとに\n購読を確認",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "id": "user",
+        "icon": "user",
+        "label": "購読中の\nアカウント",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "mkt",
+        "icon": "marketplace",
+        "label": "AWS\nMarketplace",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "id": "insp",
+        "icon": "inspector",
+        "label": "Amazon\nInspector",
+        "col": 3,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "pub",
+        "to": "repo",
+        "label": "push"
+      },
+      {
+        "from": "repo",
+        "to": "check"
+      },
+      {
+        "from": "check",
+        "to": "user",
+        "label": "pull",
+        "accent": true
+      },
+      {
+        "from": "pub",
+        "to": "mkt",
+        "label": "販売"
+      },
+      {
+        "from": "repo",
+        "to": "insp",
+        "dashed": true,
+        "label": "スキャン",
+        "route": "vh"
+      }
+    ],
+    "caption": "購読が有効な間だけ pull できる。無料版のリポジトリと並べて比較表示もできる"
+  },
+  "facts": [
+    {
+      "label": "ローンチパートナー",
+      "value": "Chainguard、Docker、ScaleOps、RapidFort、Echo"
+    },
+    {
+      "label": "料金",
+      "value": "価格はパブリッシャーが設定"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "service": "Amazon Connect Customer",
+  "icon": "connect",
+  "kind": "新機能",
+  "title": "手順ガイドを自社の Web サイトに埋め込めるように",
+  "lead": "エージェントのワークスペースで使う**ステップバイステップガイド**を、**同じガイドのまま**自社サイトに埋め込み、顧客が全画面で手続きを進められる。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "保険金の請求やローンの申し込みのような手続きを、Web サイト上の全画面のガイドとして顧客に提供できる。"
+    },
+    {
+      "head": "うれしい点",
+      "text": "ガイドは 1 回作るだけ。入力・出力・次のステップは、顧客がサイトで進めても、エージェントが応対中に進めても同じ。"
+    },
+    {
+      "head": "例",
+      "text": "航空会社が未加算ポイントの申請ガイドをサイトに掲載。旅行者が便の情報を入れて送信し、後続の対応は Connect Customer で追う。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "connect",
+        "icon": "connect",
+        "label": "Amazon Connect\nCustomer",
+        "col": 1,
+        "row": 1.5
+      },
+      {
+        "id": "ws",
+        "box": true,
+        "label": "エージェントの\nワークスペース",
+        "col": 2.5,
+        "row": 1
+      },
+      {
+        "id": "agent",
+        "icon": "users",
+        "label": "エージェント・\nバックオフィス",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "web",
+        "icon": "client",
+        "label": "自社の\nWeb サイト",
+        "col": 2.5,
+        "row": 2,
+        "badge": "NEW"
+      },
+      {
+        "id": "cust",
+        "icon": "user",
+        "label": "顧客",
+        "col": 4,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "connect",
+        "to": "ws",
+        "label": "従来"
+      },
+      {
+        "from": "connect",
+        "to": "web",
+        "label": "埋め込み",
+        "accent": true
+      },
+      {
+        "from": "ws",
+        "to": "agent",
+        "dir": "none"
+      },
+      {
+        "from": "web",
+        "to": "cust",
+        "dir": "none"
+      }
+    ],
+    "caption": "1 つのガイドを、応対中のエージェントとサイト上の顧客の両方で使う"
+  },
+  "facts": [
+    {
+      "label": "リージョン",
+      "value": "東京・ソウル・シンガポールなど 11 リージョン"
+    }
+  ]
+}

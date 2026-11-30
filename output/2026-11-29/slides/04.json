@@ -1,0 +1,119 @@
+{
+  "service": "AWS Backup",
+  "icon": "backup",
+  "kind": "新機能",
+  "title": "AWS Backup がオンプレミスと自己管理ワークロードに対応",
+  "lead": "**Cohesity** のデータ保護技術を使い、AWS と**同じバックアップポリシー・ボールト・セキュリティ管理**でまとめて保護できる。",
+  "points": [
+    {
+      "head": "対象",
+      "text": "オンプレミスの物理サーバー、NAS ファイル共有、VMware VM。Oracle と SQL Server はオンプレミスでも AWS 上の自己管理でも可。"
+    },
+    {
+      "head": "うれしい点",
+      "text": "復旧ポイントを標準または**論理的にエアギャップされた**ボールトへコピーし、クラウドと同じランサムウェア対策を適用できる。"
+    },
+    {
+      "head": "使うには",
+      "text": "コンソールか CLI でアプライアンスを入手して自環境に配置。保護したいリソースを登録し、バックアッププランに割り当てる。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "groups": [
+      {
+        "kind": "datacenter",
+        "label": "オンプレミス",
+        "cells": [
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "kind": "aws-cloud",
+        "cells": [
+          3,
+          1,
+          4,
+          2
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "srv",
+        "icon": "servers",
+        "label": "物理サーバー・\nNAS・VMware VM",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "db",
+        "icon": "database",
+        "label": "Oracle /\nSQL Server",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "id": "appl",
+        "box": true,
+        "label": "バックアップ\nアプライアンス",
+        "col": 2,
+        "row": 1.5,
+        "badge": "NEW"
+      },
+      {
+        "id": "backup",
+        "icon": "backup",
+        "label": "AWS Backup",
+        "col": 3,
+        "row": 1.5
+      },
+      {
+        "id": "vault",
+        "icon": "aws-backup-backup-vault",
+        "label": "ボールト\n(標準 / エアギャップ)",
+        "col": 4,
+        "row": 1.5
+      }
+    ],
+    "edges": [
+      {
+        "from": "srv",
+        "to": "appl"
+      },
+      {
+        "from": "db",
+        "to": "appl"
+      },
+      {
+        "from": "appl",
+        "to": "backup",
+        "accent": true
+      },
+      {
+        "from": "backup",
+        "to": "vault",
+        "label": "コピー"
+      }
+    ],
+    "caption": "アプライアンスは Cohesity 製で、Amazon VPC 内にも置ける（AWS 上の自己管理 DB 向け）"
+  },
+  "facts": [
+    {
+      "label": "料金",
+      "value": "従量課金（長期保管はコールドストレージで低コスト）"
+    },
+    {
+      "label": "サポート",
+      "value": "AWS がサポート"
+    }
+  ],
+  "note": "提供リージョンは原文では feature availability ページ参照のみで、記載していない。GA / プレビューの明記なし。"
+}

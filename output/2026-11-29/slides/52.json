@@ -1,0 +1,111 @@
+{
+  "service": "AWS CloudFormation",
+  "icon": "cloudformation",
+  "kind": "機能強化",
+  "title": "CloudFormation と CDK に 88 の事故防止コントロール",
+  "lead": "AWS マネージドの事前コントロールが **88 個**増えた。使用中のテーブルの削除など、**データを失う変更をデプロイ前に検出**する。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "データ保護と事業継続のためのコントロール。AWS が自社のインフラで大規模に使っているチェックがもとになっている。"
+    },
+    {
+      "head": "既定の動き",
+      "text": "使用中かを確かめるデータ保護系は、**全アカウントで Warn モード**が既定。Warn は報告して続行、Fail は変更前に停止。"
+    },
+    {
+      "head": "使うには",
+      "text": "コンソールの Hooks ページか CLI で、有効化と Warn / Fail を設定。StackSets で組織全体にも同じ設定を展開できる。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "dev",
+        "icon": "users",
+        "label": "開発者・\nAI エージェント",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "cfn",
+        "icon": "cloudformation",
+        "label": "AWS CloudFormation\n(CDK・SAM も)",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "id": "ctl",
+        "box": true,
+        "label": "事前コントロール\n(88 個追加)",
+        "col": 3,
+        "row": 1,
+        "badge": "NEW"
+      },
+      {
+        "id": "ddb",
+        "icon": "dynamodb",
+        "label": "Amazon\nDynamoDB",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "warn",
+        "box": true,
+        "label": "Warn\n報告して続行",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "id": "fail",
+        "box": true,
+        "label": "Fail\n変更前に停止",
+        "col": 4,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "dev",
+        "to": "cfn",
+        "label": "デプロイ"
+      },
+      {
+        "from": "cfn",
+        "to": "ctl",
+        "accent": true
+      },
+      {
+        "from": "ctl",
+        "to": "ddb",
+        "dashed": true
+      },
+      {
+        "from": "ctl",
+        "to": "warn",
+        "route": "vh"
+      },
+      {
+        "from": "ctl",
+        "to": "fail",
+        "route": "vh"
+      }
+    ],
+    "caption": "例: まだトラフィックのある DynamoDB テーブルを消すと、変更セットで指摘される"
+  },
+  "facts": [
+    {
+      "label": "料金",
+      "value": "追加料金なし"
+    },
+    {
+      "label": "リージョン",
+      "value": "CloudFormation の全リージョン（中国を除く）"
+    }
+  ]
+}

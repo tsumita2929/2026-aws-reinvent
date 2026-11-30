@@ -1,0 +1,68 @@
+{
+  "service": "AWS Quick",
+  "icon": null,
+  "category": "Business-Applications",
+  "kind": "プレビュー",
+  "title": "AWS Quick に 7 業界向けの専用プラグインが登場",
+  "lead": "業界のプロバイダーが持つツール・データ・機能を、**普段使うシステムと並べて** AI ワークスペースに取り込める。カタログは今後も拡充される。",
+  "points": [
+    {
+      "head": "プラグインとは",
+      "text": "用途ごとの**エージェント・スキル・コネクター**のセット。自社のシステムや業務プロセスに合わせて個別に設定できる。"
+    },
+    {
+      "head": "使いどころの例",
+      "text": "金融は約定後の照合や投資リサーチ、ライフサイエンスはオミクス・バリアント解析、通信はベンダーをまたぐアラームの相関分析と原因調査。"
+    },
+    {
+      "head": "組み合わせ方",
+      "text": "Quick 自身のエージェントとスキルに、**各業界の提供元の機能**を組み合わせて使う。"
+    }
+  ],
+  "visual": {
+    "type": "tiles",
+    "cols": 4,
+    "title": "対象の業界と連携先（一部）",
+    "items": [
+      {
+        "label": "金融サービス",
+        "note": "FactSet・Duco など"
+      },
+      {
+        "label": "ライフサイエンス",
+        "note": "Benchling・Seqera など"
+      },
+      {
+        "label": "法務",
+        "note": "Harvey・Clio など"
+      },
+      {
+        "label": "通信",
+        "note": "MoEngage など"
+      },
+      {
+        "label": "石油・ガス",
+        "note": "S&P Global Energy など"
+      },
+      {
+        "label": "電力・公益",
+        "note": "GE Vernova など"
+      },
+      {
+        "label": "自動車"
+      }
+    ],
+    "caption": "連携先は原文に挙がっている提供元の一部"
+  },
+  "facts": [
+    {
+      "label": "提供状況",
+      "value": "プレビュー（全顧客）"
+    },
+    {
+      "label": "リージョン",
+      "value": "12 リージョン（東京を含む）"
+    }
+  ],
+  "note": "自動車は原文に連携先の記載なし。原文の表記は Ge Vernova（GE Vernova と表記）。AWS Quick の専用アイコンが無いため Amazon Quick Suite のアイコンを使用"
+}

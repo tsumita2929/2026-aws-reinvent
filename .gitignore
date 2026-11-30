@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 環境変数・認証情報
+.env
+.env.*
+*.pem
+
+# Claude Code（個人用の設定）
+.claude/settings.local.json
+
+# エディタ
+.vscode/
+.idea/
+*.swp
+*~
+
+# スライド生成時の一時ファイル（build_slides.py --slides の部分プレビュー）
+output/*/preview/part-*.html
+
+Icon-package_01302026.31b40d126ed27079b708594940ad577a86150582

@@ -1,0 +1,131 @@
+{
+  "service": "Amazon WorkSpaces",
+  "icon": "workspaces",
+  "kind": "プレビュー",
+  "title": "WorkSpaces で AI エージェントと並んで作業できる",
+  "lead": "各ユーザーの WorkSpace に、**役割に合わせて設定**され組織のポリシーで統制されたエージェントが入る。別の AI ツールは不要で、**初回ログイン**から使える。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "エージェントは WorkSpace 内の**サンドボックス**で動き、チャット・ターミナル・デスクトップで利用者と一緒に作業する。"
+    },
+    {
+      "head": "管理者の設定",
+      "text": "コンソールで役割ごとに Bedrock モデル・接続先・スキルを割り当て、インターネット・ファイル・ツールの利用をポリシーで制御。"
+    },
+    {
+      "head": "注意",
+      "text": "リクエストは**米国リージョン**内のクロスリージョン推論で処理。WorkSpaces と Bedrock の利用には通常料金がかかる。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "groups": [
+      {
+        "kind": "generic",
+        "label": "ユーザーの WorkSpace",
+        "cells": [
+          2,
+          1,
+          3,
+          1
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "user",
+        "icon": "user",
+        "label": "利用者",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "ws",
+        "icon": "workspaces",
+        "label": "Amazon\nWorkSpaces",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "id": "agent",
+        "box": true,
+        "label": "AI エージェント\n(サンドボックス)",
+        "col": 3,
+        "row": 1,
+        "badge": "NEW"
+      },
+      {
+        "id": "bedrock",
+        "icon": "bedrock",
+        "label": "Amazon Bedrock\n(自社アカウント)",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "tools",
+        "box": true,
+        "label": "GitHub・Asana など\n承認済みツール",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "id": "logs",
+        "icon": "cloudwatch",
+        "label": "Amazon\nCloudWatch など",
+        "col": 4,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "user",
+        "to": "ws",
+        "label": "ログイン"
+      },
+      {
+        "from": "ws",
+        "to": "agent",
+        "dir": "both",
+        "accent": true,
+        "label": "協働"
+      },
+      {
+        "from": "agent",
+        "to": "bedrock",
+        "label": "モデル"
+      },
+      {
+        "from": "agent",
+        "to": "tools",
+        "label": "接続"
+      },
+      {
+        "from": "bedrock",
+        "to": "logs",
+        "dashed": true,
+        "label": "利用ログ"
+      }
+    ],
+    "caption": "モデル利用のログは CloudWatch・S3・Data Firehose に届き、監査に使える"
+  },
+  "facts": [
+    {
+      "label": "提供状況",
+      "value": "プレビュー"
+    },
+    {
+      "label": "リージョン",
+      "value": "米国東部（オハイオ）"
+    },
+    {
+      "label": "料金",
+      "value": "プレビュー中は追加料金なし"
+    }
+  ],
+  "note": "ログの送り元（エージェントか Bedrock か）は原文で明示されていないため、図では Bedrock から破線で表現。"
+}

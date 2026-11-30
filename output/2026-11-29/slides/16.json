@@ -1,0 +1,90 @@
+{
+  "service": "AWS Systems Manager",
+  "icon": "systems-manager",
+  "kind": "一般提供",
+  "title": "Cloud Extensions が GA、AWS への呼び出しを手元で応答",
+  "lead": "Lambda 関数や OCI 準拠コンテナの**横で動く**軽量コンポーネント。AWS サービスへの呼び出しの多くを、ローカルキャッシュから**マイクロ秒**で返す。",
+  "points": [
+    {
+      "head": "特徴",
+      "text": "拡張は各サービスのチームが作り保守。キャッシュ、リクエスト上限への対処、ネットワークの混雑・不通時の静的安定性を備える。"
+    },
+    {
+      "head": "使いどころ",
+      "text": "Parameter Store のローカルキャッシュや、フリート全体のシークレット管理を**ダウンタイムなし**で。"
+    },
+    {
+      "head": "使うには",
+      "text": "AI エージェントやコンソール / CLI / CloudFormation / CDK で設定。プロファイルで束ね、自動更新かバージョン固定を選ぶ。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      1
+    ],
+    "groups": [
+      {
+        "kind": "generic-dashed",
+        "cells": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "label": "Lambda 関数 / OCI コンテナ"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "app",
+        "icon": "generic-application",
+        "label": "アプリケーション",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "ext",
+        "icon": "systems-manager",
+        "label": "Cloud Extension\n（ローカルキャッシュ）",
+        "col": 2,
+        "row": 1,
+        "badge": "GA"
+      },
+      {
+        "id": "svc",
+        "icon": "aws-systems-manager-parameter-store",
+        "label": "Parameter Store\nなどの AWS サービス",
+        "col": 4,
+        "row": 1
+      }
+    ],
+    "edges": [
+      {
+        "from": "app",
+        "to": "ext",
+        "accent": true,
+        "label": "μs で応答",
+        "dir": "both"
+      },
+      {
+        "from": "ext",
+        "to": "svc",
+        "dashed": true
+      }
+    ],
+    "caption": "多くの呼び出しはネットワークを往復せず、手元のキャッシュで完結"
+  },
+  "facts": [
+    {
+      "label": "料金",
+      "value": "追加料金なし（呼び出す AWS サービス分のみ）"
+    },
+    {
+      "label": "リージョン",
+      "value": "全商用リージョン"
+    }
+  ],
+  "note": "対応する AWS サービス（拡張）の一覧は原文に無い。Parameter Store とシークレット管理はユースケースの例として記載。"
+}

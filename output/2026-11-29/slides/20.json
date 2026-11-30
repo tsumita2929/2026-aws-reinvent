@@ -1,0 +1,130 @@
+{
+  "service": "Amazon VPC",
+  "icon": "vpc",
+  "kind": "新機能",
+  "title": "SSE connect で SSE を AWS のネットワークに組み込める",
+  "lead": "Transit Gateway / Cloud WAN の網に、好みの SSE プロバイダーのサービスを**数クリック**で組み込む。**SSE のクラウドを往復する経路**も VPC ごとのコネクタも不要に。",
+  "points": [
+    {
+      "head": "これまで",
+      "text": "利用者の通信をいったん SSE プロバイダーのクラウドへ送り、許可された通信を AWS に戻していた。VPC ごとにコネクタの装置も必要だった。"
+    },
+    {
+      "head": "うれしい点",
+      "text": "ネットワークを設計し直さずに、VPC・拠点・オンプレミス・他クラウドのアプリへのアクセスを**1 つの方法**で管理できる。"
+    },
+    {
+      "head": "パートナー",
+      "text": "Cisco、Fortinet（プレビュー）、Netskope、Palo Alto Networks（プレビュー）、Versa Networks。AWS Marketplace で購読できる。"
+    }
+  ],
+  "visual": {
+    "type": "compare",
+    "left": {
+      "label": "これまで：SSE のクラウドを往復",
+      "diagram": {
+        "grid": [
+          3,
+          1
+        ],
+        "nodes": [
+          {
+            "id": "u",
+            "icon": "users",
+            "label": "利用者",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "sse",
+            "box": true,
+            "label": "SSE の\nクラウド",
+            "col": 2,
+            "row": 1
+          },
+          {
+            "id": "conn",
+            "box": true,
+            "label": "コネクタ\n装置",
+            "col": 3,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "u",
+            "to": "sse"
+          },
+          {
+            "from": "sse",
+            "to": "conn"
+          }
+        ]
+      },
+      "items": [
+        "別のクラウドを経由して戻す",
+        "VPC ごとにコネクタ装置を管理"
+      ]
+    },
+    "right": {
+      "label": "これから：AWS の網に SSE を内蔵",
+      "diagram": {
+        "grid": [
+          3,
+          1
+        ],
+        "nodes": [
+          {
+            "id": "u",
+            "icon": "users",
+            "label": "利用者",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "tgw",
+            "icon": "tgw",
+            "label": "Transit Gateway\n/ Cloud WAN",
+            "col": 2,
+            "row": 1,
+            "highlight": true
+          },
+          {
+            "id": "app",
+            "icon": "generic-application",
+            "label": "アプリ",
+            "col": 3,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "u",
+            "to": "tgw",
+            "accent": true
+          },
+          {
+            "from": "tgw",
+            "to": "app"
+          }
+        ]
+      },
+      "items": [
+        "許可された通信を網内で転送",
+        "コネクタ装置の管理が不要"
+      ]
+    },
+    "caption": "SaaS・公開アプリへは、SSE プロバイダーが AWS の direct peering を使う"
+  },
+  "facts": [
+    {
+      "label": "リージョン",
+      "value": "29 リージョン"
+    },
+    {
+      "label": "対象",
+      "value": "Transit Gateway / Cloud WAN のネットワーク"
+    }
+  ],
+  "note": "URL に ga とあるが本文に GA の明記がないため kind は新機能。料金は VPC pricing ページへの参照のみで記載なし。"
+}

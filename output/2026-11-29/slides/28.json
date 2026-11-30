@@ -1,0 +1,97 @@
+{
+  "service": "Amazon S3 Metadata",
+  "icon": "s3",
+  "kind": "料金",
+  "title": "S3 Metadata のライブインベントリテーブルの月額料金を廃止",
+  "lead": "これまで**10 億オブジェクト超**のバケットだけにかかっていた月額料金がなくなり、**どのサイズのバケットも同じ料金**になる。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "10 億を超えるオブジェクトを持つバケットは、テーブルを最新に保つために月額料金を払っていた。これが廃止される。"
+    },
+    {
+      "head": "テーブルとは",
+      "text": "バケット内の全オブジェクトとメタデータを常に更新する Apache Iceberg テーブル。アプリや AI エージェントが SQL で問い合わせる。"
+    },
+    {
+      "head": "対象と条件",
+      "text": "**2026 年 12 月 1 日**から、S3 Metadata が使える全リージョンで適用。既存のテーブルにも自動で適用される。"
+    }
+  ],
+  "visual": [
+    {
+      "type": "table",
+      "head": [
+        "バケットの規模",
+        "これまで",
+        "12 月 1 日から"
+      ],
+      "highlight_col": 2,
+      "rows": [
+        [
+          "10 億オブジェクト以下",
+          "月額料金なし",
+          "月額料金なし"
+        ],
+        [
+          "10 億オブジェクト超",
+          "月額料金あり",
+          "月額料金なし"
+        ]
+      ]
+    },
+    {
+      "type": "architecture",
+      "grid": [
+        3,
+        1
+      ],
+      "nodes": [
+        {
+          "id": "b",
+          "icon": "amazon-simple-storage-service-bucket-with-objects",
+          "label": "S3 バケット",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "t",
+          "icon": "data-table",
+          "label": "ライブインベントリ\nテーブル (Iceberg)",
+          "col": 2,
+          "row": 1,
+          "highlight": true
+        },
+        {
+          "id": "u",
+          "icon": "generic-application",
+          "label": "アプリ・\nAI エージェント",
+          "col": 3,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "b",
+          "to": "t",
+          "label": "常に更新"
+        },
+        {
+          "from": "u",
+          "to": "t",
+          "label": "SQL"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "label": "適用開始",
+      "value": "2026 年 12 月 1 日"
+    },
+    {
+      "label": "リージョン",
+      "value": "S3 Metadata の全提供リージョン"
+    }
+  ]
+}

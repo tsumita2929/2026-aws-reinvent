@@ -1,0 +1,95 @@
+{
+  "service": "AWS IAM",
+  "icon": "iam",
+  "kind": "プレビュー",
+  "title": "IAM Credential Broker で外部システムの認証を一元化",
+  "lead": "Snowflake・Salesforce・Azure などへの **OAuth トークンと API キー**を 1 組の API で提供。アプリごとに認証処理を作り直さずに済む。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "認証情報は既存の IdP（Okta・Entra ID・Auth0 など）経由で取得。**3 種類の OAuth フロー**に対応し、ベンダー別テンプレートも用意。"
+    },
+    {
+      "head": "うれしい点",
+      "text": "OAuth でコードが受け取るのは**短期のアクセストークン**だけ。長期のシークレットをコードや環境変数に置かずに済み、更新も自動。"
+    },
+    {
+      "head": "エージェント",
+      "text": "ユーザーの代理で動くときは、そのユーザーの権限だけを使う。外部システム側でもユーザー単位で権限を適用・監査できる。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      3,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "app",
+        "icon": "generic-application",
+        "label": "アプリ・\nAI エージェント",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "broker",
+        "icon": "iam",
+        "label": "IAM Credential\nBroker",
+        "col": 2,
+        "row": 1,
+        "highlight": true
+      },
+      {
+        "id": "idp",
+        "box": true,
+        "label": "既存の IdP\n(Okta など)",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "id": "ext",
+        "box": true,
+        "label": "Snowflake・\nSalesforce など",
+        "col": 3,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "app",
+        "to": "broker",
+        "dir": "both",
+        "label": "トークン"
+      },
+      {
+        "from": "broker",
+        "to": "idp",
+        "dir": "both",
+        "label": "認証情報"
+      },
+      {
+        "from": "app",
+        "to": "ext",
+        "route": "vh",
+        "label": "アクセス",
+        "accent": true
+      }
+    ],
+    "caption": "IAM と併用でき、AWS と外部システムに同じ ID でアクセスできる"
+  },
+  "facts": [
+    {
+      "label": "提供状況",
+      "value": "パブリックプレビュー"
+    },
+    {
+      "label": "リージョン",
+      "value": "全商用リージョン"
+    },
+    {
+      "label": "料金",
+      "value": "プレビュー中は追加料金なし"
+    }
+  ]
+}

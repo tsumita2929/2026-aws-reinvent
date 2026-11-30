@@ -1,0 +1,105 @@
+{
+  "service": "AWS Glue Data Catalog",
+  "icon": "glue",
+  "kind": "新機能",
+  "title": "Glue Data Catalog が Snowflake・Databricks と連携",
+  "lead": "Snowflake Horizon Catalog と Databricks Unity Catalog を **GDC のカタログとして登録**。AWS の分析エンジンでクエリでき、意味で検索できる。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "読み取り用の認証情報で接続すると、テーブル・ML モデル・セマンティックビューなどを説明・タグ・オーナーごと取り込む。"
+    },
+    {
+      "head": "うれしい点",
+      "text": "GDC で業務の文脈を注釈して**意味で検索**。ソース側のリネージも AWS のリネージと **1 つの依存グラフ**にまとまる。"
+    },
+    {
+      "head": "使うには",
+      "text": "コンソールから数クリック、または CLI / SDK で接続。取り込んだ情報や注釈はシステムテーブルにも載り、SQL で参照できる。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "sf",
+        "box": true,
+        "label": "Snowflake\nHorizon Catalog",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "db",
+        "box": true,
+        "label": "Databricks\nUnity Catalog",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "id": "gdc",
+        "icon": "aws-glue-data-catalog",
+        "label": "AWS Glue\nData Catalog",
+        "col": 2.5,
+        "row": 1.5,
+        "highlight": true
+      },
+      {
+        "id": "eng",
+        "box": true,
+        "label": "AWS の\n分析エンジン",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "users",
+        "icon": "users",
+        "label": "チーム・\nAI エージェント",
+        "col": 4,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "sf",
+        "to": "gdc",
+        "accent": true,
+        "label": "取り込み",
+        "dy": -26
+      },
+      {
+        "from": "db",
+        "to": "gdc",
+        "accent": true
+      },
+      {
+        "from": "gdc",
+        "to": "eng",
+        "label": "クエリ",
+        "dir": "none",
+        "dy": -8
+      },
+      {
+        "from": "users",
+        "to": "gdc",
+        "label": "意味で検索",
+        "dy": -14
+      }
+    ],
+    "caption": "メタデータとリネージも取り込み、選んだスケジュールで自動更新"
+  },
+  "facts": [
+    {
+      "label": "リージョン",
+      "value": "AWS Glue Data Catalog の全リージョン"
+    },
+    {
+      "label": "始め方",
+      "value": "コンソール / CLI / SDK"
+    }
+  ],
+  "note": "料金は原文で『AWS Glue pricing を参照』とあるだけなので書いていない。提供状況（GA 等）の明記なし。"
+}

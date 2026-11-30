@@ -1,0 +1,30 @@
+{
+  "service": "Amazon Timestream for InfluxDB",
+  "icon": "timestream",
+  "kind": "機能強化",
+  "title": "InfluxDB 3 クラスターで役割ごとにサイズを変えられる",
+  "lead": "**ヘテロジニアスクラスター**に対応。writer / reader / compactor の**インスタンスサイズを個別に**指定できる。",
+  "points": [
+    {"head": "何が変わった", "text": "これまで全ノードが同じサイズ。1 つの役割を増強するには全体を上げる必要があった。"},
+    {"head": "うれしい点", "text": "reader だけ大きくしてキャッシュを増やす、compactor だけ vCPU を増やす、といった調整ができる。"},
+    {"head": "使うには", "text": "クラスター作成時またはノード追加時に、コンソール / CLI / SDK で役割ごとに指定。"}
+  ],
+  "visual": {"type": "compare",
+    "left": {"label": "これまで：全ノード同じサイズ",
+      "diagram": {"grid": [3, 1], "nodes": [
+        {"id": "w", "icon": "amazon-ec2-instance", "label": "writer\n大", "col": 1, "row": 1},
+        {"id": "r", "icon": "amazon-ec2-instance", "label": "reader\n大", "col": 2, "row": 1},
+        {"id": "c", "icon": "amazon-ec2-instance", "label": "compactor\n大", "col": 3, "row": 1}]},
+      "items": ["1 つ増強 = 全体を増強", "適正なノードにも余分な費用"]},
+    "right": {"label": "これから：役割ごとに指定",
+      "diagram": {"grid": [3, 1], "nodes": [
+        {"id": "w", "icon": "amazon-ec2-instance", "label": "writer\n小", "col": 1, "row": 1},
+        {"id": "r", "icon": "amazon-ec2-instance", "label": "reader\n大", "col": 2, "row": 1, "highlight": true},
+        {"id": "c", "icon": "amazon-ec2-instance", "label": "compactor\n中", "col": 3, "row": 1}]},
+      "items": ["必要な役割だけ増強", "料金は各ノードのサイズ分"]},
+    "caption": "サイズの組み合わせは一例"},
+  "facts": [
+    {"label": "料金", "value": "追加料金なし（ノードごとの標準料金）"},
+    {"label": "対象", "value": "InfluxDB 3 Enterprise クラスター"}
+  ]
+}

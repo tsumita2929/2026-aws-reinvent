@@ -1,0 +1,103 @@
+{
+  "service": "Amazon Bedrock AgentCore",
+  "icon": "agentcore",
+  "kind": "新機能",
+  "title": "AgentCore payments で会話の中で決済まで完結",
+  "lead": "ショッピングエージェントに **Stripe・PayPal・Amazon Pay** の決済を追加。購入者は**別のチェックアウトページに移らず**注文を終えられる。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "これまで支払いは別のチェックアウトページで行っていた。今後は API で既存のショッピングエージェントに決済を組み込める。"
+    },
+    {
+      "head": "守りは AgentCore 側",
+      "text": "課金ごとに購入者が商品と合計額を承認し、エージェントが変えられない**署名付きの記録**を残す。カード情報はエージェントに渡らない。"
+    },
+    {
+      "head": "加盟店の管理",
+      "text": "policy で支出上限、observability で全取引を確認。即時課金と後日確定（予約注文など）を選べ、merchant of record は従来どおり。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "buyer",
+        "icon": "user",
+        "label": "購入者",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "agent",
+        "icon": "generic-application",
+        "label": "ショッピング\nエージェント",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "id": "pay",
+        "icon": "agentcore",
+        "label": "AgentCore\npayments",
+        "col": 3,
+        "row": 1,
+        "badge": "NEW"
+      },
+      {
+        "id": "prov",
+        "box": true,
+        "label": "Stripe・PayPal\nAmazon Pay",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "guard",
+        "box": true,
+        "label": "identity・policy\nobservability",
+        "col": 3,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "buyer",
+        "to": "agent",
+        "label": "会話"
+      },
+      {
+        "from": "agent",
+        "to": "pay",
+        "label": "API",
+        "accent": true
+      },
+      {
+        "from": "pay",
+        "to": "prov",
+        "label": "決済"
+      },
+      {
+        "from": "pay",
+        "to": "guard",
+        "dashed": true,
+        "dir": "none",
+        "label": "保護"
+      }
+    ],
+    "caption": "支払いは決済事業者のフォームで行い、カード・ウォレット情報はエージェントに渡らない"
+  },
+  "facts": [
+    {
+      "label": "リージョン",
+      "value": "バージニア北部・オハイオ・オレゴン・アイルランド・パリ"
+    },
+    {
+      "label": "決済事業者",
+      "value": "Stripe / PayPal / Amazon Pay"
+    }
+  ],
+  "note": "料金は原文に記載なし（AgentCore pricing へのリンクのみ）。GA / プレビューの明記なし。"
+}
