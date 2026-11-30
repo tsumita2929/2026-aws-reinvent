@@ -1,100 +1,108 @@
 {
-  "service": "Amazon Connect Customer",
-  "icon": "connect",
-  "kind": "機能強化",
-  "title": "セルフサービスの AI エージェントを個別に評価できるように",
-  "lead": "コンタクトに関わった **AI エージェントごと**に評価スコアが付く。うまく動いているもの、**改善が必要なもの**をマネージャーが見極められる。",
+  "service": "Amazon CloudWatch",
+  "icon": "cloudwatch",
+  "kind": "プレビュー",
+  "pick": true,
+  "title": "CloudWatch が閾値なしで異常を先回りして検出",
+  "lead": "新機能 **observations** がサービスと AI エージェントの「平常」を学習し、関連する異常をまとめて**影響範囲の大きい順**に示す。",
   "points": [
     {
       "head": "何が変わった",
-      "text": "1 件のコンタクトを複数の AI エージェントが担当しても、それぞれを別々に評価できる。"
+      "text": "アラームは想定した条件しか捉えられない。observations は見るべきシグナルを自ら選び、トラフィックの変化にも追従。**閾値や検出ルールは不要**。"
     },
     {
-      "head": "評価の基準",
-      "text": "**ハンドオフ率**や回答の網羅性などの標準の基準に加え、「ほかの問題の解決も申し出たか」のような独自基準で自動評価できる。"
+      "head": "うれしい点",
+      "text": "依存関係・GitHub のコード・直近のデプロイや設定変更から異常を束ね、起点と次の確認先を説明。原因に早く届き、トークンも減る。"
     },
     {
-      "head": "見るには",
-      "text": "分析ダッシュボードで AI エージェント別の集計スコアを確認。傾向を追って改善につなげる。"
+      "head": "使うには",
+      "text": "CloudWatch Omni を有効にする。原因と緩和策の特定は AWS DevOps Agent やパートナーのエージェントに任せられる。"
     }
   ],
   "visual": {
     "type": "architecture",
     "grid": [
-      4,
-      2
+      3,
+      3
     ],
     "nodes": [
       {
-        "id": "cust",
-        "icon": "user",
-        "label": "顧客",
+        "id": "app",
+        "icon": "generic-application",
+        "label": "サービス・\nAI エージェント",
         "col": 1,
-        "row": 1
-      },
-      {
-        "id": "a",
-        "box": true,
-        "label": "AI\nエージェント A",
-        "col": 2,
-        "row": 1
-      },
-      {
-        "id": "b",
-        "box": true,
-        "label": "AI\nエージェント B",
-        "col": 2,
         "row": 2
       },
       {
-        "id": "eval",
-        "icon": "connect",
-        "label": "エージェント別の\n自動評価",
-        "col": 3,
-        "row": 1.5,
+        "id": "cw",
+        "icon": "cloudwatch",
+        "label": "CloudWatch\nobservations",
+        "col": 2,
+        "row": 2,
         "badge": "NEW"
       },
       {
-        "id": "dash",
-        "icon": "metrics",
-        "label": "分析\nダッシュボード",
-        "col": 4,
-        "row": 1.5
+        "id": "devops",
+        "icon": "devops agent",
+        "label": "AWS DevOps\nAgent",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "id": "coding",
+        "box": true,
+        "label": "コーディング\nエージェント",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "id": "notify",
+        "box": true,
+        "label": "PagerDuty /\nSlack",
+        "col": 3,
+        "row": 3
       }
     ],
     "edges": [
       {
-        "from": "cust",
-        "to": "a"
-      },
-      {
-        "from": "a",
-        "to": "b",
-        "label": "引き継ぎ",
-        "dashed": true
-      },
-      {
-        "from": "a",
-        "to": "eval",
+        "from": "app",
+        "to": "cw",
+        "label": "テレメトリ",
         "accent": true
       },
       {
-        "from": "b",
-        "to": "eval",
-        "accent": true
+        "from": "cw",
+        "to": "devops",
+        "route": "vh",
+        "label": "原因特定"
       },
       {
-        "from": "eval",
-        "to": "dash",
-        "label": "集計"
+        "from": "cw",
+        "to": "coding"
+      },
+      {
+        "from": "cw",
+        "to": "notify",
+        "route": "vh",
+        "dashed": true,
+        "label": "通知"
       }
     ],
-    "caption": "エージェントの数と引き継ぎの流れは一例"
+    "caption": "Kiro・Claude Code・Cursor・Codex なども observations を起点に調査できる"
   },
   "facts": [
     {
-      "label": "リージョン",
-      "value": "9 リージョン（東京・ソウルを含む）"
+      "label": "提供状況",
+      "value": "プレビュー"
+    },
+    {
+      "label": "料金",
+      "value": "追加料金なし"
+    },
+    {
+      "label": "対象",
+      "value": "CloudWatch Omni（対応リージョンはドキュメント参照）"
     }
-  ]
+  ],
+  "note": "対応リージョンは原文ではリンク先（omni-supported-regions）参照のみ。具体的なリージョン名は書いていない。ResolveAI はパートナーエージェントの例として原文に記載。"
 }

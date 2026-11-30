@@ -1,21 +1,21 @@
 {
-  "service": "Amazon Connect Customer",
-  "icon": "connect",
-  "kind": "OSS 公開",
-  "title": "agentic CX designer を Terraform で管理できるように",
-  "lead": "オープンソースの Terraform プロバイダーを公開。**21 種類のリソース**をコードで定義し、インフラと同じバージョン管理・レビューの流れでデプロイできる。",
+  "service": "AWS CloudFormation",
+  "icon": "cloudformation",
+  "kind": "機能強化",
+  "title": "CloudFormation と CDK に 88 の事故防止コントロール",
+  "lead": "AWS マネージドの事前コントロールが **88 個**増えた。使用中のテーブルの削除など、**データを失う変更をデプロイ前に検出**する。",
   "points": [
     {
-      "head": "コード化できるもの",
-      "text": "フロー、データリクエスト、スロットタイプ、ナレッジベース、ガードレール、ロール、ビルド、デプロイメント。"
+      "head": "何が変わった",
+      "text": "データ保護と事業継続のためのコントロール。AWS が自社のインフラで大規模に使っているチェックがもとになっている。"
     },
     {
-      "head": "既存アプリも移せる",
-      "text": "全リソースが **import** に対応。コンソールで作ったアプリを作り直さずに Terraform の管理下に置ける。"
+      "head": "既定の動き",
+      "text": "使用中かを確かめるデータ保護系は、**全アカウントで Warn モード**が既定。Warn は報告して続行、Fail は変更前に停止。"
     },
     {
-      "head": "デプロイ前に検証",
-      "text": "plan と build の時点で参照を検証。存在しない変数やデータリクエストを指すフローを**デプロイ前に検出**する。"
+      "head": "使うには",
+      "text": "コンソールの Hooks ページか CLI で、有効化と Warn / Fail を設定。StackSets で組織全体にも同じ設定を展開できる。"
     }
   ],
   "visual": {
@@ -26,76 +26,86 @@
     ],
     "nodes": [
       {
-        "id": "code",
-        "icon": "git",
-        "label": "Terraform の\n設定（コード）",
+        "id": "dev",
+        "icon": "users",
+        "label": "開発者・\nAI エージェント",
         "col": 1,
         "row": 1
       },
       {
-        "id": "prov",
-        "box": true,
-        "label": "Terraform\nプロバイダー",
+        "id": "cfn",
+        "icon": "cloudformation",
+        "label": "AWS CloudFormation\n(CDK・SAM も)",
         "col": 2,
+        "row": 1
+      },
+      {
+        "id": "ctl",
+        "box": true,
+        "label": "事前コントロール\n(88 個追加)",
+        "col": 3,
         "row": 1,
         "badge": "NEW"
       },
       {
-        "id": "dev",
-        "icon": "connect",
-        "label": "開発環境",
-        "col": 3,
-        "row": 1
-      },
-      {
-        "id": "prod",
-        "icon": "connect",
-        "label": "本番環境",
+        "id": "ddb",
+        "icon": "dynamodb",
+        "label": "Amazon\nDynamoDB",
         "col": 4,
         "row": 1
       },
       {
-        "id": "console",
-        "icon": "console",
-        "label": "コンソールで\n作ったアプリ",
+        "id": "warn",
+        "box": true,
+        "label": "Warn\n報告して続行",
         "col": 2,
+        "row": 2
+      },
+      {
+        "id": "fail",
+        "box": true,
+        "label": "Fail\n変更前に停止",
+        "col": 4,
         "row": 2
       }
     ],
     "edges": [
       {
-        "from": "code",
-        "to": "prov",
-        "label": "plan"
+        "from": "dev",
+        "to": "cfn",
+        "label": "デプロイ"
       },
       {
-        "from": "prov",
-        "to": "dev",
-        "label": "apply",
+        "from": "cfn",
+        "to": "ctl",
         "accent": true
       },
       {
-        "from": "dev",
-        "to": "prod",
-        "label": "昇格"
+        "from": "ctl",
+        "to": "ddb",
+        "dashed": true
       },
       {
-        "from": "console",
-        "to": "prov",
-        "dashed": true,
-        "label": "import"
+        "from": "ctl",
+        "to": "warn",
+        "route": "vh"
+      },
+      {
+        "from": "ctl",
+        "to": "fail",
+        "route": "vh"
       }
     ],
-    "caption": "GitHub の terraform-provider-acxd で公開。同じ設定で開発から本番へ展開できる"
+    "caption": "例: まだトラフィックのある DynamoDB テーブルを消すと、変更セットで指摘される"
   },
   "facts": [
     {
-      "label": "ライセンス",
-      "value": "Apache 2.0（コミュニティサポート）"
+      "label": "料金",
+      "value": "追加料金なし"
     },
     {
       "label": "リージョン",
-      "value": "agentic CX designer の提供リージョン"
+      "value": "CloudFormation の全リージョン（中国を除く）"
     }
   ]
 }

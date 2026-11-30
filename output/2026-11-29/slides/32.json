@@ -1,94 +1,52 @@
 {
-  "service": "Amazon Bedrock Guardrails",
-  "icon": "bedrock",
+  "service": "Amazon EC2",
+  "icon": "ec2",
   "kind": "プレビュー",
-  "title": "Bedrock Guardrails が会話の履歴も踏まえて判定",
-  "lead": "システムプロンプトとセッション履歴を合わせて評価する**ステートフルガードレール**が、**ゲート付きプレビュー**に。マルチターンのチャットや AI エージェント向け。",
+  "title": "EC2 C9a インスタンスがプレビュー、C8a 比で最大 20% 高速",
+  "lead": "**第 6 世代 AMD EPYC** を搭載したコンピューティング最適化インスタンス。ネットワークと EBS の帯域も C8a より広がった。",
   "points": [
     {
-      "head": "何が変わった",
-      "text": "今のメッセージだけでなく、システムプロンプトと過去のターンで判定する。各ターンにどの文脈が効くかは Guardrails が選ぶ。"
+      "head": "どれだけ速い",
+      "text": "C8a 比でコンピューティング性能が**最大 20%** 向上。動画エンコードは最大 20%、CPU での AI 推論は**最大 37%** 高速。"
     },
     {
-      "head": "Stateful Prompt attack",
-      "text": "攻撃に似た普通の指示（生成ファイルを無視させる、など）の誤検知を減らす。複数ターンやツールの結果に隠れた攻撃も検出。"
+      "head": "向く用途",
+      "text": "バッチ処理、分散分析、HPC、広告配信、大規模なマルチプレイヤーゲーム、動画エンコード、AI 推論。"
     },
     {
-      "head": "security threat check",
-      "text": "悪意あるドメイン・IP への接続、認証情報の露出や権限昇格のコマンドを検出。ツール実行前に呼べば止める・確認・記録を選べる。"
+      "head": "使うには",
+      "text": "Amazon EC2 C9a のページからプレビューへのアクセスを申請する。AWS Nitro System 上に構築。"
     }
   ],
   "visual": {
-    "type": "architecture",
-    "grid": [
-      3,
-      2
-    ],
-    "nodes": [
+    "type": "metrics",
+    "items": [
       {
-        "id": "user",
-        "icon": "user",
-        "label": "利用者",
-        "col": 1,
-        "row": 1
+        "value": "20%",
+        "label": "コンピュート性能",
+        "note": "C8a 比で最大"
       },
       {
-        "id": "agent",
-        "icon": "generic-application",
-        "label": "チャット・\nAI エージェント",
-        "col": 2,
-        "row": 1
+        "value": "20%",
+        "label": "動画エンコード",
+        "note": "C8a 比で最大"
       },
       {
-        "id": "gr",
-        "icon": "bedrock",
-        "label": "Amazon Bedrock\nGuardrails",
-        "col": 3,
-        "row": 1,
-        "highlight": true
-      },
-      {
-        "id": "tool",
-        "box": true,
-        "label": "ツール\n呼び出し",
-        "col": 3,
-        "row": 2
+        "value": "37%",
+        "label": "CPU での AI 推論",
+        "note": "C8a 比で最大"
       }
     ],
-    "edges": [
-      {
-        "from": "user",
-        "to": "agent",
-        "label": "入力"
-      },
-      {
-        "from": "agent",
-        "to": "gr",
-        "dir": "both",
-        "label": "チェック",
-        "accent": true
-      },
-      {
-        "from": "agent",
-        "to": "tool",
-        "route": "vh",
-        "label": "実行"
-      }
-    ],
-    "caption": "アプリはシステムプロンプトと過去のターンも送る。どの文脈が効くかは Guardrails が選ぶ"
+    "caption": "ネットワークと EBS の帯域も C8a より広い"
   },
   "facts": [
     {
       "label": "提供状況",
-      "value": "ゲート付きプレビュー（許可リストの顧客）"
+      "value": "プレビュー（要申請）"
     },
     {
-      "label": "リージョン",
-      "value": "バージニア北部・オレゴン"
-    },
-    {
-      "label": "API",
-      "value": "InvokeGuardrailChecks"
+      "label": "プロセッサー",
+      "value": "第 6 世代 AMD EPYC"
     }
   ]
 }

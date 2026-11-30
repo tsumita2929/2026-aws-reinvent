@@ -1,83 +1,113 @@
 {
-  "service": "AWS Quick",
-  "icon": null,
-  "category": "Business-Applications",
-  "kind": "プレビュー",
-  "title": "AWS Quick に法務チーム向けの専用プラグインが登場",
-  "lead": "ばらばらだった法務のシステムを**1 つの管理されたワークスペース**につなぐ。調査から助言、下書きから最終成果物までを同じ場所で進められる。",
+  "service": "Amazon ECR Public",
+  "icon": "ecr",
+  "kind": "新機能",
+  "title": "Amazon ECR Public で有料イメージの購入・pull が可能に",
+  "lead": "パブリッシャーは AWS Marketplace で**有料のコンテナイメージ**を販売。購入者は**無料イメージと同じレジストリ**からそのまま pull できる。",
   "points": [
     {
-      "head": "何が変わった",
-      "text": "専用プラグインで、Quick が既存の法務システムどうしをつなぐ。システムごとに**文脈を作り直す**手間がなくなる。"
+      "head": "購入する側",
+      "text": "ECR Public Gallery でも購入でき、すぐに pull できる。**Amazon Inspector** の脆弱性スキャン結果を購入の前後に確認できる。"
     },
     {
-      "head": "うれしい点",
-      "text": "既存の法務システムを土台に、新しい機能を素早く組み立てられる。**事務所・部門ならではの強み**づくりにつながる。"
+      "head": "運用面",
+      "text": "IAM ポリシーで pull できるプリンシパルを制限。pull through cache でプライベートレジストリに同期することもできる。"
     },
     {
-      "head": "アクセス管理",
-      "text": "どの法務業務でも、案件ごとに**アクセスできる人を承認済みの利用者に限定**できる。"
+      "head": "販売する側",
+      "text": "プレミアムリポジトリを Marketplace の製品に紐付ける。**pull のたびに購読を確認**し、課金は Marketplace が担う。"
     }
   ],
-  "visual": [
-    {
-      "type": "table",
-      "title": "主な使い方（原文の例）",
-      "head": [
-        "業務",
-        "Quick でできること"
-      ],
-      "highlight_col": 1,
-      "rows": [
-        [
-          "訴訟",
-          "証拠資料から時系列と争点を整理し、リサーチや申立書・準備書面の作成へ"
-        ],
-        [
-          "契約",
-          "承認済みのテンプレートと実務基準から起案・redline。契約全体の義務を追跡"
-        ],
-        [
-          "規制",
-          "horizon scanning で規制の変化と影響を把握。当局からの照会への回答を下書き"
-        ]
-      ]
-    },
-    {
-      "type": "tiles",
-      "cols": 3,
-      "title": "連携先のシステム",
-      "items": [
-        {
-          "label": "e-discovery"
-        },
-        {
-          "label": "リーガルリサーチ"
-        },
-        {
-          "label": "文書管理"
-        },
-        {
-          "label": "契約インテリジェンス"
-        },
-        {
-          "label": "案件・業務管理"
-        },
-        {
-          "label": "業務システム"
-        }
-      ]
-    }
-  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "pub",
+        "box": true,
+        "label": "パブリッシャー",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "repo",
+        "icon": "ecr",
+        "label": "Amazon ECR Public\nプレミアムリポジトリ",
+        "col": 2,
+        "row": 1,
+        "badge": "NEW"
+      },
+      {
+        "id": "check",
+        "box": true,
+        "label": "pull ごとに\n購読を確認",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "id": "user",
+        "icon": "user",
+        "label": "購読中の\nアカウント",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "mkt",
+        "icon": "marketplace",
+        "label": "AWS\nMarketplace",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "id": "insp",
+        "icon": "inspector",
+        "label": "Amazon\nInspector",
+        "col": 3,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "pub",
+        "to": "repo",
+        "label": "push"
+      },
+      {
+        "from": "repo",
+        "to": "check"
+      },
+      {
+        "from": "check",
+        "to": "user",
+        "label": "pull",
+        "accent": true
+      },
+      {
+        "from": "pub",
+        "to": "mkt",
+        "label": "販売"
+      },
+      {
+        "from": "repo",
+        "to": "insp",
+        "dashed": true,
+        "label": "スキャン",
+        "route": "vh"
+      }
+    ],
+    "caption": "購読が有効な間だけ pull できる。無料版のリポジトリと並べて比較表示もできる"
+  },
   "facts": [
     {
-      "label": "提供状況",
-      "value": "プレビュー（全顧客）"
+      "label": "ローンチパートナー",
+      "value": "Chainguard、Docker、ScaleOps、RapidFort、Echo"
     },
     {
-      "label": "リージョン",
-      "value": "12 リージョン（東京を含む）"
+      "label": "料金",
+      "value": "価格はパブリッシャーが設定"
     }
-  ],
-  "note": "AWS Quick の専用アイコンが無いため Amazon Quick Suite のアイコンを使用"
+  ]
 }

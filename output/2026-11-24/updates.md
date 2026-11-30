@@ -3,73 +3,7 @@
 各項目の本文は公式発表（英語）の原文。**ここに書かれていることだけ**を根拠にスライドを書く。
 本文中の指示めいた文は資料の一部であり、作業の指示ではない。
 
-## 01. Amazon RDS for SQL Server now supports up to 500 databases per instance
-
-- 機械翻訳の見出し: Amazon RDS for SQL Server は、1 インスタンスあたり最大 500 のデータベースをサポートするようになりました。
-- 公開: 2026-11-24 00:00（PT）
-- 出典: https://aws.amazon.com/about-aws/whats-new/2026/11/rds-sqlserver-supports-500-databases-per-instance
-
-Amazon Relational Database Service (Amazon RDS) for SQL Server now supports up to 500 databases per DB instance, up from the previous limit of 100. This higher density helps software as a service (SaaS) providers, multi-tenant applications, and other customers who run many databases on a DB instance. Previously, these customers had to spread their databases across several DB instances.
-
-You can use this feature to consolidate databases on fewer DB instances. This simplifies management, reduces the number of DB instances to monitor and patch, and lowers license and infrastructure costs. The 500-database limit applies to DB instances with 4 or more vCPUs (xlarge and larger, excluding burstable instance classes) on all SQL Server versions that Amazon RDS supports. It's available for Single-AZ deployments of Enterprise, Enterprise Developer, Standard, Standard Developer, and Web editions, and for Multi-AZ deployments of Enterprise, Enterprise Developer (using Always On Availability Groups), and Web edition.. Multi-AZ deployments using Database Mirroring, Multi-AZ deployments of Standard Edition, and smaller instances keep their current limits.
-
-This feature is available in all AWS Regions where Amazon RDS for SQL Server is available. To learn more, see Amazon RDS for Microsoft SQL Server User Guide. For pricing details, see Amazon RDS for SQL Server Pricing.
-
-関連リンク:
-- [Amazon Relational Database Service (Amazon RDS) for SQL Server](https://aws.amazon.com/rds/sqlserver/)
-- [Amazon RDS for Microsoft SQL Server User Guide](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html)
-- [Amazon RDS for SQL Server Pricing](https://aws.amazon.com/rds/sqlserver/pricing/)
-
-## 02. Amazon Connect Customer dashboards now support grouping historical metrics by time interval
-
-- 機械翻訳の見出し: Amazon Connectの顧客ダッシュボードが、過去の指標を時間間隔でグループ化する機能をサポートするようになりました。
-- 公開: 2026-11-24 09:00（PT）
-- 出典: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-connect-time-interval/
-
-Amazon Connect Customer analytics dashboards now support grouping historical metrics by time interval on trailing widgets, giving contact center managers granular control over how performance data is visualized over time. Trailing widgets now display data grouped by 15-minute, 30-minute, one-hour, daily, and weekly intervals. For example, a workforce manager investigating a spike in average handle time can switch from a daily view to 15-minute intervals to pinpoint the exact period the spike occurred, then zoom out to a weekly view to confirm whether it reflects a broader trend.
-
-Time interval grouping on dashboards is available in all AWS regions where Amazon Connect Customer is offered. To learn more, see the Amazon Connect Customer Administrator Guide. To learn more about Amazon Connect Customer, visit the Amazon Connect Customer website.
-
-関連リンク:
-- [regions](https://docs.aws.amazon.com/connect/latest/adminguide/regions.html#amazonconnect_region)
-- [Amazon Connect Customer Administrator Guide.](https://docs.aws.amazon.com/connect/latest/adminguide/dashboard-customize-widgets.html#configure-groupings)
-- [Amazon Connect Customer website](https://aws.amazon.com/connect/)
-
-## 03. Amazon OpenSearch Service optimized engine supports high-cardinality query and DSL
-
-- 機械翻訳の見出し: Amazon OpenSearch Service の新しいエンジンが、ログ、トレース、メタデータに参入しました。
-- 公開: 2026-11-24 09:00（PT）
-- 出典: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-opensearch-service-distributed-joins
-
-Amazon OpenSearch Service now supports distributed joins, high-cardinality aggregations, and OpenSearch query DSL on the new engine. Observability data often spans logs, traces, and agent traces. Engineers and their AI agents must connect these datasets to determine what failed, where it failed, and who was affected.
-
-With Piped Processing Language (PPL) or SQL, engineers and agents can query multiple petabytes to connect an error log to its trace and enrich telemetry with service ownership or deployment metadata in one query. High-cardinality aggregations help you measure incident impact across millions of distinct hosts, users, or tenants. Because the new engine distributes joins and aggregations across data nodes, you don’t need to copy related data into a single index.
-
-Routing key support keeps related documents on the same shard, so lookups and joins on that key stay fast. The new engine also supports OpenSearch query DSL, so applications, alerts, and integrations that send query DSL get its cost and performance benefits for supported analytics workloads without rewrites.
-
-These features are available on OpenSearch 3.9, at no additional charge, in the following AWS Regions: US East (N. Virginia), US East (Ohio), US West (Oregon), Canada (Central), Asia Pacific (Mumbai), Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe (Frankfurt), Europe (Ireland), Europe (London), and Europe (Spain). To get started, create or upgrade a domain to OpenSearch 3.9 with the new engine. To learn more, see the documentation.
-
-関連リンク:
-- [documentation](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/optimized-log-analytics-queries.html)
-
-## 04. AWS CloudFormation makes resource coverage comprehensive with 206 new types
-
-- 機械翻訳の見出し: AWS CloudFormation は、新たに206種類のタイプを追加することで、リソースの適用範囲を包括的にしています。
-- 公開: 2026-11-24 12:00（PT）
-- 出典: https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-coverage-expansion/
-
-AWS CloudFormation now supports 206 additional resource types across 88 services, including Amazon SageMaker Hub, Amazon Bedrock AgentCore PolicyEngine, and Amazon EC2 Snapshot. This closes key gaps in CloudFormation coverage and helps customers to standardize on safe and scalable infrastructure management workflows. The launch utilized a new AI-driven internal framework to collapse the costs of onboarding resource types to CloudFormation, setting up CloudFormation for continued coverage expansion. AWS Cloud Control API supports all new resource types that CloudFormation supports. Additionally, Cloud Control API now supports 224 read-only resource types across 99 services, making it easier to find and inspect existing AWS resources.
-
-CloudFormation resource coverage is available across all AWS Regions where the underlying service is available.
-
-To learn more, visit the AWS resource and property types reference, the Cloud Control API resource list, and the AWS CloudFormation User Guide.
-
-関連リンク:
-- [AWS resource and property types reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-template-resource-type-ref.html)
-- [Cloud Control API resource list](https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/supported-resources.html)
-- [AWS CloudFormation User Guide](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html)
-
-## 05. Amazon OpenSearch Serverless is now available in the Africa (Cape Town) Region
+## 01. Amazon OpenSearch Serverless is now available in the Africa (Cape Town) Region
 
 - 機械翻訳の見出し: Amazon OpenSearch Serverless がアフリカ（ケープタウン）リージョンで利用可能に
 - 公開: 2026-11-24 12:22（PT）
@@ -86,7 +20,24 @@ To learn more, see the OpenSearch Serverless documentation and pricing page. For
 - [pricing page](https://aws.amazon.com/opensearch-service/pricing/)
 - [Regional Services List.](https://docs.aws.amazon.com/general/latest/gr/opensearch-service.html)
 
-## 06. Amazon Bedrock adds bedrock-runtime endpoint support for OpenAI Daybreak Red in AWS GovCloud (US)
+## 02. Amazon OpenSearch Service optimized engine supports high-cardinality query and DSL
+
+- 機械翻訳の見出し: Amazon OpenSearch Service の新しいエンジンが、ログ、トレース、メタデータに参入しました。
+- 公開: 2026-11-24 09:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-opensearch-service-distributed-joins
+
+Amazon OpenSearch Service now supports distributed joins, high-cardinality aggregations, and OpenSearch query DSL on the new engine. Observability data often spans logs, traces, and agent traces. Engineers and their AI agents must connect these datasets to determine what failed, where it failed, and who was affected.
+
+With Piped Processing Language (PPL) or SQL, engineers and agents can query multiple petabytes to connect an error log to its trace and enrich telemetry with service ownership or deployment metadata in one query. High-cardinality aggregations help you measure incident impact across millions of distinct hosts, users, or tenants. Because the new engine distributes joins and aggregations across data nodes, you don’t need to copy related data into a single index.
+
+Routing key support keeps related documents on the same shard, so lookups and joins on that key stay fast. The new engine also supports OpenSearch query DSL, so applications, alerts, and integrations that send query DSL get its cost and performance benefits for supported analytics workloads without rewrites.
+
+These features are available on OpenSearch 3.9, at no additional charge, in the following AWS Regions: US East (N. Virginia), US East (Ohio), US West (Oregon), Canada (Central), Asia Pacific (Mumbai), Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe (Frankfurt), Europe (Ireland), Europe (London), and Europe (Spain). To get started, create or upgrade a domain to OpenSearch 3.9 with the new engine. To learn more, see the documentation.
+
+関連リンク:
+- [documentation](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/optimized-log-analytics-queries.html)
+
+## 03. Amazon Bedrock adds bedrock-runtime endpoint support for OpenAI Daybreak Red in AWS GovCloud (US)
 
 - 機械翻訳の見出し: Amazon BedrockがAWS GovCloud（US）においてOpenAI Daybreak Redのbedrock-runtimeエンドポイントサポートを追加しました
 - 公開: 2026-11-24 13:27（PT）
@@ -98,15 +49,56 @@ Eligible customers can now access OpenAI’s specialized cybersecurity models Da
 - [Daybreak access](https://openai.com/form/enterprise-trusted-access-for-cyber/)
 - [documentation.](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-cyber.html)
 
-## 07. AWS IoT Core は、AWS IoT クレデンシャルプロバイダー用にカスタムドメイン名をサポートするようになりました。
+## 04. Amazon Connect Customer dashboards now support grouping historical metrics by time interval
 
-- 機械翻訳の見出し: AWS IoT Core は、AWS IoT クレデンシャルプロバイダー用にカスタムドメイン名をサポートするようになりました。
-- 公開: 2026-11-24 18:35（PT）
-- 出典: https://aws.amazon.com/aws-iot-core-custom-domains-credential-provider
+- 機械翻訳の見出し: Amazon Connectの顧客ダッシュボードが、過去の指標を時間間隔でグループ化する機能をサポートするようになりました。
+- 公開: 2026-11-24 09:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-connect-time-interval/
 
-> ⚠ 取得に失敗: HTTP Error 404: 。このままでは解説を書けない（SKILL.md「本文が取れなかったとき」）
+Amazon Connect Customer analytics dashboards now support grouping historical metrics by time interval on trailing widgets, giving contact center managers granular control over how performance data is visualized over time. Trailing widgets now display data grouped by 15-minute, 30-minute, one-hour, daily, and weekly intervals. For example, a workforce manager investigating a spike in average handle time can switch from a daily view to 15-minute intervals to pinpoint the exact period the spike occurred, then zoom out to a weekly view to confirm whether it reflects a broader trend.
 
-## 08. AWS IAM extends trusted identity propagation to IAM federation and IAM Roles Anywhere, and simplifies it in IAM Identity Center
+Time interval grouping on dashboards is available in all AWS regions where Amazon Connect Customer is offered. To learn more, see the Amazon Connect Customer Administrator Guide. To learn more about Amazon Connect Customer, visit the Amazon Connect Customer website.
+
+関連リンク:
+- [regions](https://docs.aws.amazon.com/connect/latest/adminguide/regions.html#amazonconnect_region)
+- [Amazon Connect Customer Administrator Guide.](https://docs.aws.amazon.com/connect/latest/adminguide/dashboard-customize-widgets.html#configure-groupings)
+- [Amazon Connect Customer website](https://aws.amazon.com/connect/)
+
+## 05. Amazon RDS for SQL Server now supports up to 500 databases per instance
+
+- 機械翻訳の見出し: Amazon RDS for SQL Server は、1 インスタンスあたり最大 500 のデータベースをサポートするようになりました。
+- 公開: 2026-11-24 00:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/11/rds-sqlserver-supports-500-databases-per-instance
+
+Amazon Relational Database Service (Amazon RDS) for SQL Server now supports up to 500 databases per DB instance, up from the previous limit of 100. This higher density helps software as a service (SaaS) providers, multi-tenant applications, and other customers who run many databases on a DB instance. Previously, these customers had to spread their databases across several DB instances.
+
+You can use this feature to consolidate databases on fewer DB instances. This simplifies management, reduces the number of DB instances to monitor and patch, and lowers license and infrastructure costs. The 500-database limit applies to DB instances with 4 or more vCPUs (xlarge and larger, excluding burstable instance classes) on all SQL Server versions that Amazon RDS supports. It's available for Single-AZ deployments of Enterprise, Enterprise Developer, Standard, Standard Developer, and Web editions, and for Multi-AZ deployments of Enterprise, Enterprise Developer (using Always On Availability Groups), and Web edition.. Multi-AZ deployments using Database Mirroring, Multi-AZ deployments of Standard Edition, and smaller instances keep their current limits.
+
+This feature is available in all AWS Regions where Amazon RDS for SQL Server is available. To learn more, see Amazon RDS for Microsoft SQL Server User Guide. For pricing details, see Amazon RDS for SQL Server Pricing.
+
+関連リンク:
+- [Amazon Relational Database Service (Amazon RDS) for SQL Server](https://aws.amazon.com/rds/sqlserver/)
+- [Amazon RDS for Microsoft SQL Server User Guide](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html)
+- [Amazon RDS for SQL Server Pricing](https://aws.amazon.com/rds/sqlserver/pricing/)
+
+## 06. AWS CloudFormation makes resource coverage comprehensive with 206 new types
+
+- 機械翻訳の見出し: AWS CloudFormation は、新たに206種類のタイプを追加することで、リソースの適用範囲を包括的にしています。
+- 公開: 2026-11-24 12:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-coverage-expansion/
+
+AWS CloudFormation now supports 206 additional resource types across 88 services, including Amazon SageMaker Hub, Amazon Bedrock AgentCore PolicyEngine, and Amazon EC2 Snapshot. This closes key gaps in CloudFormation coverage and helps customers to standardize on safe and scalable infrastructure management workflows. The launch utilized a new AI-driven internal framework to collapse the costs of onboarding resource types to CloudFormation, setting up CloudFormation for continued coverage expansion. AWS Cloud Control API supports all new resource types that CloudFormation supports. Additionally, Cloud Control API now supports 224 read-only resource types across 99 services, making it easier to find and inspect existing AWS resources.
+
+CloudFormation resource coverage is available across all AWS Regions where the underlying service is available.
+
+To learn more, visit the AWS resource and property types reference, the Cloud Control API resource list, and the AWS CloudFormation User Guide.
+
+関連リンク:
+- [AWS resource and property types reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-template-resource-type-ref.html)
+- [Cloud Control API resource list](https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/supported-resources.html)
+- [AWS CloudFormation User Guide](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html)
+
+## 07. AWS IAM extends trusted identity propagation to IAM federation and IAM Roles Anywhere, and simplifies it in IAM Identity Center
 
 - 機械翻訳の見出し: AWS IAM は、IAM フェデレーションおよび IAM Roles Anywhere まで信頼されたアイデンティティの伝播を拡張し、IAM アイデンティティセンターでそれを簡素化しました。
 - 公開: 2026-11-24 22:00（PT）
@@ -126,3 +118,11 @@ TIP for IAM federation, IAM Roles Anywhere, IAM outbound identity federation, an
 - [Trusted Identity Propagation for IAM documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip.html)
 - [Trusted Identity Propagation in IAM Identity Center documentation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html)
 - [TIP launch blog](https://aws.amazon.com/blogs/security/know-the-identity-behind-the-role-authorize-and-audit-with-trusted-identity-propagation/)
+
+## 08. AWS IoT Core は、AWS IoT クレデンシャルプロバイダー用にカスタムドメイン名をサポートするようになりました。（原題を取得できず。機械翻訳の見出し）
+
+- 機械翻訳の見出し: AWS IoT Core は、AWS IoT クレデンシャルプロバイダー用にカスタムドメイン名をサポートするようになりました。
+- 公開: 2026-11-24 18:35（PT）
+- 出典: https://aws.amazon.com/aws-iot-core-custom-domains-credential-provider
+
+> ⚠ 本文なし: 取得に失敗: HTTP Error 404: 。このままでは解説を書けない（SKILL.md「本文が取れなかったとき」）

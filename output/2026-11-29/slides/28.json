@@ -1,97 +1,111 @@
 {
-  "service": "Amazon S3 Metadata",
-  "icon": "s3",
-  "kind": "料金",
-  "title": "S3 Metadata のライブインベントリテーブルの月額料金を廃止",
-  "lead": "これまで**10 億オブジェクト超**のバケットだけにかかっていた月額料金がなくなり、**どのサイズのバケットも同じ料金**になる。",
+  "service": "AWS Quick",
+  "icon": null,
+  "category": "Business-Applications",
+  "kind": "プレビュー",
+  "title": "AWS Quick が仕事の変化を拾い、先回りでフォローアップ",
+  "lead": "見逃した会議や参加していないスレッドの変化も、**プロンプトなし**で拾い、**あなたのやり方で**フォローアップを準備する。",
   "points": [
     {
       "head": "何が変わった",
-      "text": "10 億を超えるオブジェクトを持つバケットは、テーブルを最新に保つために月額料金を払っていた。これが廃止される。"
+      "text": "質問への回答や Feed での更新集約に加え、メール・会議・チャット・ドキュメント・ダッシュボード・ニュースから重要な変化を見つける。"
     },
     {
-      "head": "テーブルとは",
-      "text": "バケット内の全オブジェクトとメタデータを常に更新する Apache Iceberg テーブル。アプリや AI エージェントが SQL で問い合わせる。"
+      "head": "緊急度で仕分け",
+      "text": "例: 新しい価格が出たら、約束した提案書を修正し、急ぎならスマホに通知。急がないものは Quick や Feed で待つ。"
     },
     {
-      "head": "対象と条件",
-      "text": "**2026 年 12 月 1 日**から、S3 Metadata が使える全リージョンで適用。既存のテーブルにも自動で適用される。"
+      "head": "安心な点",
+      "text": "利用者の設定は不要で、既存の権限の範囲で動く。出典を示し、**承認なしには何も送らない**。"
     }
   ],
-  "visual": [
-    {
-      "type": "table",
-      "head": [
-        "バケットの規模",
-        "これまで",
-        "12 月 1 日から"
-      ],
-      "highlight_col": 2,
-      "rows": [
-        [
-          "10 億オブジェクト以下",
-          "月額料金なし",
-          "月額料金なし"
-        ],
-        [
-          "10 億オブジェクト超",
-          "月額料金あり",
-          "月額料金なし"
-        ]
-      ]
-    },
-    {
-      "type": "architecture",
-      "grid": [
-        3,
-        1
-      ],
-      "nodes": [
-        {
-          "id": "b",
-          "icon": "amazon-simple-storage-service-bucket-with-objects",
-          "label": "S3 バケット",
-          "col": 1,
-          "row": 1
-        },
-        {
-          "id": "t",
-          "icon": "data-table",
-          "label": "ライブインベントリ\nテーブル (Iceberg)",
-          "col": 2,
-          "row": 1,
-          "highlight": true
-        },
-        {
-          "id": "u",
-          "icon": "generic-application",
-          "label": "アプリ・\nAI エージェント",
-          "col": 3,
-          "row": 1
-        }
-      ],
-      "edges": [
-        {
-          "from": "b",
-          "to": "t",
-          "label": "常に更新"
-        },
-        {
-          "from": "u",
-          "to": "t",
-          "label": "SQL"
-        }
-      ]
-    }
-  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "mail",
+        "icon": "email",
+        "label": "メール・会議\nチャット",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "doc",
+        "icon": "document",
+        "label": "ドキュメント・\nダッシュボード等",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "id": "quick",
+        "box": true,
+        "label": "AWS Quick\n変化を検出",
+        "col": 2,
+        "row": 1.5,
+        "badge": "NEW"
+      },
+      {
+        "id": "draft",
+        "box": true,
+        "label": "フォローアップ\nを準備",
+        "col": 3,
+        "row": 1.5
+      },
+      {
+        "id": "phone",
+        "icon": "mobile",
+        "label": "急ぎは\nスマホに通知",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "feed",
+        "box": true,
+        "label": "急がないものは\nQuick / Feed",
+        "col": 4,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "mail",
+        "to": "quick"
+      },
+      {
+        "from": "doc",
+        "to": "quick"
+      },
+      {
+        "from": "quick",
+        "to": "draft",
+        "accent": true
+      },
+      {
+        "from": "draft",
+        "to": "phone",
+        "route": "vh"
+      },
+      {
+        "from": "draft",
+        "to": "feed",
+        "route": "vh"
+      }
+    ],
+    "caption": "プロジェクトや優先度など、Quick が既に知っていることを起点に判断する"
+  },
   "facts": [
     {
-      "label": "適用開始",
-      "value": "2026 年 12 月 1 日"
+      "label": "提供状況",
+      "value": "プレビュー（管理者が申し込み）"
     },
     {
       "label": "リージョン",
-      "value": "S3 Metadata の全提供リージョン"
+      "value": "AWS Quick が使える全リージョン"
     }
-  ]
+  ],
+  "note": "AWS Quick の公式アイコンがパッケージに無い（Amazon Quick Suite はあるが同一サービスかを原文で確認できない）ため icon: null と box にした"
 }

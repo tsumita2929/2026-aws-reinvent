@@ -1,103 +1,97 @@
 {
-  "service": "AWS Quick",
-  "icon": null,
-  "category": "Business-Applications",
-  "kind": "プレビュー",
-  "title": "AWS Quick で計画し、Kiro に開発を引き継げるように",
-  "lead": "Quick でまとめた調査を**タスクの概要**にして、PC 上で Kiro セッションを開始。Kiro のクレジットを Quick と**共有するライセンス**も登場。",
+  "service": "Amazon S3 Metadata",
+  "icon": "s3",
+  "kind": "料金",
+  "title": "S3 Metadata のライブインベントリテーブルの月額料金を廃止",
+  "lead": "これまで**10 億オブジェクト超**のバケットだけにかかっていた月額料金がなくなり、**どのサイズのバケットも同じ料金**になる。",
   "points": [
     {
       "head": "何が変わった",
-      "text": "Quick のデスクトップアプリで計画した内容を、文脈を説明し直さずに Kiro へ渡してソフトウェアを作らせられる。"
+      "text": "10 億を超えるオブジェクトを持つバケットは、テーブルを最新に保つために月額料金を払っていた。これが廃止される。"
     },
     {
-      "head": "進め方",
-      "text": "複数のセッションを Quick から並行して操作。Kiro の質問には Quick が回答案を作り、権限設定外の操作の前は Kiro が承認を求める。"
+      "head": "テーブルとは",
+      "text": "バケット内の全オブジェクトとメタデータを常に更新する Apache Iceberg テーブル。アプリや AI エージェントが SQL で問い合わせる。"
     },
     {
-      "head": "共有ライセンス",
-      "text": "Kiro のクレジットプールを Quick にも拡張。上限は Kiro コンソールで設定し、両方の使用量を Quick のダッシュボードで確認。"
+      "head": "対象と条件",
+      "text": "**2026 年 12 月 1 日**から、S3 Metadata が使える全リージョンで適用。既存のテーブルにも自動で適用される。"
     }
   ],
   "visual": [
     {
-      "type": "metrics",
-      "items": [
-        {
-          "value": "$20",
-          "label": "Kiro 1 シートの月額"
-        },
-        {
-          "value": "500",
-          "label": "1 シートで増える月間クレジット",
-          "note": "同じアカウント・リージョン内で共有"
-        }
+      "type": "table",
+      "head": [
+        "バケットの規模",
+        "これまで",
+        "12 月 1 日から"
+      ],
+      "highlight_col": 2,
+      "rows": [
+        [
+          "10 億オブジェクト以下",
+          "月額料金なし",
+          "月額料金なし"
+        ],
+        [
+          "10 億オブジェクト超",
+          "月額料金あり",
+          "月額料金なし"
+        ]
       ]
     },
     {
       "type": "architecture",
       "grid": [
-        4,
+        3,
         1
       ],
       "nodes": [
         {
-          "id": "user",
-          "icon": "user",
-          "label": "利用者",
+          "id": "b",
+          "icon": "amazon-simple-storage-service-bucket-with-objects",
+          "label": "S3 バケット",
           "col": 1,
           "row": 1
         },
         {
-          "id": "quick",
-          "box": true,
-          "label": "AWS Quick\nデスクトップアプリ",
-          "col": 2.2,
-          "row": 1
+          "id": "t",
+          "icon": "data-table",
+          "label": "ライブインベントリ\nテーブル (Iceberg)",
+          "col": 2,
+          "row": 1,
+          "highlight": true
         },
         {
-          "id": "kiro",
-          "box": true,
-          "label": "Kiro セッション\n(複数を並行)",
-          "col": 3.8,
-          "row": 1,
-          "badge": "NEW"
+          "id": "u",
+          "icon": "generic-application",
+          "label": "アプリ・\nAI エージェント",
+          "col": 3,
+          "row": 1
         }
       ],
       "edges": [
         {
-          "from": "user",
-          "to": "quick",
-          "label": "調査"
+          "from": "b",
+          "to": "t",
+          "label": "常に更新"
         },
         {
-          "from": "quick",
-          "to": "kiro",
-          "label": "タスク概要",
-          "accent": true,
-          "shift": -10
-        },
-        {
-          "from": "kiro",
-          "to": "quick",
-          "label": "質問",
-          "dashed": true,
-          "shift": 10,
-          "dy": 34
+          "from": "u",
+          "to": "t",
+          "label": "SQL"
         }
-      ],
-      "caption": "共有ライセンスは IAM Identity Center を使う新規の Quick 顧客と、Kiro のクレジットプール利用中の顧客が対象"
+      ]
     }
   ],
   "facts": [
     {
-      "label": "提供状況",
-      "value": "プレビュー（管理者が申し込み）"
+      "label": "適用開始",
+      "value": "2026 年 12 月 1 日"
     },
     {
       "label": "リージョン",
-      "value": "米国東部（バージニア北部）、欧州（フランクフルト）"
+      "value": "S3 Metadata の全提供リージョン"
     }
-  ],
-  "note": "AWS Quick の公式アイコンがパッケージに無い（Amazon Quick Suite はあるが同一サービスかを原文で確認できない）ため icon: null と box にした"
+  ]
 }

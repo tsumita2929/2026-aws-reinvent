@@ -1,87 +1,22 @@
 {
-  "service": "Amazon SageMaker Unified Studio",
-  "icon": "amazon-sagemaker",
+  "service": "Amazon SageMaker AI",
+  "icon": "sagemaker",
   "kind": "新機能",
-  "title": "ドメインの利用状況を日次で残すシステムテーブルが登場",
-  "lead": "プロジェクト・ユーザープロファイル・リソースの**日次スナップショット**を、自分のアカウントの **S3 Tables（Iceberg）**に保存する。",
+  "title": "SageMaker AI optimizer で評価・改善・監視を一本化",
+  "lead": "AI エージェントがユースケースを**評価基準**に落とし込み、品質・レイテンシー・コストを満たすモデルを探す・作る。本番に出した後も基準を守らせる。",
   "points": [
-    {
-      "head": "何が分かる",
-      "text": "伸びているドメインユニットやプロジェクト、環境が使うブループリント、ノートブック・資産・サブスクリプションの推移。"
-    },
-    {
-      "head": "中身",
-      "text": "ドメインごとに 2 テーブル（ドメインリソース / ユーザープロファイル）。リソースは環境や接続など **13 カテゴリ**。"
-    },
-    {
-      "head": "使うには",
-      "text": "Domain Management ポータルの Monitoring から。既製の可視化のほか、Athena や Redshift で SQL も使える。"
-    }
+    {"head": "何が変わった", "text": "データ準備・評価・カスタマイズ・デプロイ・監視を **1 つのワークフロー**に。これまでは手順ごとに別ツールで何週間もかかりがちだった。"},
+    {"head": "最適化の選択肢", "text": "プロンプト最適化、ハイパーパラメータ最適化、SFT・RFT・DPO。どれが**最も安いか**も示され、選んだものを実行する。"},
+    {"head": "使うには", "text": "SageMaker Studio、または Claude・Codex・Kiro などのコーディングエージェントから使う。"}
   ],
-  "visual": {
-    "type": "architecture",
-    "grid": [
-      3,
-      2
-    ],
-    "nodes": [
-      {
-        "id": "dom",
-        "icon": "amazon-sagemaker",
-        "label": "Unified Studio\nドメイン",
-        "col": 1,
-        "row": 1.5
-      },
-      {
-        "id": "tbl",
-        "icon": "s3-tables",
-        "label": "システムテーブル\n（S3 Tables）",
-        "col": 2,
-        "row": 1.5,
-        "badge": "NEW"
-      },
-      {
-        "id": "ath",
-        "icon": "athena",
-        "label": "Amazon Athena",
-        "col": 3,
-        "row": 1
-      },
-      {
-        "id": "rs",
-        "icon": "redshift",
-        "label": "Amazon Redshift",
-        "col": 3,
-        "row": 2
-      }
-    ],
-    "edges": [
-      {
-        "from": "dom",
-        "to": "tbl",
-        "accent": true,
-        "label": "日次"
-      },
-      {
-        "from": "tbl",
-        "to": "ath"
-      },
-      {
-        "from": "tbl",
-        "to": "rs"
-      }
-    ],
-    "caption": "SQL で分析。Iceberg 互換エンジンや Kiro などの AI エージェントからも使える"
-  },
+  "visual": {"type": "steps", "items": [
+    {"title": "ユースケースを評価基準に", "text": "品質・レイテンシー・コストの基準をエージェントが作る"},
+    {"title": "候補モデルを評価して順位付け", "text": "今使っているモデルも含め、リーダーボードで比較"},
+    {"title": "満たさなければ最適化", "text": "選んだ手法を、基準を満たすまで実行"},
+    {"title": "デプロイして監視", "text": "本番トラフィックの一部を採点し、品質が落ちたら通知"}
+  ]},
   "facts": [
-    {
-      "label": "保持期間",
-      "value": "既定 365 日（変更可）"
-    },
-    {
-      "label": "リージョン",
-      "value": "Unified Studio の全提供リージョン"
-    }
+    {"label": "リージョン", "value": "米国東部（バージニア北部）・米国西部（オレゴン）"}
   ],
-  "note": "料金・提供状況（GA / プレビュー）の記載なし。パーティション分割とコンパクションは AWS が管理。"
+  "note": "料金・提供状況（GA / プレビュー）は原文に記載なし。"
 }

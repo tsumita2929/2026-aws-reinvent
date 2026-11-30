@@ -1,69 +1,120 @@
 {
-  "service": "Amazon Connect Customer",
-  "icon": "connect",
-  "kind": "機能強化",
-  "title": "ダッシュボードの過去指標を 15 分〜週単位でグループ化",
-  "lead": "分析ダッシュボードの **trailing ウィジェット**で、過去のメトリクスを**時間間隔ごと**にまとめて表示できるように。",
+  "service": "Amazon OpenSearch Service",
+  "icon": "opensearch",
+  "kind": "新機能",
+  "title": "OpenSearch の新エンジンが分散 JOIN とクエリ DSL に対応",
+  "lead": "PPL / SQL の **1 クエリ**で、エラーログをトレースやデプロイ情報と結び付けられる。関連データを 1 つのインデックスに**コピーする必要がない**。",
   "points": [
     {
       "head": "何が変わった",
-      "text": "trailing ウィジェットのデータを、**15 分**から**週**までの間隔でグループ化して表示できる。"
+      "text": "新エンジンが**分散 JOIN**・高カーディナリティ集計・query DSL に対応。JOIN と集計はデータノードに分散して実行。"
     },
     {
       "head": "うれしい点",
-      "text": "コンタクトセンターのマネージャーが、パフォーマンスの推移をどの粒度で見るかを細かく選べる。"
+      "text": "数百万のホスト・ユーザー・テナントにわたる障害の影響を測れる。routing key で関連ドキュメントを同じシャードに置ける。"
     },
     {
-      "head": "使いどころ",
-      "text": "平均処理時間の急増を、日単位から 15 分単位に切り替えて時間帯を特定し、週単位に広げて傾向かを確かめる。"
+      "head": "使うには",
+      "text": "ドメインを **OpenSearch 3.9** の新エンジンで作成またはアップグレード。query DSL の既存アプリも、対応ワークロードなら書き換え不要。"
     }
   ],
-  "visual": [
-    {
-      "type": "tiles",
-      "title": "選べる時間間隔",
-      "cols": 5,
-      "items": [
-        {
-          "label": "15 分"
-        },
-        {
-          "label": "30 分"
-        },
-        {
-          "label": "1 時間"
-        },
-        {
-          "label": "日"
-        },
-        {
-          "label": "週"
-        }
-      ]
-    },
-    {
-      "type": "steps",
-      "title": "例：平均処理時間（AHT）の急増を調べる",
-      "items": [
-        {
-          "title": "日単位の表示から調べ始める"
-        },
-        {
-          "title": "15 分間隔に切り替える",
-          "text": "急増した時間帯をピンポイントで特定"
-        },
-        {
-          "title": "週単位に広げる",
-          "text": "一時的か、より大きな傾向かを確認"
-        }
-      ]
-    }
-  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      3
+    ],
+    "nodes": [
+      {
+        "id": "user",
+        "icon": "users",
+        "label": "エンジニア・\nAI エージェント",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "id": "app",
+        "icon": "generic-application",
+        "label": "既存のアプリ・\nアラート",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "os",
+        "icon": "opensearch",
+        "label": "新エンジン\nOpenSearch 3.9",
+        "col": 2,
+        "row": 2,
+        "highlight": true
+      },
+      {
+        "id": "logs",
+        "icon": "logs",
+        "label": "ログ",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "traces",
+        "icon": "amazon-opensearch-service-traces",
+        "label": "トレース",
+        "col": 4,
+        "row": 2
+      },
+      {
+        "id": "meta",
+        "box": true,
+        "label": "オーナー・\nデプロイ情報",
+        "col": 4,
+        "row": 3
+      }
+    ],
+    "edges": [
+      {
+        "from": "user",
+        "to": "os",
+        "label": "PPL / SQL",
+        "accent": true
+      },
+      {
+        "from": "app",
+        "to": "os",
+        "label": "query DSL",
+        "route": "hv"
+      },
+      {
+        "from": "os",
+        "to": "logs",
+        "dir": "none"
+      },
+      {
+        "from": "os",
+        "to": "traces",
+        "dir": "none",
+        "label": "分散 JOIN",
+        "accent": true
+      },
+      {
+        "from": "os",
+        "to": "meta",
+        "dir": "none"
+      }
+    ],
+    "caption": "別々のインデックスのまま 1 クエリで結合できる"
+  },
   "facts": [
     {
+      "label": "バージョン",
+      "value": "OpenSearch 3.9（新エンジン）"
+    },
+    {
+      "label": "料金",
+      "value": "追加料金なし"
+    },
+    {
       "label": "リージョン",
-      "value": "Amazon Connect Customer の全提供リージョン"
+      "value": "東京を含む 12 リージョン"
     }
   ],
-  "note": "設定方法（ウィジェットのどこで切り替えるか）は原文本文に記載なし。料金の記載なし。"
+  "note": "対象リージョン: 米国東部 2・米国西部（オレゴン）・カナダ（中部）・ムンバイ・シンガポール・シドニー・東京・フランクフルト・アイルランド・ロンドン・スペイン（計 12）。query DSL のメリットは『supported analytics workloads』に限る。"
 }

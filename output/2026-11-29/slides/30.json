@@ -1,31 +1,29 @@
 {
-  "service": "Amazon S3",
-  "icon": "s3",
+  "service": "Amazon EC2",
+  "icon": "ec2",
   "kind": "新機能",
-  "title": "マルチパートアップロードの完了前にパートを読めるように",
-  "lead": "新しい **`GetPart` API** で、届いたパートから後続の処理を始められる。**アップロードと処理を並行**させてパイプラインを速くできる。",
+  "title": "EC2 に最大 48TB メモリの U8inh インスタンスが登場",
+  "lead": "EC2 で**最もメモリが多い**インスタンス。**最大 2,064 vCPU・48TB** で、最大規模の SAP HANA インメモリ DB 向けに作られた。",
   "points": [
-    {"head": "何が変わった", "text": "各パートが届いた時点で読み出せる。パート全体またはパート内のバイト範囲を、アップロード中も完了後も取得できる。"},
-    {"head": "届いた合図", "text": "新しいイベント通知 `s3:MultipartUpload:PartUploaded` が、パートを読めるようになったことを知らせる。"},
-    {"head": "使うには", "text": "アップロードの方法は今のまま。最新の AWS CLI / AWS SDK に更新する。メディア取り込みや AI 文字起こしなどに向く。"}
+    {"head": "何が変わった", "text": "HPE Compute Scale-Up Server 3250 が基盤。Intel Xeon 6（Granite Rapids）と第 6 世代 AWS Nitro System を搭載。"},
+    {"head": "U7inh との比較", "text": "U7inh-32TB 比で EBS IOPS が **43% 増**。aSAPS は U7inh 比で 20% 高い。複数ノード構成を 1 台に集約できる。"},
+    {"head": "使うには", "text": "AWS のアカウントチームに問い合わせる。RISE with SAP プログラムでも利用できる。"}
   ],
-  "visual": {"type": "architecture", "grid": [3, 2],
-    "nodes": [
-      {"id": "up", "icon": "client", "label": "アップロード元", "col": 1, "row": 1},
-      {"id": "s3", "icon": "amazon-simple-storage-service-bucket", "label": "汎用バケット", "col": 2, "row": 1},
-      {"id": "evt", "box": true, "label": "PartUploaded\nイベント通知", "col": 3, "row": 1, "badge": "NEW"},
-      {"id": "app", "icon": "generic-application", "label": "後続の処理\n(トランスコードなど)", "col": 3, "row": 2}
-    ],
-    "edges": [
-      {"from": "up", "to": "s3", "step": 1, "label": "パート送信"},
-      {"from": "s3", "to": "evt", "step": 2},
-      {"from": "evt", "to": "app", "step": 3},
-      {"from": "s3", "to": "app", "route": "vh", "label": "GetPart", "accent": true}
-    ],
-    "caption": "残りのパートのアップロードが続いている間に、届いた分から処理を始める"},
+  "visual": [
+    {"type": "metrics", "items": [
+      {"value": "48TB", "label": "メモリ", "note": "EC2 インスタンスで最大"},
+      {"value": "2,064", "label": "vCPU", "note": "最大"},
+      {"value": "50%", "label": "ネットワーク・EBS 帯域の増加", "note": "U7inh-32TB 比"}
+    ]},
+    {"type": "tiles", "title": "SAP 認定済み", "cols": 3, "items": [
+      {"label": "Business Suite\non HANA"},
+      {"label": "S/4HANA"},
+      {"label": "Data Mart Solutions\non HANA"},
+      {"label": "Business Warehouse\non HANA"},
+      {"label": "BW/4HANA"}
+    ]}
+  ],
   "facts": [
-    {"label": "対象", "value": "汎用バケット"},
-    {"label": "リージョン", "value": "全 AWS リージョン"},
-    {"label": "必要なもの", "value": "最新の AWS CLI / AWS SDK"}
+    {"label": "リージョン", "value": "米国東部（バージニア北部）・米国西部（オレゴン）"}
   ]
 }

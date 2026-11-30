@@ -22,23 +22,7 @@ You can create a Neptune Graph Sessions graph using the AWS Management Console, 
 - [Neptune Analytics User Guide](https://docs.aws.amazon.com/neptune-analytics/latest/userguide/gettingStarted.html)
 - [Amazon Neptune pricing page](https://aws.amazon.com/neptune/pricing/)
 
-## 02. Amazon CloudWatch announces basic OpenTelemetry enrichment at no additional cost
-
-- 機械翻訳の見出し: Amazon CloudWatch が基本的な OpenTelemetry のエンハンスメントを追加料金なしで提供開始
-- 公開: 2026-11-27 13:03（PT）
-- 出典: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-opentelemetry-enrichment/
-
-Amazon CloudWatch now offers basic OpenTelemetry enrichment for AWS service metrics at no additional cost. Basic enrichment turns the metrics that AWS services publish to CloudWatch into OpenTelemetry data points you can query with PromQL. It covers metrics that identify a resource, such as Amazon EC2 CPUUtilization with an InstanceId dimension. Enriched metrics get resource attributes for the Amazon Resource Name, cloud provider, Region, and account ID, plus an instrumentation scope naming the source service. Your original CloudWatch dimensions become data point attributes.
-
-To query AWS resource tags as PromQL labels, choose resource tag enrichment instead. It is charged as OTel Vended Metric Enrichment, and you can switch levels at any time. Your AWS service metrics stay available through existing CloudWatch APIs.
-
-When you set up CloudWatch Omni, basic enrichment is enabled by default, so you can query your AWS service metrics with PromQL right away. Any account can also enable it directly in the CloudWatch console, AWS Command Line Interface, or the AWS SDKs. Basic enrichment is available in all AWS Regions where CloudWatch OpenTelemetry metrics are supported. To learn more, see AWS vended metrics in OpenTelemetry format. For pricing, see Amazon CloudWatch pricing.
-
-関連リンク:
-- [AWS vended metrics in OpenTelemetry format](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTelEnrichment.html)
-- [Amazon CloudWatch pricin](https://aws.amazon.com/cloudwatch/pricing/)
-
-## 03. Amazon Timestream for InfluxDB 3 now supports heterogeneous clusters
+## 02. Amazon Timestream for InfluxDB 3 now supports heterogeneous clusters
 
 - 機械翻訳の見出し: Amazon Timestream for InfluxDB 3 が異種クラスターをサポートするようになりました
 - 公開: 2026-11-27 14:30（PT）
@@ -54,3 +38,19 @@ There is no additional charge, and you pay the standard price for each node at t
 - [Regions](https://docs.aws.amazon.com/general/latest/gr/timestream.html)
 - [Amazon Timestream for InfluxDB documentation](https://docs.aws.amazon.com/timestream/)
 - [pricing page](https://aws.amazon.com/timestream/pricing/)
+
+## 03. Amazon CloudWatch announces basic OpenTelemetry enrichment at no additional cost
+
+- 機械翻訳の見出し: Amazon CloudWatch が基本的な OpenTelemetry のエンハンスメントを追加料金なしで提供開始
+- 公開: 2026-11-27 13:03（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-opentelemetry-enrichment/
+
+Amazon CloudWatch now offers basic OpenTelemetry enrichment for AWS service metrics at no additional cost. Basic enrichment turns the metrics that AWS services publish to CloudWatch into OpenTelemetry data points you can query with PromQL. It covers metrics that identify a resource, such as Amazon EC2 CPUUtilization with an InstanceId dimension. Enriched metrics get resource attributes for the Amazon Resource Name, cloud provider, Region, and account ID, plus an instrumentation scope naming the source service. Your original CloudWatch dimensions become data point attributes.
+
+To query AWS resource tags as PromQL labels, choose resource tag enrichment instead. It is charged as OTel Vended Metric Enrichment, and you can switch levels at any time. Your AWS service metrics stay available through existing CloudWatch APIs.
+
+When you set up CloudWatch Omni, basic enrichment is enabled by default, so you can query your AWS service metrics with PromQL right away. Any account can also enable it directly in the CloudWatch console, AWS Command Line Interface, or the AWS SDKs. Basic enrichment is available in all AWS Regions where CloudWatch OpenTelemetry metrics are supported. To learn more, see AWS vended metrics in OpenTelemetry format. For pricing, see Amazon CloudWatch pricing.
+
+関連リンク:
+- [AWS vended metrics in OpenTelemetry format](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTelEnrichment.html)
+- [Amazon CloudWatch pricin](https://aws.amazon.com/cloudwatch/pricing/)

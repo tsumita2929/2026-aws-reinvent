@@ -1,72 +1,119 @@
 {
-  "service": "AWS Glue",
-  "icon": "glue",
+  "service": "AWS Backup",
+  "icon": "backup",
   "kind": "新機能",
-  "title": "AWS Glue に Graviton ワーカー、最大 34% 低コスト",
-  "lead": "x86 ワーカー比で**最大 30% 高速**・**10% 安価**。ワーカータイプを変えるだけで移行でき、ジョブのロジックはそのまま。",
+  "title": "AWS Backup がオンプレミスと自己管理ワークロードに対応",
+  "lead": "**Cohesity** のデータ保護技術を使い、AWS と**同じバックアップポリシー・ボールト・セキュリティ管理**でまとめて保護できる。",
   "points": [
     {
-      "head": "何が変わった",
-      "text": "汎用・メモリ最適化の**全サイズ**で Graviton を選べる。本番 ETL から TB 規模のバッチ、メモリを使う結合・集計まで。"
+      "head": "対象",
+      "text": "オンプレミスの物理サーバー、NAS ファイル共有、VMware VM。Oracle と SQL Server はオンプレミスでも AWS 上の自己管理でも可。"
     },
     {
       "head": "うれしい点",
-      "text": "AWS Glue 6.0 で下がった料金に上乗せで節約できる。Glue ノートブックも速く安くなり、セッションあたりのコストが下がる。"
+      "text": "復旧ポイントを標準または**論理的にエアギャップされた**ボールトへコピーし、クラウドと同じランサムウェア対策を適用できる。"
     },
     {
       "head": "使うには",
-      "text": "ジョブの作成・更新時に Graviton のワーカータイプを選ぶ。**Glue 6.1 からは既定**なので、新しいジョブは初回から安い。"
+      "text": "コンソールか CLI でアプライアンスを入手して自環境に配置。保護したいリソースを登録し、バックアッププランに割り当てる。"
     }
   ],
-  "visual": [
-    {
-      "type": "metrics",
-      "items": [
-        {
-          "value": "最大34%",
-          "label": "コスト削減"
-        },
-        {
-          "value": "最大30%",
-          "label": "高速化",
-          "note": "x86 ワーカー比"
-        },
-        {
-          "value": "10%",
-          "label": "低価格",
-          "note": "x86 ワーカー比"
-        }
-      ]
-    },
-    {
-      "type": "tiles",
-      "cols": 3,
-      "title": "Graviton を選べる対象",
-      "items": [
-        {
-          "label": "汎用ワーカー",
-          "note": "全サイズ"
-        },
-        {
-          "label": "メモリ最適化ワーカー",
-          "note": "全サイズ"
-        },
-        {
-          "label": "AWS Glue ノートブック",
-          "note": "速く・安く"
-        }
-      ]
-    }
-  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "groups": [
+      {
+        "kind": "datacenter",
+        "label": "オンプレミス",
+        "cells": [
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "kind": "aws-cloud",
+        "cells": [
+          3,
+          1,
+          4,
+          2
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "srv",
+        "icon": "servers",
+        "label": "物理サーバー・\nNAS・VMware VM",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "db",
+        "icon": "database",
+        "label": "Oracle /\nSQL Server",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "id": "appl",
+        "box": true,
+        "label": "バックアップ\nアプライアンス",
+        "col": 2,
+        "row": 1.5,
+        "badge": "NEW"
+      },
+      {
+        "id": "backup",
+        "icon": "backup",
+        "label": "AWS Backup",
+        "col": 3,
+        "row": 1.5
+      },
+      {
+        "id": "vault",
+        "icon": "aws-backup-backup-vault",
+        "label": "ボールト\n(標準 / エアギャップ)",
+        "col": 4,
+        "row": 1.5
+      }
+    ],
+    "edges": [
+      {
+        "from": "srv",
+        "to": "appl"
+      },
+      {
+        "from": "db",
+        "to": "appl"
+      },
+      {
+        "from": "appl",
+        "to": "backup",
+        "accent": true
+      },
+      {
+        "from": "backup",
+        "to": "vault",
+        "label": "コピー"
+      }
+    ],
+    "caption": "アプライアンスは Cohesity 製で、Amazon VPC 内にも置ける（AWS 上の自己管理 DB 向け）"
+  },
   "facts": [
     {
-      "label": "対象",
-      "value": "AWS Glue 6.0 以降"
+      "label": "料金",
+      "value": "従量課金（長期保管はコールドストレージで低コスト）"
     },
     {
-      "label": "リージョン",
-      "value": "全商用・GovCloud (US)・中国リージョン"
+      "label": "サポート",
+      "value": "AWS がサポート"
     }
   ],
-  "note": "『最大 34%』は原文の見出しにのみあり、本文に算出根拠の記載なし（本文は 30% 高速・10% 安価）。"
+  "note": "提供リージョンは原文では feature availability ページ参照のみで、記載していない。GA / プレビューの明記なし。"
 }

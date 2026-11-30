@@ -1,133 +1,80 @@
 {
-  "service": "AWS Payments Manager",
-  "icon": null,
-  "category": "Cloud-Financial-Management",
-  "kind": "新サービス",
-  "title": "AWS Payments Manager が支払いの不一致を自動で検出",
-  "lead": "財務部門向けの **Microsoft Teams アプリ**。調達ポータルの記録と AWS の売掛金記録を**1 画面で突き合わせ**、不一致を自動で示す。",
+  "service": "Amazon OpenSearch Service",
+  "icon": "opensearch",
+  "kind": "機能強化",
+  "title": "OpenSearch Service が 1 兆規模のベクトル検索に対応",
+  "lead": "1 つのドメインで**兆規模のベクトル**を保存・検索できる。コスト最適化ベクトルストレージなら、既定設定よりベクトルあたり **40 倍以上安く**運用できる。",
   "points": [
     {
-      "head": "何が変わった",
-      "text": "これまでは SAP Ariba や Coupa の記録を表計算とメールで手作業で照合。見落としが延滞料やアカウント制限につながっていた。"
-    },
-    {
       "head": "うれしい点",
-      "text": "全支払いアカウントの課題を 1 つの一覧に。調達ポータルと AWS 両方の期日から出すスコアで、遅れの原因が支払いか請求書の到着かを見分けられる。"
+      "text": "エージェントの会話やツール結果でベクトルは数千億規模へ。コストのためにデータを消さず、**コーパス全体**を検索できる。"
     },
     {
-      "head": "対象と条件",
-      "text": "**追加料金なし**。連携先は SAP Ariba と Coupa。Zip・Tradeshift・iNotas・Taulia は 2027 年に対応予定。"
+      "head": "仕組み",
+      "text": "よく検索されるデータはホット層に置き、残りは低コストのストレージ上で検索・書き込みを続けられる。"
+    },
+    {
+      "head": "使うには",
+      "text": "OpenSearch 3.9 で **OI2 インスタンス**のドメインを作成する。"
     }
   ],
-  "visual": {
-    "type": "compare",
-    "left": {
-      "label": "これまで：手作業で照合",
-      "diagram": {
-        "grid": [
-          3,
-          1
-        ],
-        "nodes": [
-          {
-            "id": "p",
-            "box": true,
-            "label": "調達\nポータル",
-            "col": 1,
-            "row": 1
-          },
-          {
-            "id": "u",
-            "icon": "user",
-            "label": "経理担当",
-            "col": 2,
-            "row": 1
-          },
-          {
-            "id": "a",
-            "box": true,
-            "label": "AWS の\n売掛金記録",
-            "col": 3,
-            "row": 1
-          }
-        ],
-        "edges": [
-          {
-            "from": "p",
-            "to": "u",
-            "dashed": true
-          },
-          {
-            "from": "a",
-            "to": "u",
-            "dashed": true
-          }
-        ]
-      },
+  "visual": [
+    {
+      "type": "metrics",
       "items": [
-        "表計算とメールで突き合わせ",
-        "見落とすと延滞料が発生",
-        "アカウント制限のリスク"
+        {
+          "value": "25ms未満",
+          "label": "p90 レイテンシー",
+          "note": "ホットデータ"
+        },
+        {
+          "value": "90%超",
+          "label": "リコール"
+        },
+        {
+          "value": "40倍以上",
+          "label": "ベクトルあたりの低コスト",
+          "note": "既定設定比"
+        }
       ]
     },
-    "right": {
-      "label": "これから：Teams で一元表示",
-      "diagram": {
-        "grid": [
-          3,
-          1
-        ],
-        "nodes": [
-          {
-            "id": "p",
-            "box": true,
-            "label": "調達\nポータル",
-            "col": 1,
-            "row": 1
-          },
-          {
-            "id": "m",
-            "icon": "generic-application",
-            "label": "Payments\nManager",
-            "col": 2,
-            "row": 1,
-            "highlight": true
-          },
-          {
-            "id": "a",
-            "box": true,
-            "label": "AWS の\n売掛金記録",
-            "col": 3,
-            "row": 1
-          }
-        ],
-        "edges": [
-          {
-            "from": "p",
-            "to": "m"
-          },
-          {
-            "from": "a",
-            "to": "m"
-          }
-        ]
-      },
+    {
+      "type": "tiles",
+      "cols": 3,
+      "title": "コスト最適化ベクトルストレージの中身",
       "items": [
-        "ERP と AWS の記録を 1 画面に",
-        "不一致を自動で指摘",
-        "今すぐ対応すべきものを把握"
+        {
+          "label": "half_float",
+          "note": "32-bit float の半分の容量"
+        },
+        {
+          "label": "OI2 ウォームノード",
+          "note": "キャッシュの 5 倍のデータ"
+        },
+        {
+          "label": "1-bit コード＋再スコア",
+          "note": "リコールを高く保つ"
+        },
+        {
+          "label": "メモリ最適化検索",
+          "note": "使う部分だけ読み込む"
+        },
+        {
+          "label": "GPU でインデックス構築",
+          "note": "取り込みを高速化"
+        }
       ]
-    },
-    "caption": "AWS が開発・運用し新たなベンダーを挟まないので、支払いデータの閲覧者を自社で管理できる"
-  },
+    }
+  ],
   "facts": [
     {
-      "label": "料金",
-      "value": "追加料金なし"
+      "label": "バージョン",
+      "value": "OpenSearch 3.9 以降"
     },
     {
-      "label": "提供形態",
-      "value": "Microsoft Teams アプリ"
+      "label": "リージョン",
+      "value": "コスト最適化ストレージは 12 リージョン（東京を含む）"
     }
-  ]
+  ],
+  "note": "リージョン 12 か所はコスト最適化ベクトルストレージの対応リージョン（N. Virginia, Ohio, Oregon, Canada Central, Frankfurt, Ireland, London, Spain, Mumbai, Singapore, Sydney, Tokyo）。料金の具体額は原文になし。"
 }

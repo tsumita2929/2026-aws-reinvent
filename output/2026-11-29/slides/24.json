@@ -1,115 +1,131 @@
 {
-  "service": "Amazon Bedrock AgentCore",
-  "icon": "agentcore",
+  "service": "AWS Quick",
+  "icon": null,
+  "category": "Business-Applications",
   "kind": "プレビュー",
-  "title": "AgentCore harness に外部ツールをコンソールから接続",
-  "lead": "管理者がツールを**一度設定してアクションを承認**すれば、開発者は**認証情報や Gateway を扱わずに**エージェントへ付けられる。",
+  "title": "AWS Quick に AI と共同編集する文書「Quick Docs」",
+  "lead": "下書きから最終版まで、チームとエージェントが**同じ文書の上で**作業する。レビューのために書き出して**文脈が失われる**ことがなくなる。",
   "points": [
     {
       "head": "何が変わった",
-      "text": "これまでは複雑な gateway の構成を、ワークフローの中で直接管理する必要があった。"
+      "text": "Quick が過去の成果物や業務データから、**本人の書き方で**下書きを作る。チームとはリアルタイムで共同編集。"
     },
     {
-      "head": "接続先",
-      "text": "AWS が保守するカタログ（GitHub、Atlassian、Stripe、PagerDuty、Linear、Zapier など）か、互換性のある公開 MCP エンドポイント。"
+      "head": "レビューも任せる",
+      "text": "Quick や専門エージェント（法務レビュー担当など）が正確性を確認し修正を提案。コメントでメンションすると、そのスレッドで対応・返信する。"
     },
     {
-      "head": "注意",
-      "text": "プライベート VPC のターゲットや gateway の直接制御が必要なら、引き続き AgentCore gateway を使う。"
+      "head": "使うには",
+      "text": "管理者が登録ページからプレビューを申請する。承認されると **12 月から**利用できる。"
     }
   ],
   "visual": {
-    "type": "architecture",
-    "grid": [
-      4,
-      2
-    ],
-    "nodes": [
-      {
-        "id": "admin",
-        "icon": "user",
-        "label": "管理者",
-        "col": 1,
-        "row": 1
+    "type": "compare",
+    "left": {
+      "label": "これまで：書き出してレビュー",
+      "diagram": {
+        "grid": [
+          3,
+          1
+        ],
+        "nodes": [
+          {
+            "id": "d",
+            "icon": "document",
+            "label": "下書き",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "x",
+            "icon": "document",
+            "label": "書き出した\nファイル",
+            "col": 2,
+            "row": 1
+          },
+          {
+            "id": "r",
+            "icon": "users",
+            "label": "レビュー担当",
+            "col": 3,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "d",
+            "to": "x"
+          },
+          {
+            "from": "x",
+            "to": "r"
+          }
+        ]
       },
-      {
-        "id": "conn",
-        "box": true,
-        "label": "ツールの設定\nアクションの承認",
-        "col": 2,
-        "row": 1,
-        "badge": "NEW"
+      "items": [
+        "レビューのたびに書き出す",
+        "途中で文脈が失われがち"
+      ]
+    },
+    "right": {
+      "label": "これから：1 か所で完成まで",
+      "diagram": {
+        "grid": [
+          3,
+          1
+        ],
+        "nodes": [
+          {
+            "id": "t",
+            "icon": "users",
+            "label": "チーム",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "q",
+            "box": true,
+            "label": "Quick\nDocs",
+            "col": 2,
+            "row": 1,
+            "highlight": true
+          },
+          {
+            "id": "a",
+            "icon": "generic-application",
+            "label": "専門\nエージェント",
+            "col": 3,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "t",
+            "to": "q",
+            "dir": "both"
+          },
+          {
+            "from": "a",
+            "to": "q",
+            "dir": "both"
+          }
+        ]
       },
-      {
-        "id": "dev",
-        "icon": "user",
-        "label": "開発者",
-        "col": 1,
-        "row": 2
-      },
-      {
-        "id": "harness",
-        "icon": "agentcore",
-        "label": "AgentCore\nharness",
-        "col": 2,
-        "row": 2
-      },
-      {
-        "id": "core",
-        "box": true,
-        "label": "認証・ルーティング・\nツール実行",
-        "col": 3,
-        "row": 2
-      },
-      {
-        "id": "tools",
-        "box": true,
-        "label": "GitHub・Stripe・\nMCP など",
-        "col": 4,
-        "row": 1
-      }
-    ],
-    "edges": [
-      {
-        "from": "admin",
-        "to": "conn",
-        "step": 1
-      },
-      {
-        "from": "dev",
-        "to": "harness",
-        "step": 2,
-        "label": "アタッチ"
-      },
-      {
-        "from": "conn",
-        "to": "core",
-        "dashed": true,
-        "label": "承認範囲",
-        "route": "hv"
-      },
-      {
-        "from": "harness",
-        "to": "core"
-      },
-      {
-        "from": "core",
-        "to": "tools",
-        "accent": true,
-        "route": "hv"
-      }
-    ],
-    "caption": "承認済みのツールセットは呼び出しのたびに AgentCore が強制する"
+      "items": [
+        "変更ごとに誰が・どの情報源かが残る",
+        "作成・共有された文書は Library に"
+      ]
+    }
   },
   "facts": [
     {
-      "label": "提供状況",
-      "value": "パブリックプレビュー"
+      "label": "リージョン",
+      "value": "バージニア北部・オレゴン・アイルランド・ロンドン・シドニー"
     },
     {
-      "label": "リージョン",
-      "value": "AgentCore ドキュメント記載のリージョン"
+      "label": "利用環境",
+      "value": "Web・デスクトップ"
     }
   ],
-  "note": "対応リージョンは原文ではリンク先の一覧参照のみ。具体名は書かない。"
+  "note": "AWS Quick の専用アイコンがパッケージに無いため Amazon Quick Suite のアイコンを使用（AWS Quick = Quick Suite の改称である旨は原文に記載なし）"
 }

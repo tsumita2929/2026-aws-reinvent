@@ -1,21 +1,21 @@
 {
-  "service": "AWS Backup",
-  "icon": "backup",
+  "service": "AWS Glue Data Catalog",
+  "icon": "glue",
   "kind": "新機能",
-  "title": "AWS Backup がオンプレミスと自己管理ワークロードに対応",
-  "lead": "**Cohesity** のデータ保護技術を使い、AWS と**同じバックアップポリシー・ボールト・セキュリティ管理**でまとめて保護できる。",
+  "title": "Glue Data Catalog がメタデータ自動収集と意味検索に対応",
+  "lead": "アカウント内のデータセットのメタデータを**ワンクリックで取り込み**、業務の文脈を付けて**意味で検索**できる。エージェントが正しいデータを見つけやすくなる。",
   "points": [
     {
-      "head": "対象",
-      "text": "オンプレミスの物理サーバー、NAS ファイル共有、VMware VM。Oracle と SQL Server はオンプレミスでも AWS 上の自己管理でも可。"
+      "head": "取り込み元",
+      "text": "S3 の非構造化・表形式データ、RDS や DynamoDB などの DB、MSK・Kinesis などのストリーム、OpenSearch、SageMaker AI など。"
     },
     {
-      "head": "うれしい点",
-      "text": "復旧ポイントを標準または**論理的にエアギャップされた**ボールトへコピーし、クラウドと同じランサムウェア対策を適用できる。"
+      "head": "文脈と検索",
+      "text": "新しい context API で用語集・独自のメタデータ項目・サンプルクエリへのリンクなどを付与。search API は意味で順位付けして返す。"
     },
     {
-      "head": "使うには",
-      "text": "コンソールか CLI でアプライアンスを入手して自環境に配置。保護したいリソースを登録し、バックアッププランに割り当てる。"
+      "head": "SQL でも使える",
+      "text": "メタデータと注釈は**フルマネージドの Apache Iceberg テーブル**に保存。読み取り専用のシステムテーブルを Athena や DuckDB で参照できる。"
     }
   ],
   "visual": {
@@ -24,96 +24,98 @@
       4,
       2
     ],
-    "groups": [
-      {
-        "kind": "datacenter",
-        "label": "オンプレミス",
-        "cells": [
-          1,
-          1,
-          2,
-          2
-        ]
-      },
-      {
-        "kind": "aws-cloud",
-        "cells": [
-          3,
-          1,
-          4,
-          2
-        ]
-      }
-    ],
     "nodes": [
       {
-        "id": "srv",
-        "icon": "servers",
-        "label": "物理サーバー・\nNAS・VMware VM",
+        "id": "s3",
+        "icon": "s3",
+        "label": "Amazon S3",
         "col": 1,
         "row": 1
       },
       {
         "id": "db",
-        "icon": "database",
-        "label": "Oracle /\nSQL Server",
+        "icon": "rds",
+        "label": "Amazon RDS\nなど",
         "col": 1,
         "row": 2
       },
       {
-        "id": "appl",
-        "box": true,
-        "label": "バックアップ\nアプライアンス",
+        "id": "gdc",
+        "icon": "aws-glue-data-catalog",
+        "label": "AWS Glue\nData Catalog",
         "col": 2,
         "row": 1.5,
+        "highlight": true
+      },
+      {
+        "id": "search",
+        "box": true,
+        "label": "search API\n（意味検索）",
+        "col": 3,
+        "row": 1,
         "badge": "NEW"
       },
       {
-        "id": "backup",
-        "icon": "backup",
-        "label": "AWS Backup",
-        "col": 3,
-        "row": 1.5
+        "id": "agent",
+        "icon": "generic-application",
+        "label": "AI エージェント",
+        "col": 4,
+        "row": 1
       },
       {
-        "id": "vault",
-        "icon": "aws-backup-backup-vault",
-        "label": "ボールト\n(標準 / エアギャップ)",
+        "id": "ice",
+        "box": true,
+        "label": "Iceberg の\nシステムテーブル",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "id": "athena",
+        "icon": "athena",
+        "label": "Amazon Athena\nなど",
         "col": 4,
-        "row": 1.5
+        "row": 2
       }
     ],
     "edges": [
       {
-        "from": "srv",
-        "to": "appl"
+        "from": "s3",
+        "to": "gdc"
       },
       {
         "from": "db",
-        "to": "appl"
+        "to": "gdc"
       },
       {
-        "from": "appl",
-        "to": "backup",
+        "from": "gdc",
+        "to": "search",
         "accent": true
       },
       {
-        "from": "backup",
-        "to": "vault",
-        "label": "コピー"
+        "from": "agent",
+        "to": "search",
+        "label": "検索"
+      },
+      {
+        "from": "gdc",
+        "to": "ice"
+      },
+      {
+        "from": "athena",
+        "to": "ice",
+        "label": "SQL"
       }
     ],
-    "caption": "アプライアンスは Cohesity 製で、Amazon VPC 内にも置ける（AWS 上の自己管理 DB 向け）"
+    "caption": "取り込み元は一例。コンソールでワンクリックで取り込みを始められる"
   },
   "facts": [
     {
-      "label": "料金",
-      "value": "従量課金（長期保管はコールドストレージで低コスト）"
+      "label": "提供状況",
+      "value": "一般提供（32 の商用リージョン）"
     },
     {
-      "label": "サポート",
-      "value": "AWS がサポート"
+      "label": "料金",
+      "value": "検索・読み書きリクエストと、作成したメタデータの保存量"
     }
-  ],
-  "note": "提供リージョンは原文では feature availability ページ参照のみで、記載していない。GA / プレビューの明記なし。"
+  ]
 }

@@ -1,121 +1,90 @@
 {
-  "service": "AWS Glue Data Catalog",
-  "icon": "glue",
-  "kind": "新機能",
-  "title": "Glue Data Catalog がメタデータ自動収集と意味検索に対応",
-  "lead": "アカウント内のデータセットのメタデータを**ワンクリックで取り込み**、業務の文脈を付けて**意味で検索**できる。エージェントが正しいデータを見つけやすくなる。",
+  "service": "AWS Systems Manager",
+  "icon": "systems-manager",
+  "kind": "一般提供",
+  "title": "Cloud Extensions が GA、AWS への呼び出しを手元で応答",
+  "lead": "Lambda 関数や OCI 準拠コンテナの**横で動く**軽量コンポーネント。AWS サービスへの呼び出しの多くを、ローカルキャッシュから**マイクロ秒**で返す。",
   "points": [
     {
-      "head": "取り込み元",
-      "text": "S3 の非構造化・表形式データ、RDS や DynamoDB などの DB、MSK・Kinesis などのストリーム、OpenSearch、SageMaker AI など。"
+      "head": "特徴",
+      "text": "拡張は各サービスのチームが作り保守。キャッシュ、リクエスト上限への対処、ネットワークの混雑・不通時の静的安定性を備える。"
     },
     {
-      "head": "文脈と検索",
-      "text": "新しい context API で用語集・独自のメタデータ項目・サンプルクエリへのリンクなどを付与。search API は意味で順位付けして返す。"
+      "head": "使いどころ",
+      "text": "Parameter Store のローカルキャッシュや、フリート全体のシークレット管理を**ダウンタイムなし**で。"
     },
     {
-      "head": "SQL でも使える",
-      "text": "メタデータと注釈は**フルマネージドの Apache Iceberg テーブル**に保存。読み取り専用のシステムテーブルを Athena や DuckDB で参照できる。"
+      "head": "使うには",
+      "text": "AI エージェントやコンソール / CLI / CloudFormation / CDK で設定。プロファイルで束ね、自動更新かバージョン固定を選ぶ。"
     }
   ],
   "visual": {
     "type": "architecture",
     "grid": [
       4,
-      2
+      1
+    ],
+    "groups": [
+      {
+        "kind": "generic-dashed",
+        "cells": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "label": "Lambda 関数 / OCI コンテナ"
+      }
     ],
     "nodes": [
       {
-        "id": "s3",
-        "icon": "s3",
-        "label": "Amazon S3",
-        "col": 1,
-        "row": 1
-      },
-      {
-        "id": "db",
-        "icon": "rds",
-        "label": "Amazon RDS\nなど",
-        "col": 1,
-        "row": 2
-      },
-      {
-        "id": "gdc",
-        "icon": "aws-glue-data-catalog",
-        "label": "AWS Glue\nData Catalog",
-        "col": 2,
-        "row": 1.5,
-        "highlight": true
-      },
-      {
-        "id": "search",
-        "box": true,
-        "label": "search API\n（意味検索）",
-        "col": 3,
-        "row": 1,
-        "badge": "NEW"
-      },
-      {
-        "id": "agent",
+        "id": "app",
         "icon": "generic-application",
-        "label": "AI エージェント",
-        "col": 4,
+        "label": "アプリケーション",
+        "col": 1,
         "row": 1
       },
       {
-        "id": "ice",
-        "box": true,
-        "label": "Iceberg の\nシステムテーブル",
-        "col": 3,
-        "row": 2
+        "id": "ext",
+        "icon": "systems-manager",
+        "label": "Cloud Extension\n（ローカルキャッシュ）",
+        "col": 2,
+        "row": 1,
+        "badge": "GA"
       },
       {
-        "id": "athena",
-        "icon": "athena",
-        "label": "Amazon Athena\nなど",
+        "id": "svc",
+        "icon": "aws-systems-manager-parameter-store",
+        "label": "Parameter Store\nなどの AWS サービス",
         "col": 4,
-        "row": 2
+        "row": 1
       }
     ],
     "edges": [
       {
-        "from": "s3",
-        "to": "gdc"
+        "from": "app",
+        "to": "ext",
+        "accent": true,
+        "label": "μs で応答",
+        "dir": "both"
       },
       {
-        "from": "db",
-        "to": "gdc"
-      },
-      {
-        "from": "gdc",
-        "to": "search",
-        "accent": true
-      },
-      {
-        "from": "agent",
-        "to": "search",
-        "label": "検索"
-      },
-      {
-        "from": "gdc",
-        "to": "ice"
-      },
-      {
-        "from": "athena",
-        "to": "ice",
-        "label": "SQL"
+        "from": "ext",
+        "to": "svc",
+        "dashed": true
       }
     ],
-    "caption": "取り込み元は一例。コンソールでワンクリックで取り込みを始められる"
+    "caption": "多くの呼び出しはネットワークを往復せず、手元のキャッシュで完結"
   },
   "facts": [
     {
-      "label": "提供状況",
-      "value": "一般提供（32 の商用リージョン）"
+      "label": "料金",
+      "value": "追加料金なし（呼び出す AWS サービス分のみ）"
     },
     {
-      "label": "料金",
-      "value": "検索・読み書きリクエストと、作成したメタデータの保存量"
+      "label": "リージョン",
+      "value": "全商用リージョン"
     }
-  ]
+  ],
+  "note": "対応する AWS サービス（拡張）の一覧は原文に無い。Parameter Store とシークレット管理はユースケースの例として記載。"
 }

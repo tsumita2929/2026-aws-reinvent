@@ -1,68 +1,131 @@
 {
-  "service": "AWS Quick",
-  "icon": null,
-  "category": "Business-Applications",
+  "service": "Amazon WorkSpaces",
+  "icon": "workspaces",
   "kind": "プレビュー",
-  "title": "AWS Quick に 7 業界向けの専用プラグインが登場",
-  "lead": "業界のプロバイダーが持つツール・データ・機能を、**普段使うシステムと並べて** AI ワークスペースに取り込める。カタログは今後も拡充される。",
+  "title": "WorkSpaces で AI エージェントと並んで作業できる",
+  "lead": "各ユーザーの WorkSpace に、**役割に合わせて設定**され組織のポリシーで統制されたエージェントが入る。別の AI ツールは不要で、**初回ログイン**から使える。",
   "points": [
     {
-      "head": "プラグインとは",
-      "text": "用途ごとの**エージェント・スキル・コネクター**のセット。自社のシステムや業務プロセスに合わせて個別に設定できる。"
+      "head": "何が変わった",
+      "text": "エージェントは WorkSpace 内の**サンドボックス**で動き、チャット・ターミナル・デスクトップで利用者と一緒に作業する。"
     },
     {
-      "head": "使いどころの例",
-      "text": "金融は約定後の照合や投資リサーチ、ライフサイエンスはオミクス・バリアント解析、通信はベンダーをまたぐアラームの相関分析と原因調査。"
+      "head": "管理者の設定",
+      "text": "コンソールで役割ごとに Bedrock モデル・接続先・スキルを割り当て、インターネット・ファイル・ツールの利用をポリシーで制御。"
     },
     {
-      "head": "組み合わせ方",
-      "text": "Quick 自身のエージェントとスキルに、**各業界の提供元の機能**を組み合わせて使う。"
+      "head": "注意",
+      "text": "リクエストは**米国リージョン**内のクロスリージョン推論で処理。WorkSpaces と Bedrock の利用には通常料金がかかる。"
     }
   ],
   "visual": {
-    "type": "tiles",
-    "cols": 4,
-    "title": "対象の業界と連携先（一部）",
-    "items": [
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "groups": [
       {
-        "label": "金融サービス",
-        "note": "FactSet・Duco など"
-      },
-      {
-        "label": "ライフサイエンス",
-        "note": "Benchling・Seqera など"
-      },
-      {
-        "label": "法務",
-        "note": "Harvey・Clio など"
-      },
-      {
-        "label": "通信",
-        "note": "MoEngage など"
-      },
-      {
-        "label": "石油・ガス",
-        "note": "S&P Global Energy など"
-      },
-      {
-        "label": "電力・公益",
-        "note": "GE Vernova など"
-      },
-      {
-        "label": "自動車"
+        "kind": "generic",
+        "label": "ユーザーの WorkSpace",
+        "cells": [
+          2,
+          1,
+          3,
+          1
+        ]
       }
     ],
-    "caption": "連携先は原文に挙がっている提供元の一部"
+    "nodes": [
+      {
+        "id": "user",
+        "icon": "user",
+        "label": "利用者",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "ws",
+        "icon": "workspaces",
+        "label": "Amazon\nWorkSpaces",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "id": "agent",
+        "box": true,
+        "label": "AI エージェント\n(サンドボックス)",
+        "col": 3,
+        "row": 1,
+        "badge": "NEW"
+      },
+      {
+        "id": "bedrock",
+        "icon": "bedrock",
+        "label": "Amazon Bedrock\n(自社アカウント)",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "tools",
+        "box": true,
+        "label": "GitHub・Asana など\n承認済みツール",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "id": "logs",
+        "icon": "cloudwatch",
+        "label": "Amazon\nCloudWatch など",
+        "col": 4,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "user",
+        "to": "ws",
+        "label": "ログイン"
+      },
+      {
+        "from": "ws",
+        "to": "agent",
+        "dir": "both",
+        "accent": true,
+        "label": "協働"
+      },
+      {
+        "from": "agent",
+        "to": "bedrock",
+        "label": "モデル"
+      },
+      {
+        "from": "agent",
+        "to": "tools",
+        "label": "接続"
+      },
+      {
+        "from": "bedrock",
+        "to": "logs",
+        "dashed": true,
+        "label": "利用ログ"
+      }
+    ],
+    "caption": "モデル利用のログは CloudWatch・S3・Data Firehose に届き、監査に使える"
   },
   "facts": [
     {
       "label": "提供状況",
-      "value": "プレビュー（全顧客）"
+      "value": "プレビュー"
     },
     {
       "label": "リージョン",
-      "value": "12 リージョン（東京を含む）"
+      "value": "米国東部（オハイオ）"
+    },
+    {
+      "label": "料金",
+      "value": "プレビュー中は追加料金なし"
     }
   ],
-  "note": "自動車は原文に連携先の記載なし。原文の表記は Ge Vernova（GE Vernova と表記）。AWS Quick の専用アイコンが無いため Amazon Quick Suite のアイコンを使用"
+  "note": "ログの送り元（エージェントか Bedrock か）は原文で明示されていないため、図では Bedrock から破線で表現。"
 }

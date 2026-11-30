@@ -1,120 +1,99 @@
 {
-  "service": "Amazon Bedrock AgentCore",
-  "icon": "agentcore",
-  "kind": "機能強化",
-  "title": "AgentCore Runtime が x86 のエージェントに対応",
-  "lead": "これまで Runtime は **ARM64 のみ**。x86 ネイティブのライブラリやベンダーバイナリに頼るエージェントも、**クロスコンパイルせず**そのまま動く。",
+  "service": "Amazon Connect Customer",
+  "icon": "connect",
+  "kind": "新機能",
+  "title": "AI が演じる模擬顧客で音声・チャットの体験を検証",
+  "lead": "ペルソナとシナリオを決めると、AI エージェントが**顧客役**になって会話する。ツールの応答も模擬でき、**本番システムにつながずに**試せる。",
   "points": [
     {
-      "head": "何が変わった",
-      "text": "Runtime v2 で **x86_64** を選べる。ハードウェア分離の microVM セッションと、コールドスタート時間は他の v2 エージェントと同じ。"
+      "head": "定義するもの",
+      "text": "ペルソナ（話し方・言語・サービスや規約の知識）と、シナリオ（問い合わせの理由・伝える情報）。"
     },
     {
-      "head": "v2 の余裕",
-      "text": "1 セッション**最大 8 vCPU・32 GB**、イメージは最大 10 GB。S3 バケットや S3 Files のファイルシステムもマウントできる。"
+      "head": "うれしい点",
+      "text": "顧客役は応答に合わせて会話を変えるので、さまざまな状況や言語で試せる。AI エージェントのツールの使い方も確認できる。"
     },
     {
-      "head": "使うには",
-      "text": "`CreateAgentRuntime` / `UpdateAgentRuntime` API、AgentCore CLI、マネジメントコンソールで x86 を選ぶ。"
+      "head": "結果",
+      "text": "毎回、**会話の全文**と、期待した結果に達したか・その理由が出る。問題を早く見つけ、自信を持って本番に出せる。"
     }
   ],
   "visual": {
-    "type": "compare",
-    "left": {
-      "label": "これまで：ARM64 のみ",
-      "diagram": {
-        "grid": [
-          3,
-          1
-        ],
-        "nodes": [
-          {
-            "id": "img",
-            "box": true,
-            "label": "x86 依存の\nエージェント",
-            "col": 1,
-            "row": 1
-          },
-          {
-            "id": "cc",
-            "box": true,
-            "label": "クロス\nコンパイル",
-            "col": 2,
-            "row": 1
-          },
-          {
-            "id": "rt",
-            "icon": "agentcore",
-            "label": "Runtime\n(ARM64)",
-            "col": 3,
-            "row": 1
-          }
-        ],
-        "edges": [
-          {
-            "from": "img",
-            "to": "cc"
-          },
-          {
-            "from": "cc",
-            "to": "rt"
-          }
-        ]
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "def",
+        "box": true,
+        "label": "ペルソナ\n＋シナリオ",
+        "col": 1,
+        "row": 1
       },
-      "items": [
-        "ARM64 向けにビルドし直す",
-        "イメージを再検証してから配置"
-      ]
-    },
-    "right": {
-      "label": "これから：x86 を選べる",
-      "diagram": {
-        "grid": [
-          3,
-          1
-        ],
-        "nodes": [
-          {
-            "id": "img",
-            "box": true,
-            "label": "x86 依存の\nエージェント",
-            "col": 1,
-            "row": 1
-          },
-          {
-            "id": "rt",
-            "icon": "agentcore",
-            "label": "Runtime v2\n(x86_64)",
-            "col": 3,
-            "row": 1,
-            "highlight": true
-          }
-        ],
-        "edges": [
-          {
-            "from": "img",
-            "to": "rt",
-            "accent": true,
-            "label": "そのまま"
-          }
-        ]
+      {
+        "id": "sim",
+        "box": true,
+        "label": "模擬顧客\n（AI エージェント）",
+        "col": 2,
+        "row": 1,
+        "badge": "NEW"
       },
-      "items": [
-        "コードを変えずにデプロイ",
-        "同じ microVM 分離と起動時間"
-      ]
-    },
-    "caption": "build warmup hook でセッションを温めた状態で開始できる"
+      {
+        "id": "cx",
+        "icon": "connect",
+        "label": "検証する\nAI エージェント",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "id": "tool",
+        "box": true,
+        "label": "ツール\n（模擬応答）",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "res",
+        "icon": "document",
+        "label": "会話の全文\n＋判定と理由",
+        "col": 2,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "def",
+        "to": "sim",
+        "label": "設定"
+      },
+      {
+        "from": "sim",
+        "to": "cx",
+        "dir": "both",
+        "accent": true,
+        "label": "会話"
+      },
+      {
+        "from": "cx",
+        "to": "tool",
+        "dir": "both",
+        "dashed": true
+      },
+      {
+        "from": "sim",
+        "to": "res",
+        "label": "結果"
+      }
+    ],
+    "caption": "シミュレーションのたびに、期待した結果に達したかとその理由が出る"
   },
   "facts": [
     {
-      "label": "対象",
-      "value": "AgentCore Runtime v2"
-    },
-    {
       "label": "リージョン",
-      "value": "AgentCore Runtime v2 の対応リージョン"
+      "value": "東京を含む 9 リージョン"
     }
   ],
-  "note": "料金は AgentCore pricing ページへの参照のみで、原文に金額の記載なし。S3 Files の VPC 外アクセスは既定でオフ・同一リージョンのみ、という条件は紙面の都合で省略。"
+  "note": "リージョン: US East (N. Virginia), US West (Oregon), Canada (Central), Frankfurt, London, Seoul, Singapore, Sydney, Tokyo。料金の具体額・提供状況（GA / プレビュー）は原文に記載なし。料金は「Amazon Connect Customer pricing を参照」とあるだけなので facts から外した。"
 }

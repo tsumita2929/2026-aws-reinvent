@@ -1,1 +1,103 @@
-{"skip": "リンク切れ（発表が取り下げられた可能性）"}
+{
+  "service": "AWS Transform for mainframe",
+  "icon": "transform",
+  "kind": "プレビュー",
+  "title": "メインフレームのモダナイズで要件からアプリを自動ビルド",
+  "lead": "**modernization build agent** が、承認済みの要件と推奨アーキテクチャから、業務機能 1 つから**アプリ全体まで 1 回の自動ビルド**で作る。",
+  "points": [
+    {
+      "head": "何が変わった",
+      "text": "これまではコーディングエージェントでサービスを個別に作り、受け渡しを手で調整。その途中で業務ルールが抜け落ちることがあった。"
+    },
+    {
+      "head": "しくみ",
+      "text": "エージェントが並列にビルドし、要件から先に作った受け入れテストで全変更を検証。各要件が実装済みか、判断待ちかをレポートで示す。"
+    },
+    {
+      "head": "使うには",
+      "text": "assess / reimagine で生成した要件をアーキテクトが承認したら、AWS Transform の Web アプリか MCP 対応エージェントから開始。"
+    }
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "start",
+        "box": true,
+        "label": "Web アプリ /\nMCP 経由",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "id": "arch",
+        "icon": "user",
+        "label": "アーキテクト",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "id": "req",
+        "icon": "document",
+        "label": "承認済みの\n要件",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "id": "agent",
+        "icon": "transform",
+        "label": "modernization\nbuild agent",
+        "col": 3,
+        "row": 2,
+        "badge": "NEW"
+      },
+      {
+        "id": "s3",
+        "icon": "amazon-simple-storage-service-bucket",
+        "label": "S3 バケット\n(コード・レポート)",
+        "col": 4,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "arch",
+        "to": "req",
+        "label": "承認"
+      },
+      {
+        "from": "req",
+        "to": "agent"
+      },
+      {
+        "from": "start",
+        "to": "agent",
+        "label": "開始"
+      },
+      {
+        "from": "agent",
+        "to": "s3",
+        "label": "納品",
+        "accent": true
+      }
+    ],
+    "caption": "MCP 対応エージェントの例: Kiro、Claude Code、OpenAI Codex、Cursor、Devin"
+  },
+  "facts": [
+    {
+      "label": "提供状況",
+      "value": "プレビュー"
+    },
+    {
+      "label": "料金",
+      "value": "追加料金なし"
+    },
+    {
+      "label": "リージョン",
+      "value": "AWS Transform for mainframe の全提供リージョン"
+    }
+  ]
+}

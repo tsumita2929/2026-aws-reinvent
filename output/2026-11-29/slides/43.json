@@ -1,115 +1,72 @@
 {
-  "service": "Amazon S3 Files",
-  "icon": "s3",
-  "kind": "機能強化",
-  "title": "S3 Files を VPC 外のエージェントからマウント可能に",
-  "lead": "AgentCore Runtime や Lambda MicroVM で動くエージェントが、**VPC の設定なし**で S3 のデータをファイルとして扱える。Amazon EFS も同じく対応。",
+  "service": "AWS Certificate Manager",
+  "icon": "acm",
+  "kind": "新機能",
+  "title": "ACM に組織全体の証明書を一元管理できるプランが登場",
+  "lead": "Essentials / Pro の 2 プラン。管理アカウントから、組織内の**全アカウント・リージョン**の証明書を 1 か所で確認・操作できる。",
   "points": [
     {
       "head": "何が変わった",
-      "text": "これらの環境は既定で VPC につながらず、マウントには VPC アクセスの設定が必要だった。今後は設定なしでマウントできる。"
+      "text": "これまでは証明書を探すにも操作するにも、アカウント・リージョンごとにサインインするか、クロスアカウントのスクリプトが必要だった。"
     },
     {
-      "head": "うれしい点",
-      "text": "エージェント用の共有ファイルストレージを、すぐに用意して使い始められ、スケールもしやすい。"
+      "head": "見えるもの",
+      "text": "パブリック・プライベート・インポートの証明書をまとめて一覧に。AWS Workload Credentials Provider **4.0.1 以降**なら使用場所も分かる。"
     },
     {
-      "head": "注意",
-      "text": "VPC 外からのアクセスは**既定でオフ**。許可した IAM ロール・ユーザーだけが使え、エージェントはファイルシステムと**同じリージョン**に置く。"
+      "head": "料金",
+      "text": "ACM のパブリック証明書は、エクスポートして使うものも含め**追加料金なし**に。プランは最低料金・前払いなし。"
     }
   ],
   "visual": {
-    "type": "compare",
-    "left": {
-      "label": "これまで：VPC アクセスの設定が必要",
-      "diagram": {
-        "grid": [
-          3,
-          1
-        ],
-        "nodes": [
-          {
-            "id": "a",
-            "icon": "agentcore",
-            "label": "AgentCore\nRuntime など",
-            "col": 1,
-            "row": 1
-          },
-          {
-            "id": "s",
-            "icon": "s3",
-            "label": "Amazon\nS3 Files",
-            "col": 3,
-            "row": 1
-          }
-        ],
-        "edges": [
-          {
-            "from": "a",
-            "to": "s",
-            "label": "VPC 設定が必要",
-            "dashed": true
-          }
-        ]
-      },
-      "items": [
-        "実行環境ごとに VPC を設定",
-        "既定では VPC に接続されない"
+    "type": "table",
+    "head": [
+      "",
+      "Essentials",
+      "Pro"
+    ],
+    "highlight_col": 2,
+    "rows": [
+      [
+        "ACM 証明書の一覧",
+        "○",
+        "○"
+      ],
+      [
+        "メンバーアカウントの\n証明書を操作",
+        "○",
+        "○"
+      ],
+      [
+        "証明書の使用場所の表示",
+        "○",
+        "○"
+      ],
+      [
+        "AWS Private CA が\n直接発行した証明書",
+        "—",
+        "○"
+      ],
+      [
+        "Private CA の CA と\nその証明書の操作",
+        "—",
+        "○"
       ]
-    },
-    "right": {
-      "label": "これから：VPC 外から直接",
-      "diagram": {
-        "grid": [
-          3,
-          1
-        ],
-        "nodes": [
-          {
-            "id": "a",
-            "icon": "agentcore",
-            "label": "AgentCore\nRuntime など",
-            "col": 1,
-            "row": 1
-          },
-          {
-            "id": "s",
-            "icon": "s3",
-            "label": "Amazon\nS3 Files",
-            "col": 3,
-            "row": 1,
-            "highlight": true
-          }
-        ],
-        "edges": [
-          {
-            "from": "a",
-            "to": "s",
-            "label": "直接マウント",
-            "accent": true
-          }
-        ]
-      },
-      "items": [
-        "VPC の設定なしでマウント",
-        "許可した IAM ロール・ユーザーのみ",
-        "追加料金なし"
-      ]
-    },
-    "caption": "Lambda MicroVM 上のエージェント、Amazon EFS のファイルシステムでも同様"
+    ],
+    "caption": "使用場所のテレメトリは東京を含む 14 リージョンで利用できる"
   },
   "facts": [
     {
-      "label": "料金",
-      "value": "追加料金なし"
+      "label": "前提",
+      "value": "AWS Organizations（管理アカウントで選択）"
     },
     {
       "label": "リージョン",
-      "value": "S3 Files / EFS の提供リージョンすべて"
+      "value": "ACM が使える全商用リージョン"
     },
     {
-      "label": "対象",
-      "value": "Amazon S3 Files・Amazon EFS"
+      "label": "提供状況",
+      "value": "一般提供 (GA)"
     }
   ]
 }

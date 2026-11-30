@@ -1,29 +1,118 @@
 {
-  "service": "Amazon RDS for SQL Server",
-  "icon": "rds",
-  "kind": "機能強化",
-  "title": "1 インスタンスあたりの DB 数上限が 100 から 500 に",
-  "lead": "1 つの DB インスタンスに置けるデータベースが**最大 500**に。SaaS やマルチテナントで、DB を**少ないインスタンスに集約**できる。",
+  "service": "Amazon OpenSearch Serverless",
+  "icon": "opensearch",
+  "kind": "リージョン拡大",
+  "title": "OpenSearch Serverless がケープタウンリージョンに対応",
+  "lead": "**次世代**の OpenSearch Serverless がアフリカ（ケープタウン）で使えるように。アイドル時は**ゼロまで縮小**し、使ったコンピュート分だけ払う。",
   "points": [
-    {"head": "何が変わった", "text": "これまでは上限 100。多くの DB を持つ環境では、複数の DB インスタンスに分散させる必要があった。"},
-    {"head": "うれしい点", "text": "集約すると監視・パッチ適用の対象が減り、**ライセンスとインフラの費用**も下がる。"},
-    {"head": "対象と条件", "text": "**4 vCPU 以上**（xlarge 以上、バースト可能クラスを除く）。RDS が対応する全 SQL Server バージョンで使える。"}
+    {
+      "head": "どこで使える",
+      "text": "AWS アフリカ（ケープタウン）リージョン。クラスターを用意・管理せずにエージェント型 AI・検索・オブザーバビリティを動かせる。"
+    },
+    {
+      "head": "このサービスとは",
+      "text": "フルマネージドの検索・ベクトル・分析エンジン。数秒でリソースを用意し、需要に合わせて即座にスケールする。"
+    },
+    {
+      "head": "うれしい点",
+      "text": "コンピュートとストレージが分離。ピークに合わせてクラスターを用意する場合より**最大 60%** 安くできる。"
+    }
   ],
   "visual": [
-    {"type": "metrics", "items": [
-      {"value": "500", "label": "1 インスタンスの DB 数上限", "note": "従来は 100"},
-      {"value": "4 vCPU", "label": "以上のインスタンスが対象", "note": "バースト可能クラスを除く"}
-    ]},
-    {"type": "table", "head": ["デプロイ", "上限 500 の対象エディション"], "highlight_col": 1,
-     "rows": [
-       ["Single-AZ", "Enterprise・Standard（各 Developer を含む）・Web"],
-       ["Multi-AZ", "Enterprise・Enterprise Developer（Always On AG）・Web"],
-       ["従来の上限のまま", "Database Mirroring の Multi-AZ、Standard の Multi-AZ"]
-     ]}
+    {
+      "type": "metrics",
+      "items": [
+        {
+          "value": "最大60%",
+          "label": "コスト削減",
+          "note": "ピーク用にクラスターを用意する場合と比べて"
+        },
+        {
+          "value": "数秒",
+          "label": "リソースの用意",
+          "note": "需要に合わせて即座にスケール"
+        }
+      ]
+    },
+    {
+      "type": "architecture",
+      "grid": [
+        4,
+        1
+      ],
+      "groups": [
+        {
+          "kind": "region",
+          "label": "アフリカ（ケープタウン）",
+          "cells": [
+            2,
+            1,
+            4,
+            1
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "app",
+          "icon": "generic-application",
+          "label": "エージェント型 AI・\n検索・監視",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "aoss",
+          "icon": "opensearch",
+          "label": "OpenSearch\nServerless",
+          "col": 2,
+          "row": 1,
+          "badge": "NEW"
+        },
+        {
+          "id": "comp",
+          "box": true,
+          "label": "コンピュート\nゼロまで縮小",
+          "col": 3,
+          "row": 1
+        },
+        {
+          "id": "stor",
+          "box": true,
+          "label": "ストレージ",
+          "col": 4,
+          "row": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "aoss"
+        },
+        {
+          "from": "aoss",
+          "to": "comp",
+          "dir": "none"
+        },
+        {
+          "from": "comp",
+          "to": "stor",
+          "dashed": true,
+          "dir": "none",
+          "label": "分離"
+        }
+      ],
+      "caption": "コンピュートだけを独立して伸縮できる"
+    }
   ],
   "facts": [
-    {"label": "リージョン", "value": "RDS for SQL Server の全リージョン"},
-    {"label": "対象", "value": "4 vCPU 以上（xlarge 以上）"}
+    {
+      "label": "リージョン",
+      "value": "アフリカ（ケープタウン）"
+    },
+    {
+      "label": "料金",
+      "value": "使用量に応じた課金"
+    }
   ],
-  "note": "有効化の手順（自動か設定変更か）は原文に記載なし。Multi-AZ の『using Always On Availability Groups』が Web にもかかるかは原文から読み切れないため、Enterprise / Enterprise Developer の後ろに付けた。"
+  "note": "OpenSearch Serverless 専用のアイコンは無いため、OpenSearch Service のアイコンを使用。具体的な料金額・他リージョンの一覧は原文本文になし。"
 }

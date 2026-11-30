@@ -1,52 +1,67 @@
 {
-  "service": "Amazon EC2",
-  "icon": "ec2",
-  "kind": "プレビュー",
-  "title": "EC2 M9i インスタンスがプレビュー、M8i 比で最大 47% 高速",
-  "lead": "Intel の次世代 Xeon（コードネーム **Diamond Rapids**）を搭載した汎用インスタンス。ネットワークと EBS の帯域も M8i より広がった。",
+  "service": "Amazon Connect Customer Profiles",
+  "icon": "connect",
+  "kind": "一般提供",
+  "title": "Web・モバイルの行動から顧客の意図を予測できるように",
+  "lead": "専用の LLM がリアルタイムの行動を **4 つの意図シグナル**に変換する。**モデルの学習は不要**で、セッション開始時か毎ターン読み込める。",
   "points": [
     {
-      "head": "どれだけ速い",
-      "text": "M8i 比でコンピューティング性能が**最大 47%** 向上。Java ワークロードは最大 47%、CPU での推論は**最大 67%** 高速。"
+      "head": "何が変わった",
+      "text": "これまでは問い合わせ前に顧客が何をしていたか分からず、やり取りが重複しがちだった。シグナルは人と AI エージェントの両方が使える。"
     },
     {
-      "head": "向く用途",
-      "text": "Web・アプリサーバー、マイクロサービス、データベース、分析、ゲーム、キャッシュ、エージェント型 AI や CPU での AI 推論。"
+      "head": "使いどころ",
+      "text": "セルフサービス・有人対応・アウトバウンドで応対を個別化。ノーコードの **agentic CX designer** でも使える。"
     },
     {
-      "head": "使うには",
-      "text": "Amazon EC2 M9i のページからプレビューへのアクセスを申請する。AWS Nitro System 上に構築。"
+      "head": "料金",
+      "text": "Customer Profiles は、利用したプロファイル分だけの従量課金。"
     }
   ],
-  "visual": {
-    "type": "metrics",
-    "items": [
-      {
-        "value": "47%",
-        "label": "コンピュート性能",
-        "note": "M8i 比で最大"
-      },
-      {
-        "value": "67%",
-        "label": "CPU での推論",
-        "note": "M8i 比で最大"
-      },
-      {
-        "value": "65%",
-        "label": "Web アプリ",
-        "note": "NGINX など・M8i 比で最大"
-      }
-    ],
-    "caption": "Java ワークロードも最大 47% 高速。ネットワークと EBS の帯域も向上"
-  },
+  "visual": [
+    {
+      "type": "metrics",
+      "items": [
+        {
+          "value": "94%",
+          "label": "用件（service intent）の識別精度",
+          "note": "11 万件超の合成 Web セッションによる社内テスト"
+        }
+      ]
+    },
+    {
+      "type": "tiles",
+      "cols": 2,
+      "title": "4 つの意図シグナル",
+      "items": [
+        {
+          "label": "Web session summary",
+          "note": "閲覧ページ・比較した商品・操作の要約"
+        },
+        {
+          "label": "Last search intent",
+          "note": "直近に探していた商品・サービス・話題"
+        },
+        {
+          "label": "Price sensitivity",
+          "note": "割引ページの閲覧や価格比較から判定"
+        },
+        {
+          "label": "Upgrade or upsell propensity",
+          "note": "上位プランや追加購入への前向きさ"
+        }
+      ]
+    }
+  ],
   "facts": [
     {
       "label": "提供状況",
-      "value": "プレビュー（要申請）"
+      "value": "一般提供 (GA)"
     },
     {
-      "label": "プロセッサー",
-      "value": "Intel 次世代 Xeon"
+      "label": "リージョン",
+      "value": "東京を含む 8 リージョン"
     }
-  ]
+  ],
+  "note": "リージョン: US East (N. Virginia), US West (Oregon), Frankfurt, Seoul, Tokyo, Singapore, Sydney, Canada (Central)。94% は社内テスト（110,000 超の合成 Web セッション）の数字。"
 }

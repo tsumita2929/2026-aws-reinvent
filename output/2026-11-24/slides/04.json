@@ -1,55 +1,60 @@
 {
-  "service": "AWS CloudFormation",
-  "icon": "cloudformation",
+  "service": "Amazon Connect Customer",
+  "icon": "connect",
   "kind": "機能強化",
-  "title": "CloudFormation が 206 種類のリソースタイプを追加",
-  "lead": "**88 サービス**にわたる**206 種類**を追加し、対応の穴をふさいだ。AWS Cloud Control API も新しいタイプすべてに対応する。",
+  "title": "ダッシュボードの過去指標を 15 分〜週単位でグループ化",
+  "lead": "分析ダッシュボードの **trailing ウィジェット**で、過去のメトリクスを**時間間隔ごと**にまとめて表示できるように。",
   "points": [
     {
       "head": "何が変わった",
-      "text": "Amazon SageMaker Hub、Amazon Bedrock AgentCore PolicyEngine、Amazon EC2 Snapshot などをテンプレートで管理できる。"
+      "text": "trailing ウィジェットのデータを、**15 分**から**週**までの間隔でグループ化して表示できる。"
     },
     {
-      "head": "Cloud Control API",
-      "text": "新タイプに加え、**224 の読み取り専用タイプ**（99 サービス）に対応。既存リソースを探して調べやすくなる。"
+      "head": "うれしい点",
+      "text": "コンタクトセンターのマネージャーが、パフォーマンスの推移をどの粒度で見るかを細かく選べる。"
     },
     {
-      "head": "今後",
-      "text": "AI を使った社内フレームワークで、タイプ追加のコストを大きく下げた。今後も対応範囲を広げる体制ができた。"
+      "head": "使いどころ",
+      "text": "平均処理時間の急増を、日単位から 15 分単位に切り替えて時間帯を特定し、週単位に広げて傾向かを確かめる。"
     }
   ],
   "visual": [
     {
-      "type": "metrics",
+      "type": "tiles",
+      "title": "選べる時間間隔",
+      "cols": 5,
       "items": [
         {
-          "value": "206",
-          "label": "新しいリソースタイプ",
-          "note": "88 サービス"
+          "label": "15 分"
         },
         {
-          "value": "224",
-          "label": "Cloud Control API の読み取り専用タイプ",
-          "note": "99 サービス"
+          "label": "30 分"
+        },
+        {
+          "label": "1 時間"
+        },
+        {
+          "label": "日"
+        },
+        {
+          "label": "週"
         }
       ]
     },
     {
-      "type": "tiles",
-      "title": "追加されたタイプの例",
-      "cols": 3,
+      "type": "steps",
+      "title": "例：平均処理時間（AHT）の急増を調べる",
       "items": [
         {
-          "icon": "amazon-sagemaker",
-          "label": "SageMaker Hub"
+          "title": "日単位の表示から調べ始める"
         },
         {
-          "icon": "agentcore",
-          "label": "AgentCore\nPolicyEngine"
+          "title": "15 分間隔に切り替える",
+          "text": "急増した時間帯をピンポイントで特定"
         },
         {
-          "icon": "ec2",
-          "label": "EC2 Snapshot"
+          "title": "週単位に広げる",
+          "text": "一時的か、より大きな傾向かを確認"
         }
       ]
     }
@@ -57,8 +62,8 @@
   "facts": [
     {
       "label": "リージョン",
-      "value": "基盤のサービスが使える全リージョン"
+      "value": "Amazon Connect Customer の全提供リージョン"
     }
   ],
-  "note": "各タイプの正確なリソースタイプ名（AWS::…）は原文に記載なし。SageMaker Hub のアイコンは名称どおり amazon-sagemaker を使った（SageMaker AI 側の可能性あり）。"
+  "note": "設定方法（ウィジェットのどこで切り替えるか）は原文本文に記載なし。料金の記載なし。"
 }

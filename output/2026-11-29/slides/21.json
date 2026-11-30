@@ -1,123 +1,100 @@
 {
-  "service": "Amazon EC2",
-  "icon": "ec2",
-  "kind": "プレビュー",
-  "title": "AWS ネットワークのエッジで EC2 と自前のルーティングを運用",
-  "lead": "パケット処理に最適化した **M8iden-edge インスタンス**と、ルーティングを自分で制御する仮想エッジネットワークを使える。エンドユーザーまで**ミリ秒単位**の遅延。",
+  "service": "Amazon Connect Customer",
+  "icon": "connect",
+  "kind": "機能強化",
+  "title": "セルフサービスの AI エージェントを個別に評価できるように",
+  "lead": "コンタクトに関わった **AI エージェントごと**に評価スコアが付く。うまく動いているもの、**改善が必要なもの**をマネージャーが見極められる。",
   "points": [
     {
-      "head": "これまで",
-      "text": "コンテンツ配信・リアルタイム通信・ネットワークセキュリティ・通信事業者/5G の仮想機能などは、自前のコロケーション設備で運用していた。"
+      "head": "何が変わった",
+      "text": "1 件のコンタクトを複数の AI エージェントが担当しても、それぞれを別々に評価できる。"
     },
     {
-      "head": "うれしい点",
-      "text": "エッジ PoP・ピアリングルーター・セキュリティ装置を、数クリックで起動する EC2 に置き換え。コロケーション契約やハードウェア更新が不要に。"
+      "head": "評価の基準",
+      "text": "**ハンドオフ率**や回答の網羅性などの標準の基準に加え、「ほかの問題の解決も申し出たか」のような独自基準で自動評価できる。"
     },
     {
-      "head": "ネットワーク",
-      "text": "**BGP** 動的ルーティング、ECMP 負荷分散、BFD による 1 秒未満のフェイルオーバー。デュアルネットワークで AWS サービスともつながる。"
+      "head": "見るには",
+      "text": "分析ダッシュボードで AI エージェント別の集計スコアを確認。傾向を追って改善につなげる。"
     }
   ],
-  "visual": [
-    {
-      "type": "architecture",
-      "grid": [
-        3,
-        1
-      ],
-      "groups": [
-        {
-          "kind": "generic-dashed",
-          "label": "AWS のエッジ拠点",
-          "cells": [
-            2,
-            1,
-            2,
-            1
-          ]
-        },
-        {
-          "kind": "aws-cloud",
-          "cells": [
-            3,
-            1,
-            3,
-            1
-          ]
-        }
-      ],
-      "nodes": [
-        {
-          "id": "user",
-          "icon": "users",
-          "label": "エンドユーザー",
-          "col": 1,
-          "row": 1
-        },
-        {
-          "id": "edge",
-          "icon": "amazon-ec2-instance",
-          "label": "M8iden-edge\nインスタンス",
-          "col": 2,
-          "row": 1,
-          "badge": "NEW"
-        },
-        {
-          "id": "aws",
-          "box": true,
-          "label": "AWS サービス",
-          "col": 3,
-          "row": 1
-        }
-      ],
-      "edges": [
-        {
-          "from": "user",
-          "to": "edge",
-          "dir": "both",
-          "accent": true,
-          "label": "ミリ秒"
-        },
-        {
-          "from": "edge",
-          "to": "aws",
-          "dir": "both",
-          "label": "接続"
-        }
-      ]
-    },
-    {
-      "type": "tiles",
-      "title": "ゲート付きプレビューの 4 拠点",
-      "cols": 4,
-      "items": [
-        {
-          "label": "米国",
-          "note": "バージニア"
-        },
-        {
-          "label": "米国",
-          "note": "サンフランシスコ"
-        },
-        {
-          "label": "EU",
-          "note": "ダブリン"
-        },
-        {
-          "label": "APAC",
-          "note": "シンガポール"
-        }
-      ]
-    }
-  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "cust",
+        "icon": "user",
+        "label": "顧客",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "a",
+        "box": true,
+        "label": "AI\nエージェント A",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "id": "b",
+        "box": true,
+        "label": "AI\nエージェント B",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "id": "eval",
+        "icon": "connect",
+        "label": "エージェント別の\n自動評価",
+        "col": 3,
+        "row": 1.5,
+        "badge": "NEW"
+      },
+      {
+        "id": "dash",
+        "icon": "metrics",
+        "label": "分析\nダッシュボード",
+        "col": 4,
+        "row": 1.5
+      }
+    ],
+    "edges": [
+      {
+        "from": "cust",
+        "to": "a"
+      },
+      {
+        "from": "a",
+        "to": "b",
+        "label": "引き継ぎ",
+        "dashed": true
+      },
+      {
+        "from": "a",
+        "to": "eval",
+        "accent": true
+      },
+      {
+        "from": "b",
+        "to": "eval",
+        "accent": true
+      },
+      {
+        "from": "eval",
+        "to": "dash",
+        "label": "集計"
+      }
+    ],
+    "caption": "エージェントの数と引き継ぎの流れは一例"
+  },
   "facts": [
     {
-      "label": "提供状況",
-      "value": "ゲート付きプレビュー（要申請）"
-    },
-    {
-      "label": "拠点",
-      "value": "4 か所"
+      "label": "リージョン",
+      "value": "9 リージョン（東京・ソウルを含む）"
     }
   ]
 }

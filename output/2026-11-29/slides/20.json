@@ -1,130 +1,101 @@
 {
-  "service": "Amazon VPC",
-  "icon": "vpc",
-  "kind": "新機能",
-  "title": "SSE connect で SSE を AWS のネットワークに組み込める",
-  "lead": "Transit Gateway / Cloud WAN の網に、好みの SSE プロバイダーのサービスを**数クリック**で組み込む。**SSE のクラウドを往復する経路**も VPC ごとのコネクタも不要に。",
+  "service": "Amazon Connect Customer",
+  "icon": "connect",
+  "kind": "OSS 公開",
+  "title": "agentic CX designer を Terraform で管理できるように",
+  "lead": "オープンソースの Terraform プロバイダーを公開。**21 種類のリソース**をコードで定義し、インフラと同じバージョン管理・レビューの流れでデプロイできる。",
   "points": [
     {
-      "head": "これまで",
-      "text": "利用者の通信をいったん SSE プロバイダーのクラウドへ送り、許可された通信を AWS に戻していた。VPC ごとにコネクタの装置も必要だった。"
+      "head": "コード化できるもの",
+      "text": "フロー、データリクエスト、スロットタイプ、ナレッジベース、ガードレール、ロール、ビルド、デプロイメント。"
     },
     {
-      "head": "うれしい点",
-      "text": "ネットワークを設計し直さずに、VPC・拠点・オンプレミス・他クラウドのアプリへのアクセスを**1 つの方法**で管理できる。"
+      "head": "既存アプリも移せる",
+      "text": "全リソースが **import** に対応。コンソールで作ったアプリを作り直さずに Terraform の管理下に置ける。"
     },
     {
-      "head": "パートナー",
-      "text": "Cisco、Fortinet（プレビュー）、Netskope、Palo Alto Networks（プレビュー）、Versa Networks。AWS Marketplace で購読できる。"
+      "head": "デプロイ前に検証",
+      "text": "plan と build の時点で参照を検証。存在しない変数やデータリクエストを指すフローを**デプロイ前に検出**する。"
     }
   ],
   "visual": {
-    "type": "compare",
-    "left": {
-      "label": "これまで：SSE のクラウドを往復",
-      "diagram": {
-        "grid": [
-          3,
-          1
-        ],
-        "nodes": [
-          {
-            "id": "u",
-            "icon": "users",
-            "label": "利用者",
-            "col": 1,
-            "row": 1
-          },
-          {
-            "id": "sse",
-            "box": true,
-            "label": "SSE の\nクラウド",
-            "col": 2,
-            "row": 1
-          },
-          {
-            "id": "conn",
-            "box": true,
-            "label": "コネクタ\n装置",
-            "col": 3,
-            "row": 1
-          }
-        ],
-        "edges": [
-          {
-            "from": "u",
-            "to": "sse"
-          },
-          {
-            "from": "sse",
-            "to": "conn"
-          }
-        ]
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "code",
+        "icon": "git",
+        "label": "Terraform の\n設定（コード）",
+        "col": 1,
+        "row": 1
       },
-      "items": [
-        "別のクラウドを経由して戻す",
-        "VPC ごとにコネクタ装置を管理"
-      ]
-    },
-    "right": {
-      "label": "これから：AWS の網に SSE を内蔵",
-      "diagram": {
-        "grid": [
-          3,
-          1
-        ],
-        "nodes": [
-          {
-            "id": "u",
-            "icon": "users",
-            "label": "利用者",
-            "col": 1,
-            "row": 1
-          },
-          {
-            "id": "tgw",
-            "icon": "tgw",
-            "label": "Transit Gateway\n/ Cloud WAN",
-            "col": 2,
-            "row": 1,
-            "highlight": true
-          },
-          {
-            "id": "app",
-            "icon": "generic-application",
-            "label": "アプリ",
-            "col": 3,
-            "row": 1
-          }
-        ],
-        "edges": [
-          {
-            "from": "u",
-            "to": "tgw",
-            "accent": true
-          },
-          {
-            "from": "tgw",
-            "to": "app"
-          }
-        ]
+      {
+        "id": "prov",
+        "box": true,
+        "label": "Terraform\nプロバイダー",
+        "col": 2,
+        "row": 1,
+        "badge": "NEW"
       },
-      "items": [
-        "許可された通信を網内で転送",
-        "コネクタ装置の管理が不要"
-      ]
-    },
-    "caption": "SaaS・公開アプリへは、SSE プロバイダーが AWS の direct peering を使う"
+      {
+        "id": "dev",
+        "icon": "connect",
+        "label": "開発環境",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "id": "prod",
+        "icon": "connect",
+        "label": "本番環境",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "console",
+        "icon": "console",
+        "label": "コンソールで\n作ったアプリ",
+        "col": 2,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "code",
+        "to": "prov",
+        "label": "plan"
+      },
+      {
+        "from": "prov",
+        "to": "dev",
+        "label": "apply",
+        "accent": true
+      },
+      {
+        "from": "dev",
+        "to": "prod",
+        "label": "昇格"
+      },
+      {
+        "from": "console",
+        "to": "prov",
+        "dashed": true,
+        "label": "import"
+      }
+    ],
+    "caption": "GitHub の terraform-provider-acxd で公開。同じ設定で開発から本番へ展開できる"
   },
   "facts": [
     {
-      "label": "リージョン",
-      "value": "29 リージョン"
+      "label": "ライセンス",
+      "value": "Apache 2.0（コミュニティサポート）"
     },
     {
-      "label": "対象",
-      "value": "Transit Gateway / Cloud WAN のネットワーク"
+      "label": "リージョン",
+      "value": "agentic CX designer の提供リージョン"
     }
-  ],
-  "note": "URL に ga とあるが本文に GA の明記がないため kind は新機能。料金は VPC pricing ページへの参照のみで記載なし。"
+  ]
 }

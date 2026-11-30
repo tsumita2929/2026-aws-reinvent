@@ -1,95 +1,124 @@
 {
-  "service": "AWS IAM",
-  "icon": "iam",
-  "kind": "プレビュー",
-  "title": "IAM Credential Broker で外部システムの認証を一元化",
-  "lead": "Snowflake・Salesforce・Azure などへの **OAuth トークンと API キー**を 1 組の API で提供。アプリごとに認証処理を作り直さずに済む。",
+  "service": "AWS Glue Data Catalog",
+  "icon": "aws-glue-data-catalog",
+  "category": "Analytics",
+  "kind": "新機能",
+  "title": "AWS Glue Data Catalog がリネージを自動で記録",
+  "lead": "ジョブが読み書きしたデータを**列単位**で記録し、データと AI アセットの依存グラフにまとめる。SageMaker AI と対応版の EMR・Glue では**既定でオン**。",
   "points": [
     {
       "head": "何が変わった",
-      "text": "認証情報は既存の IdP（Okta・Entra ID・Auth0 など）経由で取得。**3 種類の OAuth フロー**に対応し、ベンダー別テンプレートも用意。"
+      "text": "ジョブの実行時に、読んだもの・出力したものを **OpenLineage** イベントとしてカタログに記録。アカウント単位の依存グラフになる。"
     },
     {
       "head": "うれしい点",
-      "text": "OAuth でコードが受け取るのは**短期のアクセストークン**だけ。長期のシークレットをコードや環境変数に置かずに済み、更新も自動。"
+      "text": "変更前に影響範囲を確かめられる。パイプラインの障害調査や、モデルから学習データへの遡りにも使える。"
     },
     {
-      "head": "エージェント",
-      "text": "ユーザーの代理で動くときは、そのユーザーの権限だけを使う。外部システム側でもユーザー単位で権限を適用・監査できる。"
+      "head": "使うには",
+      "text": "Glue コンソールか GDC の API で依存グラフを参照。リネージのシステムテーブルを有効にすれば SQL でも分析できる。"
     }
   ],
   "visual": {
     "type": "architecture",
     "grid": [
-      3,
-      2
+      4,
+      3
     ],
     "nodes": [
       {
-        "id": "app",
-        "icon": "generic-application",
-        "label": "アプリ・\nAI エージェント",
+        "id": "sm",
+        "icon": "sagemaker",
+        "label": "Amazon\nSageMaker AI",
         "col": 1,
         "row": 1
       },
       {
-        "id": "broker",
-        "icon": "iam",
-        "label": "IAM Credential\nBroker",
-        "col": 2,
-        "row": 1,
-        "highlight": true
+        "id": "emr",
+        "icon": "emr",
+        "label": "Amazon EMR",
+        "col": 1,
+        "row": 2
       },
       {
-        "id": "idp",
-        "box": true,
-        "label": "既存の IdP\n(Okta など)",
-        "col": 3,
+        "id": "glue",
+        "icon": "glue",
+        "label": "AWS Glue",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "id": "gdc",
+        "icon": "aws-glue-data-catalog",
+        "label": "AWS Glue\nData Catalog",
+        "col": 2,
+        "row": 2,
+        "badge": "NEW"
+      },
+      {
+        "id": "graph",
+        "icon": "console",
+        "label": "依存グラフ\n(コンソール / API)",
+        "col": 4,
         "row": 1
       },
       {
-        "id": "ext",
+        "id": "sys",
         "box": true,
-        "label": "Snowflake・\nSalesforce など",
+        "label": "リネージの\nシステムテーブル",
         "col": 3,
-        "row": 2
+        "row": 3
+      },
+      {
+        "id": "athena",
+        "icon": "athena",
+        "label": "Amazon Athena\n/ DuckDB など",
+        "col": 4,
+        "row": 3
       }
     ],
     "edges": [
       {
-        "from": "app",
-        "to": "broker",
-        "dir": "both",
-        "label": "トークン"
+        "from": "sm",
+        "to": "gdc"
       },
       {
-        "from": "broker",
-        "to": "idp",
-        "dir": "both",
-        "label": "認証情報"
+        "from": "emr",
+        "to": "gdc"
       },
       {
-        "from": "app",
-        "to": "ext",
+        "from": "glue",
+        "to": "gdc"
+      },
+      {
+        "from": "gdc",
+        "to": "graph",
         "route": "vh",
-        "label": "アクセス",
-        "accent": true
+        "label": "参照"
+      },
+      {
+        "from": "gdc",
+        "to": "sys",
+        "route": "vh",
+        "dashed": true,
+        "label": "任意"
+      },
+      {
+        "from": "sys",
+        "to": "athena",
+        "label": "SQL"
       }
     ],
-    "caption": "IAM と併用でき、AWS と外部システムに同じ ID でアクセスできる"
+    "caption": "ジョブの実行ごとに、列レベルの入出力を OpenLineage イベントとして記録"
   },
   "facts": [
     {
-      "label": "提供状況",
-      "value": "パブリックプレビュー"
+      "label": "既定でオン",
+      "value": "SageMaker AI、対応バージョンの EMR / Glue"
     },
     {
       "label": "リージョン",
-      "value": "全商用リージョン"
-    },
-    {
-      "label": "料金",
-      "value": "プレビュー中は追加料金なし"
+      "value": "Glue Data Catalog の全リージョン"
     }
   ]
 }

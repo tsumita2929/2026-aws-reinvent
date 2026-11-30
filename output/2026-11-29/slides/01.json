@@ -1,22 +1,21 @@
 {
-  "service": "Amazon CloudWatch",
-  "icon": "cloudwatch",
-  "kind": "プレビュー",
-  "pick": true,
-  "title": "CloudWatch が閾値なしで異常を先回りして検出",
-  "lead": "新機能 **observations** がサービスと AI エージェントの「平常」を学習し、関連する異常をまとめて**影響範囲の大きい順**に示す。",
+  "service": "Amazon EMR",
+  "icon": "emr",
+  "kind": "新機能",
+  "title": "Amazon EMR の利用状況をシステムテーブルで SQL 分析",
+  "lead": "EC2・EKS・Serverless 上の Spark ジョブとセッションの利用データが、**数分以内**に S3 Tables の**読み取り専用 Iceberg テーブル**へ集まる。",
   "points": [
     {
       "head": "何が変わった",
-      "text": "アラームは想定した条件しか捉えられない。observations は見るべきシグナルを自ら選び、トラフィックの変化にも追従。**閾値や検出ルールは不要**。"
+      "text": "これまで利用データはクラスターやアプリごとにコンソール・API・ログで確認。全 EMR 環境の分を**1 か所**で検索・集計・結合できる。"
     },
     {
       "head": "うれしい点",
-      "text": "依存関係・GitHub のコード・直近のデプロイや設定変更から異常を束ね、起点と次の確認先を説明。原因に早く届き、トークンも減る。"
+      "text": "`job_runs`・`job_lifecycle` で失敗や長時間のジョブを特定し、vCPU・メモリをアプリやプリンシパル別に集計。独自 ETL は不要。"
     },
     {
-      "head": "使うには",
-      "text": "CloudWatch Omni を有効にする。原因と緩和策の特定は AWS DevOps Agent やパートナーのエージェントに任せられる。"
+      "head": "対象と条件",
+      "text": "**EMR 8.2 以降**の Spark ワークロード。スキーマ・パーティション・コンパクションは AWS が管理。コンソールか API で有効化。"
     }
   ],
   "visual": {
@@ -27,82 +26,75 @@
     ],
     "nodes": [
       {
-        "id": "app",
-        "icon": "generic-application",
-        "label": "サービス・\nAI エージェント",
+        "id": "emr",
+        "icon": "emr",
+        "label": "Amazon EMR\nの Spark ジョブ",
         "col": 1,
         "row": 2
       },
       {
-        "id": "cw",
-        "icon": "cloudwatch",
-        "label": "CloudWatch\nobservations",
+        "id": "st",
+        "icon": "s3 tables",
+        "label": "システムテーブル\n(S3 Tables)",
         "col": 2,
         "row": 2,
         "badge": "NEW"
       },
       {
-        "id": "devops",
-        "icon": "devops agent",
-        "label": "AWS DevOps\nAgent",
+        "id": "athena",
+        "icon": "athena",
+        "label": "Amazon Athena",
         "col": 3,
         "row": 1
       },
       {
-        "id": "coding",
-        "box": true,
-        "label": "コーディング\nエージェント",
+        "id": "redshift",
+        "icon": "redshift",
+        "label": "Amazon Redshift",
         "col": 3,
         "row": 2
       },
       {
-        "id": "notify",
+        "id": "duck",
         "box": true,
-        "label": "PagerDuty /\nSlack",
+        "label": "DuckDB など\n対応エンジン",
         "col": 3,
         "row": 3
       }
     ],
     "edges": [
       {
-        "from": "app",
-        "to": "cw",
-        "label": "テレメトリ",
-        "accent": true
+        "from": "emr",
+        "to": "st",
+        "accent": true,
+        "label": "自動収集"
       },
       {
-        "from": "cw",
-        "to": "devops",
-        "route": "vh",
-        "label": "原因特定"
+        "from": "st",
+        "to": "athena",
+        "route": "vh"
       },
       {
-        "from": "cw",
-        "to": "coding"
+        "from": "st",
+        "to": "redshift",
+        "label": "SQL"
       },
       {
-        "from": "cw",
-        "to": "notify",
-        "route": "vh",
-        "dashed": true,
-        "label": "通知"
+        "from": "st",
+        "to": "duck",
+        "route": "vh"
       }
     ],
-    "caption": "Kiro・Claude Code・Cursor・Codex なども observations を起点に調査できる"
+    "caption": "オープンな Apache Iceberg 形式なので EMR 自身からもクエリできる"
   },
   "facts": [
     {
-      "label": "提供状況",
-      "value": "プレビュー"
-    },
-    {
-      "label": "料金",
-      "value": "追加料金なし"
+      "label": "リージョン",
+      "value": "バージニア北部・オハイオ・東京"
     },
     {
       "label": "対象",
-      "value": "CloudWatch Omni（対応リージョンはドキュメント参照）"
+      "value": "Amazon EMR 8.2 以降の Spark"
     }
-  ],
-  "note": "対応リージョンは原文ではリンク先（omni-supported-regions）参照のみ。具体的なリージョン名は書いていない。ResolveAI はパートナーエージェントの例として原文に記載。"
+  ]
 }

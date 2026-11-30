@@ -1,47 +1,87 @@
 {
-  "service": "Amazon Connect Customer",
-  "icon": "connect",
+  "service": "Amazon SageMaker Unified Studio",
+  "icon": "amazon-sagemaker",
   "kind": "新機能",
-  "title": "エージェントワークスペースを AI が問題ごとに整理",
-  "lead": "会話の中で顧客の問題が出るたびに一覧へ追加し、各ステップで必要な**ガイド・アプリ・ケース・顧客プロファイル**を表示する。",
+  "title": "ドメインの利用状況を日次で残すシステムテーブルが登場",
+  "lead": "プロジェクト・ユーザープロファイル・リソースの**日次スナップショット**を、自分のアカウントの **S3 Tables（Iceberg）**に保存する。",
   "points": [
     {
-      "head": "何が変わった",
-      "text": "1 回の会話に問題が複数あっても、どこを見て次に何をするかを **AI エージェント**が画面上で整理する。"
+      "head": "何が分かる",
+      "text": "伸びているドメインユニットやプロジェクト、環境が使うブループリント、ノートブック・資産・サブスクリプションの推移。"
     },
     {
-      "head": "うれしい点",
-      "text": "途中で別の質問が来ても、そのためのステップが追加され、済めば**中断したところから**元の対応に戻れる。"
+      "head": "中身",
+      "text": "ドメインごとに 2 テーブル（ドメインリソース / ユーザープロファイル）。リソースは環境や接続など **13 カテゴリ**。"
     },
     {
       "head": "使うには",
-      "text": "管理者がチームごとに有効化。よくある問題を手順ガイドで網羅できているチーム向けで、他は Classic / Modern のまま。"
+      "text": "Domain Management ポータルの Monitoring から。既製の可視化のほか、Athena や Redshift で SQL も使える。"
     }
   ],
   "visual": {
-    "type": "steps",
-    "title": "例：航空会社に便の変更を頼む電話",
-    "items": [
+    "type": "architecture",
+    "grid": [
+      3,
+      2
+    ],
+    "nodes": [
       {
-        "title": "「便を変更したい」",
-        "text": "顧客プロファイルと、再予約の手順ガイド（step-by-step guide）を表示"
+        "id": "dom",
+        "icon": "amazon-sagemaker",
+        "label": "Unified Studio\nドメイン",
+        "col": 1,
+        "row": 1.5
       },
       {
-        "title": "「会員ステータスへの影響は？」",
-        "text": "航空会社の会員（ロイヤルティ）アプリを開くステップを追加"
+        "id": "tbl",
+        "icon": "s3-tables",
+        "label": "システムテーブル\n（S3 Tables）",
+        "col": 2,
+        "row": 1.5,
+        "badge": "NEW"
       },
       {
-        "title": "再予約の続きに戻る",
-        "text": "中断したところから対応を再開"
+        "id": "ath",
+        "icon": "athena",
+        "label": "Amazon Athena",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "id": "rs",
+        "icon": "redshift",
+        "label": "Amazon Redshift",
+        "col": 3,
+        "row": 2
       }
     ],
-    "caption": "発表に書かれた利用例"
+    "edges": [
+      {
+        "from": "dom",
+        "to": "tbl",
+        "accent": true,
+        "label": "日次"
+      },
+      {
+        "from": "tbl",
+        "to": "ath"
+      },
+      {
+        "from": "tbl",
+        "to": "rs"
+      }
+    ],
+    "caption": "SQL で分析。Iceberg 互換エンジンや Kiro などの AI エージェントからも使える"
   },
   "facts": [
     {
+      "label": "保持期間",
+      "value": "既定 365 日（変更可）"
+    },
+    {
       "label": "リージョン",
-      "value": "米国東部（バージニア北部）など 8 リージョン（東京は含まれない）"
+      "value": "Unified Studio の全提供リージョン"
     }
   ],
-  "note": "提供状況（GA / プレビュー）・料金は原文に記載なし。リージョンは US East (N. Virginia), US West (Oregon), Seoul, Singapore, Sydney, Canada (Central), Frankfurt, London の 8 つ。"
+  "note": "料金・提供状況（GA / プレビュー）の記載なし。パーティション分割とコンパクションは AWS が管理。"
 }

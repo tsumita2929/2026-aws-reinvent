@@ -1,111 +1,89 @@
 {
-  "service": "AWS IAM",
-  "icon": "iam",
-  "kind": "機能強化",
-  "title": "IAM フェデレーションでも利用者ごとにデータ権限と監査",
-  "lead": "trusted identity propagation が IAM Identity Center に加えて **IAM フェデレーション**に対応。**同じ IAM ロールを共有**していても、実際の利用者ごとに権限付与と監査ができる。",
+  "service": "Amazon CloudWatch",
+  "icon": "cloudwatch",
+  "kind": "プレビュー",
+  "title": "CloudWatch で関数単位のプロファイリングが可能に",
+  "lead": "**OpenTelemetry ネイティブ**の「profiles」が登場。**CPU とメモリを多く使う関数**を突き止め、実行中のアプリのボトルネックを探せる。",
   "points": [
     {
-      "head": "仕組み",
-      "text": "Okta や Microsoft Entra ID などでサインインすると、ID と部署などの属性が**ロールセッションに付く**。ロールやサービスをまたいでも保持。"
+      "head": "何が変わった",
+      "text": "コストの高い関数を見つけてフレームグラフで表示。OTel 属性で絞り込み、**2 つの期間を比較**してデプロイによる性能劣化も確かめられる。"
     },
     {
-      "head": "権限の付け方",
-      "text": "Lake Formation と S3 Access Grants は本人の権限で認可。Redshift では個人・チームごとにアクセス・マスキング・行フィルターを付与。"
+      "head": "AI エージェント",
+      "text": "Omni では自然言語の質問にエージェントがプロファイルを読んで回答。コーディングエージェントは本番の計測値をもとに最適化できる。"
     },
     {
-      "head": "監査と互換性",
-      "text": "CloudTrail に**リクエストした本人**を記録。既存の IAM 権限はそのまま使え、IAM Identity Center での設定も簡素化された。"
+      "head": "使うには",
+      "text": "OpenTelemetry 互換の任意のプロファイラでアプリを計装する。"
     }
   ],
   "visual": {
     "type": "architecture",
     "grid": [
-      4,
+      3,
       2
     ],
     "nodes": [
       {
-        "id": "idp",
-        "box": true,
-        "label": "IdP\n(Okta など)",
+        "id": "app",
+        "icon": "generic-application",
+        "label": "アプリ\n(OTel プロファイラ)",
         "col": 1,
         "row": 1
       },
       {
-        "id": "iam",
-        "icon": "iam",
-        "label": "IAM ロール\nセッション",
+        "id": "cw",
+        "icon": "cloudwatch",
+        "label": "CloudWatch\nprofiles",
         "col": 2,
         "row": 1,
-        "badge": "本人ID"
+        "highlight": true
       },
       {
-        "id": "glue",
-        "icon": "glue",
-        "label": "AWS Glue\nなど",
+        "id": "dev",
+        "icon": "user",
+        "label": "開発者",
         "col": 3,
         "row": 1
       },
       {
-        "id": "lf",
-        "icon": "lake formation",
-        "label": "AWS Lake\nFormation",
-        "col": 4,
-        "row": 1
-      },
-      {
-        "id": "ct",
-        "icon": "cloudtrail",
-        "label": "AWS CloudTrail\n本人を記録",
-        "col": 2,
-        "row": 2
-      },
-      {
-        "id": "s3ag",
-        "icon": "s3",
-        "label": "S3 Access\nGrants",
-        "col": 4,
+        "id": "agent",
+        "box": true,
+        "label": "コーディング\nエージェント",
+        "col": 3,
         "row": 2
       }
     ],
     "edges": [
       {
-        "from": "idp",
-        "to": "iam",
-        "label": "ID・属性",
+        "from": "app",
+        "to": "cw",
+        "label": "送信",
         "accent": true
       },
       {
-        "from": "iam",
-        "to": "glue"
+        "from": "cw",
+        "to": "dev",
+        "label": "比較・分析"
       },
       {
-        "from": "glue",
-        "to": "lf",
-        "label": "本人で認可"
-      },
-      {
-        "from": "glue",
-        "to": "s3ag",
-        "route": "vh"
-      },
-      {
-        "from": "iam",
-        "to": "ct",
-        "dashed": true
+        "from": "cw",
+        "to": "agent",
+        "route": "vh",
+        "label": "計測値"
       }
     ],
-    "caption": "Glue・EMR・SageMaker・MWAA Serverless が利用者の ID を下流へ渡す"
+    "caption": "フレームグラフで、どの関数が CPU とメモリを多く使っているかが分かる"
   },
   "facts": [
     {
       "label": "料金",
-      "value": "追加料金なし"
+      "value": "プレビュー期間中は追加料金なし"
     },
     {
       "label": "リージョン",
-      "value": "サービスにより異なる"
+      "value": "全商用リージョン（テルアビブ・バーレーン・UAE を除く）"
     }
   ]
 }

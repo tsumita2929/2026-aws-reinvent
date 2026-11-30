@@ -1,107 +1,133 @@
 {
-  "service": "Amazon S3 Storage Lens",
-  "icon": "s3",
-  "kind": "機能強化",
-  "title": "S3 Storage Lens が S3 Tables のメトリクスに対応",
-  "lead": "Iceberg テーブルの**ストレージ構成と増加**を、**自前の分析基盤なし**で追える。個々のテーブルから組織全体まで、どの単位でも見られる。",
+  "service": "AWS Payments Manager",
+  "icon": null,
+  "category": "Cloud-Financial-Management",
+  "kind": "新サービス",
+  "title": "AWS Payments Manager が支払いの不一致を自動で検出",
+  "lead": "財務部門向けの **Microsoft Teams アプリ**。調達ポータルの記録と AWS の売掛金記録を**1 画面で突き合わせ**、不一致を自動で示す。",
   "points": [
     {
-      "head": "これまで",
-      "text": "テーブルのメタデータを走査し、バケットやアカウントをまたいで集計するパイプラインを自分で作って運用する必要があった。"
+      "head": "何が変わった",
+      "text": "これまでは SAP Ariba や Coupa の記録を表計算とメールで手作業で照合。見落としが延滞料やアカウント制限につながっていた。"
     },
     {
-      "head": "無料のメトリクス",
-      "text": "Storage Lens のダッシュボードで、テーブルのストレージレイアウトと増加を追い、手当てが必要なテーブルを見つける。"
+      "head": "うれしい点",
+      "text": "全支払いアカウントの課題を 1 つの一覧に。調達ポータルと AWS 両方の期日から出すスコアで、遅れの原因が支払いか請求書の到着かを見分けられる。"
     },
     {
-      "head": "advanced tier",
-      "text": "任意の advanced tier では、**メタデータの肥大化**・偏ったパーティション・メンテナンス無効のテーブルなども特定できる。"
+      "head": "対象と条件",
+      "text": "**追加料金なし**。連携先は SAP Ariba と Coupa。Zip・Tradeshift・iNotas・Taulia は 2027 年に対応予定。"
     }
   ],
   "visual": {
     "type": "compare",
     "left": {
-      "label": "これまで：自前で集計",
+      "label": "これまで：手作業で照合",
       "diagram": {
         "grid": [
-          2,
+          3,
           1
         ],
         "nodes": [
-          {
-            "id": "t",
-            "icon": "amazon-simple-storage-service-s3-tables",
-            "label": "S3 Tables",
-            "col": 1,
-            "row": 1
-          },
           {
             "id": "p",
             "box": true,
-            "label": "自作の集計\nパイプライン",
-            "col": 2,
-            "row": 1
-          }
-        ],
-        "edges": [
-          {
-            "from": "t",
-            "to": "p"
-          }
-        ]
-      },
-      "items": [
-        "メタデータを走査する仕組み",
-        "アカウント横断の集計も自作"
-      ]
-    },
-    "right": {
-      "label": "これから：Storage Lens で見る",
-      "diagram": {
-        "grid": [
-          2,
-          1
-        ],
-        "nodes": [
-          {
-            "id": "t",
-            "icon": "amazon-simple-storage-service-s3-tables",
-            "label": "S3 Tables",
+            "label": "調達\nポータル",
             "col": 1,
             "row": 1
           },
           {
-            "id": "l",
-            "icon": "amazon-simple-storage-service-s3-storage-lens",
-            "label": "S3 Storage\nLens",
+            "id": "u",
+            "icon": "user",
+            "label": "経理担当",
             "col": 2,
-            "row": 1,
-            "highlight": true
+            "row": 1
+          },
+          {
+            "id": "a",
+            "box": true,
+            "label": "AWS の\n売掛金記録",
+            "col": 3,
+            "row": 1
           }
         ],
         "edges": [
           {
-            "from": "t",
-            "to": "l",
-            "accent": true
+            "from": "p",
+            "to": "u",
+            "dashed": true
+          },
+          {
+            "from": "a",
+            "to": "u",
+            "dashed": true
           }
         ]
       },
       "items": [
-        "レイアウトと増加は無料で表示",
-        "詳しい診断は advanced tier"
+        "表計算とメールで突き合わせ",
+        "見落とすと延滞料が発生",
+        "アカウント制限のリスク"
       ]
-    }
+    },
+    "right": {
+      "label": "これから：Teams で一元表示",
+      "diagram": {
+        "grid": [
+          3,
+          1
+        ],
+        "nodes": [
+          {
+            "id": "p",
+            "box": true,
+            "label": "調達\nポータル",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "m",
+            "icon": "generic-application",
+            "label": "Payments\nManager",
+            "col": 2,
+            "row": 1,
+            "highlight": true
+          },
+          {
+            "id": "a",
+            "box": true,
+            "label": "AWS の\n売掛金記録",
+            "col": 3,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "from": "p",
+            "to": "m"
+          },
+          {
+            "from": "a",
+            "to": "m"
+          }
+        ]
+      },
+      "items": [
+        "ERP と AWS の記録を 1 画面に",
+        "不一致を自動で指摘",
+        "今すぐ対応すべきものを把握"
+      ]
+    },
+    "caption": "AWS が開発・運用し新たなベンダーを挟まないので、支払いデータの閲覧者を自社で管理できる"
   },
   "facts": [
     {
-      "label": "リージョン",
-      "value": "GovCloud (US)・中国を除く全リージョン"
+      "label": "料金",
+      "value": "追加料金なし"
     },
     {
-      "label": "料金",
-      "value": "ダッシュボードの基本メトリクスは無料"
+      "label": "提供形態",
+      "value": "Microsoft Teams アプリ"
     }
-  ],
-  "note": "advanced tier の料金は原文に記載なし。"
+  ]
 }

@@ -1,105 +1,111 @@
 {
-  "service": "AWS Glue",
-  "icon": "glue",
-  "kind": "一般提供",
-  "pick": true,
-  "title": "AWS Glue 6.1 で Spark ジョブが最大 40% 低コストに",
-  "lead": "Glue 6.0（既定の x86 ワーカー）比で**最大 35% 高速・最大 40% 低コスト**。ジョブのロジックは変更不要で、リネージとシステムテーブルも組み込み。",
+  "service": "AWS IAM",
+  "icon": "iam",
+  "kind": "機能強化",
+  "title": "IAM フェデレーションでも利用者ごとにデータ権限と監査",
+  "lead": "trusted identity propagation が IAM Identity Center に加えて **IAM フェデレーション**に対応。**同じ IAM ロールを共有**していても、実際の利用者ごとに権限付与と監査ができる。",
   "points": [
     {
-      "head": "何が変わった",
-      "text": "既定で **Graviton ワーカー**と最適化された Auto Scaling で動く。ランタイムは Apache Spark 4.1.3・Python 3.14 に更新。"
+      "head": "仕組み",
+      "text": "Okta や Microsoft Entra ID などでサインインすると、ID と部署などの属性が**ロールセッションに付く**。ロールやサービスをまたいでも保持。"
     },
     {
-      "head": "新しい機能",
-      "text": "テーブルへの書き込みごとにリネージを自動送信。Iceberg マテリアライズドビューは内部結合や SUM・COUNT などの集計でも**増分更新**できる。"
+      "head": "権限の付け方",
+      "text": "Lake Formation と S3 Access Grants は本人の権限で認可。Redshift では個人・チームごとにアクセス・マスキング・行フィルターを付与。"
     },
     {
-      "head": "使うには",
-      "text": "ジョブ作成時に Glue 6.1 を選ぶ。既存ジョブは Spark 用の生成 AI アップグレードエージェントで移行する。"
+      "head": "監査と互換性",
+      "text": "CloudTrail に**リクエストした本人**を記録。既存の IAM 権限はそのまま使え、IAM Identity Center での設定も簡素化された。"
     }
   ],
-  "visual": [
-    {
-      "type": "metrics",
-      "items": [
-        {
-          "value": "最大35%",
-          "label": "高速化",
-          "note": "Glue 6.0・同サイズの x86 比"
-        },
-        {
-          "value": "最大40%",
-          "label": "低コスト",
-          "note": "ジョブのロジックは変更不要"
-        }
-      ]
-    },
-    {
-      "type": "architecture",
-      "grid": [
-        3,
-        2
-      ],
-      "nodes": [
-        {
-          "id": "job",
-          "icon": "glue",
-          "label": "Glue 6.1\nジョブ",
-          "col": 1,
-          "row": 1
-        },
-        {
-          "id": "gdc",
-          "icon": "aws-glue-data-catalog",
-          "label": "AWS Glue\nData Catalog",
-          "col": 2,
-          "row": 1
-        },
-        {
-          "id": "st",
-          "icon": "amazon-simple-storage-service-s3-tables",
-          "label": "Amazon S3 Tables\n（システムテーブル）",
-          "col": 2,
-          "row": 2
-        },
-        {
-          "id": "ath",
-          "icon": "athena",
-          "label": "Amazon Athena\nなど",
-          "col": 3,
-          "row": 2
-        }
-      ],
-      "edges": [
-        {
-          "from": "job",
-          "to": "gdc",
-          "label": "リネージ",
-          "accent": true
-        },
-        {
-          "from": "job",
-          "to": "st",
-          "route": "vh",
-          "label": "メタデータ"
-        },
-        {
-          "from": "st",
-          "to": "ath",
-          "label": "SQL"
-        }
-      ]
-    }
-  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "idp",
+        "box": true,
+        "label": "IdP\n(Okta など)",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "iam",
+        "icon": "iam",
+        "label": "IAM ロール\nセッション",
+        "col": 2,
+        "row": 1,
+        "badge": "本人ID"
+      },
+      {
+        "id": "glue",
+        "icon": "glue",
+        "label": "AWS Glue\nなど",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "id": "lf",
+        "icon": "lake formation",
+        "label": "AWS Lake\nFormation",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "ct",
+        "icon": "cloudtrail",
+        "label": "AWS CloudTrail\n本人を記録",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "id": "s3ag",
+        "icon": "s3",
+        "label": "S3 Access\nGrants",
+        "col": 4,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "idp",
+        "to": "iam",
+        "label": "ID・属性",
+        "accent": true
+      },
+      {
+        "from": "iam",
+        "to": "glue"
+      },
+      {
+        "from": "glue",
+        "to": "lf",
+        "label": "本人で認可"
+      },
+      {
+        "from": "glue",
+        "to": "s3ag",
+        "route": "vh"
+      },
+      {
+        "from": "iam",
+        "to": "ct",
+        "dashed": true
+      }
+    ],
+    "caption": "Glue・EMR・SageMaker・MWAA Serverless が利用者の ID を下流へ渡す"
+  },
   "facts": [
     {
-      "label": "提供状況",
-      "value": "一般提供 (GA)"
+      "label": "料金",
+      "value": "追加料金なし"
     },
     {
       "label": "リージョン",
-      "value": "全商用・GovCloud (US)・中国リージョン"
+      "value": "サービスにより異なる"
     }
   ]
 }

@@ -1,32 +1,103 @@
 {
-  "service": "Amazon S3",
-  "icon": "s3",
-  "kind": "新機能",
-  "pick": true,
-  "title": "既定のストレージクラスを Intelligent-Tiering にできる",
-  "lead": "ストレージクラス未指定の PUT が **S3 Standard ではなく Intelligent-Tiering** に入る。アップロードするコードを**変えずに**コストを下げられる。",
+  "service": "AWS Quick",
+  "icon": null,
+  "category": "Business-Applications",
+  "kind": "プレビュー",
+  "title": "AWS Quick で計画し、Kiro に開発を引き継げるように",
+  "lead": "Quick でまとめた調査を**タスクの概要**にして、PC 上で Kiro セッションを開始。Kiro のクレジットを Quick と**共有するライセンス**も登場。",
   "points": [
-    {"head": "何が変わった", "text": "汎用バケットごとに既定のクラスを設定できる。ヘッダーなしの PUT は Intelligent-Tiering に、クラスを明示したリクエストは従来どおり。"},
-    {"head": "うれしい点", "text": "アプリやサードパーティ連携を改修せず、バケット側で一元管理。Intelligent-Tiering による節約は S3 Standard 比で累計 **100 億ドル超**。"},
-    {"head": "使うには", "text": "S3 コンソール / AWS CLI / AWS SDK で、どのバケットにも設定・変更できる。"}
+    {
+      "head": "何が変わった",
+      "text": "Quick のデスクトップアプリで計画した内容を、文脈を説明し直さずに Kiro へ渡してソフトウェアを作らせられる。"
+    },
+    {
+      "head": "進め方",
+      "text": "複数のセッションを Quick から並行して操作。Kiro の質問には Quick が回答案を作り、権限設定外の操作の前は Kiro が承認を求める。"
+    },
+    {
+      "head": "共有ライセンス",
+      "text": "Kiro のクレジットプールを Quick にも拡張。上限は Kiro コンソールで設定し、両方の使用量を Quick のダッシュボードで確認。"
+    }
   ],
-  "visual": {"type": "compare", "marks": false,
-    "left": {"label": "これまで",
-      "diagram": {"grid": [2, 1], "nodes": [
-        {"id": "c", "icon": "client", "label": "PUT\n(クラス指定なし)", "col": 1, "row": 1},
-        {"id": "s", "icon": "amazon-simple-storage-service-s3-standard", "label": "S3 Standard", "col": 2, "row": 1}],
-        "edges": [{"from": "c", "to": "s"}]},
-      "items": ["未指定なら S3 Standard", "クラスはリクエスト側で指定"]},
-    "right": {"label": "これから：既定を変更",
-      "diagram": {"grid": [2, 1], "nodes": [
-        {"id": "c", "icon": "client", "label": "PUT\n(クラス指定なし)", "col": 1, "row": 1},
-        {"id": "it", "icon": "amazon-simple-storage-service-s3-intelligent-tiering", "label": "Intelligent-\nTiering", "col": 2, "row": 1, "highlight": true}],
-        "edges": [{"from": "c", "to": "it", "accent": true}]},
-      "items": ["未指定なら Intelligent-Tiering", "明示したリクエストは従来どおり"]},
-    "caption": "Intelligent-Tiering はアクセスの変化に応じて自動で階層を移し、取り出し料金はかからない"},
+  "visual": [
+    {
+      "type": "metrics",
+      "items": [
+        {
+          "value": "$20",
+          "label": "Kiro 1 シートの月額"
+        },
+        {
+          "value": "500",
+          "label": "1 シートで増える月間クレジット",
+          "note": "同じアカウント・リージョン内で共有"
+        }
+      ]
+    },
+    {
+      "type": "architecture",
+      "grid": [
+        4,
+        1
+      ],
+      "nodes": [
+        {
+          "id": "user",
+          "icon": "user",
+          "label": "利用者",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "quick",
+          "box": true,
+          "label": "AWS Quick\nデスクトップアプリ",
+          "col": 2.2,
+          "row": 1
+        },
+        {
+          "id": "kiro",
+          "box": true,
+          "label": "Kiro セッション\n(複数を並行)",
+          "col": 3.8,
+          "row": 1,
+          "badge": "NEW"
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "quick",
+          "label": "調査"
+        },
+        {
+          "from": "quick",
+          "to": "kiro",
+          "label": "タスク概要",
+          "accent": true,
+          "shift": -10
+        },
+        {
+          "from": "kiro",
+          "to": "quick",
+          "label": "質問",
+          "dashed": true,
+          "shift": 10,
+          "dy": 34
+        }
+      ],
+      "caption": "共有ライセンスは IAM Identity Center を使う新規の Quick 顧客と、Kiro のクレジットプール利用中の顧客が対象"
+    }
+  ],
   "facts": [
-    {"label": "リージョン", "value": "全 AWS リージョン"},
-    {"label": "料金", "value": "追加料金なし（Intelligent-Tiering の通常料金）"},
-    {"label": "対象", "value": "汎用バケット"}
-  ]
+    {
+      "label": "提供状況",
+      "value": "プレビュー（管理者が申し込み）"
+    },
+    {
+      "label": "リージョン",
+      "value": "米国東部（バージニア北部）、欧州（フランクフルト）"
+    }
+  ],
+  "note": "AWS Quick の公式アイコンがパッケージに無い（Amazon Quick Suite はあるが同一サービスかを原文で確認できない）ため icon: null と box にした"
 }

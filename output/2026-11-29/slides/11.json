@@ -1,81 +1,115 @@
 {
-  "service": "Amazon Connect Customer",
-  "icon": "connect",
-  "kind": "新機能",
-  "title": "エージェントワークスペースで CRM のデータを直接参照・更新",
-  "lead": "Salesforce・ServiceNow・Zendesk などの顧客データを**アプリを切り替えずに**表示・編集。変更は**双方向で自動同期**される。",
+  "service": "Amazon Bedrock AgentCore",
+  "icon": "agentcore",
+  "kind": "プレビュー",
+  "title": "AgentCore harness に外部ツールをコンソールから接続",
+  "lead": "管理者がツールを**一度設定してアクションを承認**すれば、開発者は**認証情報や Gateway を扱わずに**エージェントへ付けられる。",
   "points": [
     {
       "head": "何が変わった",
-      "text": "対応履歴・好み・アカウント情報を 1 つの画面で確認・更新できる。手作業の転記が要らず、システム間の食い違いも減る。"
+      "text": "これまでは複雑な gateway の構成を、ワークフローの中で直接管理する必要があった。"
     },
     {
-      "head": "管理者の設定",
-      "text": "ワークスペースに表示する項目・編集できる項目を選べる。業務やセキュリティ要件に合わせて絞り込める。"
+      "head": "接続先",
+      "text": "AWS が保守するカタログ（GitHub、Atlassian、Stripe、PagerDuty、Linear、Zapier など）か、互換性のある公開 MCP エンドポイント。"
     },
     {
-      "head": "使うには",
-      "text": "Amazon Connect コンソールの agent workspace の設定から。Connect Guides・Connect Assistant など AI 機能と併用できる。"
+      "head": "注意",
+      "text": "プライベート VPC のターゲットや gateway の直接制御が必要なら、引き続き AgentCore gateway を使う。"
     }
   ],
   "visual": {
     "type": "architecture",
     "grid": [
-      3,
+      4,
       2
     ],
     "nodes": [
       {
-        "id": "ai",
-        "box": true,
-        "label": "Connect の\nAI 機能",
-        "col": 2,
+        "id": "admin",
+        "icon": "user",
+        "label": "管理者",
+        "col": 1,
         "row": 1
       },
       {
-        "id": "agent",
+        "id": "conn",
+        "box": true,
+        "label": "ツールの設定\nアクションの承認",
+        "col": 2,
+        "row": 1,
+        "badge": "NEW"
+      },
+      {
+        "id": "dev",
         "icon": "user",
-        "label": "コンタクトセンターの\nエージェント",
+        "label": "開発者",
         "col": 1,
         "row": 2
       },
       {
-        "id": "ws",
-        "icon": "connect",
-        "label": "エージェント\nワークスペース",
+        "id": "harness",
+        "icon": "agentcore",
+        "label": "AgentCore\nharness",
         "col": 2,
         "row": 2
       },
       {
-        "id": "crm",
+        "id": "core",
         "box": true,
-        "label": "CRM\nシステム",
+        "label": "認証・ルーティング・\nツール実行",
         "col": 3,
         "row": 2
+      },
+      {
+        "id": "tools",
+        "box": true,
+        "label": "GitHub・Stripe・\nMCP など",
+        "col": 4,
+        "row": 1
       }
     ],
     "edges": [
       {
-        "from": "agent",
-        "to": "ws",
-        "label": "参照・更新"
+        "from": "admin",
+        "to": "conn",
+        "step": 1
       },
       {
-        "from": "ws",
-        "to": "crm",
-        "dir": "both",
-        "accent": true,
-        "label": "自動同期"
+        "from": "dev",
+        "to": "harness",
+        "step": 2,
+        "label": "アタッチ"
       },
       {
-        "from": "ai",
-        "to": "ws",
+        "from": "conn",
+        "to": "core",
         "dashed": true,
-        "dir": "none",
-        "label": "併用"
+        "label": "承認範囲",
+        "route": "hv"
+      },
+      {
+        "from": "harness",
+        "to": "core"
+      },
+      {
+        "from": "core",
+        "to": "tools",
+        "accent": true,
+        "route": "hv"
       }
     ],
-    "caption": "対応 CRM は Salesforce・ServiceNow・Zendesk など"
+    "caption": "承認済みのツールセットは呼び出しのたびに AgentCore が強制する"
   },
-  "note": "原文にリージョン・料金・提供状況（GA / プレビュー）の記載なし。関連リンクも無し。"
+  "facts": [
+    {
+      "label": "提供状況",
+      "value": "パブリックプレビュー"
+    },
+    {
+      "label": "リージョン",
+      "value": "AgentCore ドキュメント記載のリージョン"
+    }
+  ],
+  "note": "対応リージョンは原文ではリンク先の一覧参照のみ。具体名は書かない。"
 }
