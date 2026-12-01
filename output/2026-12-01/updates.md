@@ -1,4 +1,4 @@
-# AWS アップデート 2026-12-01（PT）  33 件
+# AWS アップデート 2026-12-01（PT）  34 件
 
 取得元: 公開 RSS
 
@@ -111,7 +111,7 @@ Amazon Bedrock Gateway and smart routing are available in preview for select cus
 - 公開: 2026-12-01 08:00（PT）
 - 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/
 
-Claude Managed Agents for Amazon Bedrock as a fully managed service that AWS operates, so you run Claude agents inside the AWS environment you already trust. Anthropic built Claude Managed Agents and tunes it for Claude, so tool calls, context handling, and retries match how the model behaves. You can build long-running autonomous Claude agents that plan, write and run code, call tools, and work through long, multi-step tasks, with your agentic input and output data kept within AWS and access governed by the AWS identities and permissions you already use.
+Claude Managed Agents for Amazon Bedrock is a fully managed service that AWS operates, so you run Claude agents inside the AWS environment you already trust. Anthropic built Claude Managed Agents and tunes it for Claude, so tool calls, context handling, and retries match how the model behaves. You can build long-running autonomous Claude agents that plan, write and run code, call tools, and work through long, multi-step tasks, with your agentic input and output data kept within AWS and access governed by the AWS identities and permissions you already use.
 
 With Claude Managed Agents, you can automate work such as modernizing legacy systems, managing security incidents, running research experiments, or gathering audit evidence, while keeping the controls you already rely on. Your data is encrypted at rest, and your agents' tools and code run in your own AWS account. You control access to each agent and session with AWS Identity and Access Management (IAM), and you can audit and trace activity with AWS CloudTrail and Amazon CloudWatch.
 
@@ -168,7 +168,7 @@ Today, AWS announces third-party guardrails for Amazon Bedrock AgentCore, a new 
 
 Customers bring their existing provider license and credentials, add the provider in AgentCore, and choose individual detectors or an existing provider profile. The provider returns a detection result, and AgentCore policy applies the customer's policy to make the final decision. Enforcement happens outside the agent's code, so teams don't rebuild controls for every application and agents can't bypass them. Customers can combine partner results with Amazon Bedrock Guardrails and other AgentCore policy controls. Evaluation results, provider latency, errors and final decisions are available through AgentCore observability and Amazon CloudWatch.
 
-Third-party guardrails are available in all AWS Regions where AgentCore policy is supported, except for AWS Cloud. To learn more and get started, visit the AgentCore policy documentation.
+Third-party guardrails are available in all AWS Regions where AgentCore policy is supported, except for AWS GovCloud. To learn more and get started, visit the AgentCore policy documentation.
 
 関連リンク:
 - [AWS Regions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html)
@@ -553,7 +553,24 @@ You can enable Continuum for software supply chain from the AWS Management Conso
 - [pricing page](https://aws.amazon.com/continuum/pricing/)
 - [AWS Continuum preview page](https://pages.awscloud.com/continuum-Preview.html)
 
-## 32. AWS Identity and Access Management (IAM) announces support for agent and workload identity (preview)
+## 32. AWS announces preview of AWS Credential Daemon for on-host credentials management
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 00:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-credential-daemon/
+
+AWS announces the preview of AWS Credential Daemon (credsd), a new open-source local credential manager that securely seals AWS credentials and third-party secrets under a hardware-backed key in your machine's keystore instead of writing them to plaintext files on disk. With this release, the AWS CLI (in preview) can now securely store your credentials in the daemon, refreshing sessions in the background and vending temporary security credentials on demand without requiring application code changes. You can also integrate AWS Credential Daemon directly with your own local tools and AI agents, or pair it with Strands Box to retrieve credentials by name, including third-party secrets, so they are never placed in a sandboxed agent's environment.
+
+AWS Credential Daemon helps improve security posture and operational efficiency by centralizing credential retrieval logic and reducing the risk of credential exposure. The tool removes plaintext credentials from disk, isolating credential access at the caller level, applying inline scope-down policies so agents and tools receive only short-lived, least-privilege credentials, and providing a local audit log of every credential issuance. The tool also eliminates the need for manual credential rotation processes, reducing operational complexity for customers running hybrid and multi-cloud environments.
+
+AWS Credential Daemon is available in preview on macOS and Linux as signed release packages (installed directly through the AWS CLI or standalone) and as open-source code under the Apache 2.0 license. To learn more about AWS Credential Daemon and get started, visit the project repository on GitHub. For more information about AWS security best practices, see the AWS CLI documentation.
+
+関連リンク:
+- [Strands Box](https://strandsagents.com/box/)
+- [project repository on GitHub](https://github.com/aws/credential-daemon)
+- [AWS CLI documentation](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-credsd-install.html)
+
+## 33. AWS Identity and Access Management (IAM) announces support for agent and workload identity (preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -576,7 +593,7 @@ Visit the IAM for agents page and the IAM User Guide to learn more.
 - [IAM for agents](https://aws.amazon.com/iam/agents/)
 - [IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/iam-for-agents.html)
 
-## 33. Service-affiliated operating mode is now generally available for AWS Private CA
+## 34. Service-affiliated operating mode is now generally available for AWS Private CA
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 07:00（PT）

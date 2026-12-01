@@ -1,32 +1,33 @@
 {
-  "service": "AWS IAM",
-  "icon": "iam",
+  "service": "AWS Credential Daemon",
+  "icon": null,
+  "category": "Security-Identity",
   "kind": "プレビュー",
-  "pick": true,
-  "title": "IAM がエージェントとワークロードの ID に対応",
-  "lead": "エージェントやワークロードごとに**検証可能な ID** を発行。どのエージェントのリクエストかが CloudTrail で分かる。",
+  "title": "認証情報を平文で置かないローカル管理ツール",
+  "lead": "認証情報を**ハードウェアで保護された鍵**で封印して保管する、**オープンソース**のローカル認証情報マネージャー（credsd）。",
   "points": [
-    {"head": "何が変わった", "text": "ID は既存の IAM ロールの上に作られ、ロールが権限を、ID が呼び出し元を示す。IAM ポリシーで ID を参照できる。"},
-    {"head": "仕組み", "text": "**SPIFFE** 準拠。実行環境のサービスが正体を証明してから発行され、JWT・X.509 の短期の認証情報は自動で更新される。"},
-    {"head": "使うには", "text": "アカウントか組織ごとに 1 回設定し、数百万のエージェント・ワークロードまで拡張できる。"}
+    {"head": "何が変わった", "text": "AWS 認証情報と他社のシークレットを、ディスク上の平文ファイルではなくマシンのキーストアの鍵で封印して保管する。"},
+    {"head": "うれしい点", "text": "AWS CLI（プレビュー）はコード変更なしで一時認証情報を受け取れる。エージェントには短期・最小権限のものだけ渡る。"},
+    {"head": "注意", "text": "プレビュー。macOS と Linux 向けで、AWS CLI から、または単体でインストールする。"}
   ],
   "visual": {"type": "architecture", "grid": [4, 2],
     "nodes": [
-      {"id": "eks", "icon": "eks", "label": "Amazon EKS", "col": 1, "row": 1},
-      {"id": "ac", "icon": "agentcore", "label": "Amazon Bedrock\nAgentCore", "col": 1, "row": 2},
-      {"id": "iam", "icon": "iam", "label": "エージェント・\nワークロードの ID", "col": 2.5, "row": 1.5, "badge": "NEW"},
-      {"id": "dst", "box": true, "label": "AWS・自社 API・\n他社サービス", "col": 4, "row": 1},
-      {"id": "ct", "icon": "cloudtrail", "label": "AWS CloudTrail", "col": 4, "row": 2}
+      {"id": "cli", "icon": "aws-command-line-interface", "label": "AWS CLI", "col": 1, "row": 1},
+      {"id": "agent", "box": true, "label": "自作ツール・\nAI エージェント", "col": 1, "row": 2},
+      {"id": "credsd", "box": true, "label": "AWS Credential\nDaemon", "col": 2.5, "row": 1.5, "badge": "NEW"},
+      {"id": "ks", "box": true, "label": "キーストア\n（ハードウェア鍵）", "col": 4, "row": 1},
+      {"id": "log", "icon": "logs", "label": "ローカルの\n監査ログ", "col": 4, "row": 2}
     ],
     "edges": [
-      {"from": "eks", "to": "iam"},
-      {"from": "ac", "to": "iam"},
-      {"from": "iam", "to": "dst", "accent": true, "label": "認証情報"},
-      {"from": "iam", "to": "ct", "dashed": true, "label": "監査"}
+      {"from": "credsd", "to": "cli", "accent": true, "label": "一時認証"},
+      {"from": "credsd", "to": "agent", "label": "最小権限"},
+      {"from": "credsd", "to": "ks", "dir": "both", "label": "封印"},
+      {"from": "credsd", "to": "log", "dashed": true, "label": "記録"}
     ],
-    "caption": "IAM for agents には IAM Credential Broker（プレビュー）なども含まれる"},
+    "caption": "Strands Box と組み合わせると、シークレットをエージェントの環境に置かずに名前で取得できる"},
   "facts": [
-    {"label": "リージョン", "value": "全商用リージョン"},
-    {"label": "対象", "value": "Amazon EKS、AgentCore Runtime・Gateway"}
+    {"label": "提供状況", "value": "プレビュー"},
+    {"label": "対応 OS", "value": "macOS、Linux"},
+    {"label": "ライセンス", "value": "Apache 2.0"}
   ]
 }

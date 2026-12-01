@@ -6,7 +6,7 @@
   "start": "2026-11-30",
   "end": "2026-12-04"
  },
- "updated_at": "2026-12-02T03:26+09:00",
+ "updated_at": "2026-12-02T05:29+09:00",
  "updates": [
   {
    "day": "2026-11-24",
@@ -1211,6 +1211,18 @@
   {
    "day": "2026-12-01",
    "no": 32,
+   "service": "AWS Credential Daemon",
+   "kind": "プレビュー",
+   "title": "認証情報を平文で置かないローカル管理ツール",
+   "lead": "認証情報をハードウェアで保護された鍵で封印して保管する、オープンソースのローカル認証情報マネージャー（credsd）。",
+   "title_en": "AWS announces preview of AWS Credential Daemon for on-host credentials management",
+   "pick": false,
+   "cat": "セキュリティ / ID",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-credential-daemon/"
+  },
+  {
+   "day": "2026-12-01",
+   "no": 33,
    "service": "AWS IAM",
    "kind": "プレビュー",
    "title": "IAM がエージェントとワークロードの ID に対応",
@@ -1222,7 +1234,7 @@
   },
   {
    "day": "2026-12-01",
-   "no": 33,
+   "no": 34,
    "service": "AWS Private CA",
    "kind": "一般提供",
    "title": "AWS Private CA に service-affiliated モードが登場",
