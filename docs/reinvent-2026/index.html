@@ -25,8 +25,8 @@
 <section class="hero">
 <p class="hero-when"><span>2026.11.30 – 12.04</span><span>ラスベガス</span><span class="state" data-event-state></span></p>
 <h1><span class="hero-name">re:Invent 2026</span><span class="hero-jp">のアップデートを 1 件 1 枚で読む</span></h1>
-<p class="hero-lead">会期中に発表された AWS のアップデートを、公式発表の原文をもとに日本語のスライドにしています。会期中はおよそ 1 時間ごとに追加します。いま <b>7</b> 件。</p>
-<p class="hero-actions"><a class="btn solid" href="days/2026-11-30.html">11.30 のスライドを開く</a><a class="btn" href="summary.html">サマリーを見る</a></p>
+<p class="hero-lead">会期中に発表された AWS のアップデートを、公式発表の原文をもとに日本語のスライドにしています。会期中はおよそ 1 時間ごとに追加します。いま <b>18</b> 件。</p>
+<p class="hero-actions"><a class="btn solid" href="days/2026-12-01.html">12.01 のスライドを開く</a><a class="btn" href="summary.html">サマリーを見る</a></p>
 </section>
 
 <section class="sec board" id="days">
@@ -37,12 +37,12 @@
 <span class="day-count"><b>7</b>件</span>
 <span class="day-state"><span>確定</span></span>
 <span class="day-head">開幕初日はこれまでに 7 件。EBS の Adaptive Volumes とマルチ AZ、Amplify</span>
-<span class="day-sub">日本時間 11/30 17:00 から</span></a></li><li><div class="day is-live no-deck" data-date="2026-12-01" data-deck="0"><span class="day-n">Day 2</span>
+<span class="day-sub">日本時間 11/30 17:00 から</span></a></li><li><a class="day is-live" data-date="2026-12-01" data-deck="1" href="days/2026-12-01.html"><span class="day-n">Day 2</span>
 <span class="day-date"><b>12.01</b><i>火</i></span>
-<span class="day-count"><b>–</b></span>
-<span class="day-state"><span>準備中</span></span>
-<span class="day-head"></span>
-<span class="day-sub">日本時間 12/1 17:00 から</span></div></li><li><div class="day is-upcoming no-deck" data-date="2026-12-02" data-deck="0"><span class="day-n">Day 3</span>
+<span class="day-count"><b>11</b>件</span>
+<span class="day-state"><span>更新中</span></span>
+<span class="day-head">これまでに 11 件。AWS Context、Bedrock Gateway、IAM のエージェント ID</span>
+<span class="day-sub">日本時間 12/1 17:00 から</span></a></li><li><div class="day is-upcoming no-deck" data-date="2026-12-02" data-deck="0"><span class="day-n">Day 3</span>
 <span class="day-date"><b>12.02</b><i>水</i></span>
 <span class="day-count"><b>–</b></span>
 <span class="day-state"><span>これから</span></span>
@@ -62,7 +62,27 @@
 
 <section class="sec" id="picks">
 <h2>会期中の注目</h2>
-<p class="empty">まだ選んでいません。発表が 8 件以上そろった日から、新しいサービスと、多くの利用者に影響する変更を 4 件前後選んで載せます。</p>
+<ol class="picks"><li><a class="pick" href="days/2026-12-01.html#1">
+<img class="pick-shot" src="thumbs/2026-12-01-amazon-bedrock-gateway-smart-routing-gated-preview.jpg" alt="" width="800" height="450" loading="lazy"><div class="pick-body">
+<div class="pick-meta"><img class="ic" src="assets/icons/amazon-bedrock.svg" alt="" width="40" height="40" loading="lazy"><span class="pick-svc">Amazon Bedrock</span><span class="kind k-warn"><span>プレビュー</span></span><span class="pick-day">12.01</span></div>
+<h3>Bedrock Gateway でモデル利用を一元管理</h3>
+<p>モデルへのアクセス・<b class="em">利用額の上限</b>・監視をゲートウェイに集約。smart routing は依頼ごとに合うモデルへ振り分ける。</p>
+</div></a></li><li><a class="pick" href="days/2026-12-01.html#2">
+<img class="pick-shot" src="thumbs/2026-12-01-aws-context-is-now-generally-available.jpg" alt="" width="800" height="450" loading="lazy"><div class="pick-body">
+<div class="pick-meta"><span class="ic none" aria-hidden="true">AWS</span><span class="pick-svc">AWS Context</span><span class="kind k-solid"><span>新サービス</span></span><span class="pick-day">12.01</span></div>
+<h3>AWS Context が一般提供、エージェントに業務の文脈を</h3>
+<p>社内のデータと知識から<b class="em">コンテキストグラフ</b>を作り、どのエージェントからも <b class="em">MCP ツール</b>で参照できる。</p>
+</div></a></li><li><a class="pick" href="days/2026-12-01.html#3">
+<img class="pick-shot" src="thumbs/2026-12-01-aws-greenlight-preview.jpg" alt="" width="800" height="450" loading="lazy"><div class="pick-body">
+<div class="pick-meta"><span class="ic none" aria-hidden="true">AWS</span><span class="pick-svc">AWS Greenlight</span><span class="kind k-warn"><span>プレビュー</span></span><span class="pick-day">12.01</span></div>
+<h3>AWS Greenlight、自動推論でエージェントの行動を制御</h3>
+<p>エージェントが守るルールを下書き・推定し、承認したルールで<b class="em">実行前に毎回、決定的にチェック</b>する新サービス。</p>
+</div></a></li><li><a class="pick" href="days/2026-12-01.html#10">
+<img class="pick-shot" src="thumbs/2026-12-01-aws-iam-agent-workload-identity.jpg" alt="" width="800" height="450" loading="lazy"><div class="pick-body">
+<div class="pick-meta"><img class="ic" src="assets/icons/aws-identity-and-access-management.svg" alt="" width="40" height="40" loading="lazy"><span class="pick-svc">AWS IAM</span><span class="kind k-warn"><span>プレビュー</span></span><span class="pick-day">12.01</span></div>
+<h3>IAM がエージェントとワークロードの ID に対応</h3>
+<p>エージェントやワークロードごとに<b class="em">検証可能な ID</b> を発行。どのエージェントのリクエストかが CloudTrail で分かる。</p>
+</div></a></li></ol>
 </section>
 
 <section class="sec" id="pre">
@@ -105,7 +125,7 @@
 <footer class="foot">
 <p>各スライドは <a href="https://aws.amazon.com/new/" rel="noopener">AWS What's New</a> の発表（英語の原文）をもとに作成しています。提供リージョン・料金・提供状況は変わることがあるため、使う前に各スライド右下のリンクから公式の発表を確認してください。</p>
 <p>AWS や Amazon が運営するサイトではありません。個人が作っている非公式の解説です。</p>
-<p class="foot-meta"><span>最終更新 <time datetime="2026-12-01T14:02+09:00">2026/12/1 14:02（日本時間）</time></span><a href="https://github.com/tsumita2929/2026-aws-reinvent" rel="noopener">このサイトのソース（GitHub）</a></p>
+<p class="foot-meta"><span>最終更新 <time datetime="2026-12-02T01:15+09:00">2026/12/2 01:15（日本時間）</time></span><a href="https://github.com/tsumita2929/2026-aws-reinvent" rel="noopener">このサイトのソース（GitHub）</a></p>
 </footer>
 <script src="assets/site.js?v=f74ba97b" defer></script>
 </body>

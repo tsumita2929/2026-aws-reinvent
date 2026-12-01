@@ -1,0 +1,34 @@
+{
+  "service": "AWS Continuum",
+  "icon": null,
+  "category": "Security-Identity",
+  "kind": "プレビュー",
+  "title": "Continuum for threats が脅威の調査と対応を自律実行",
+  "lead": "GuardDuty などの検出結果をインフラの文脈と突き合わせ、**調査レポート**と推奨する対応を出す。対応の一部は自動で実行できる。",
+  "points": [
+    {"head": "何が変わった", "text": "GuardDuty・CloudTrail・Config と独自の補足情報を、データパイプラインを作らずに関連付け、絞り込んだ脅威を調査する。"},
+    {"head": "対応の範囲", "text": "プレビューでは、侵害された **IAM 認証情報の隔離**と **EC2 インスタンスの隔離**ができる。"},
+    {"head": "注意", "text": "対応の種類ごとに最初は **learn mode**（毎回チームが承認）。信頼できたものから enforce mode に切り替える。"}
+  ],
+  "visual": {"type": "architecture", "grid": [4, 3],
+    "nodes": [
+      {"id": "gd", "icon": "guardduty", "label": "Amazon GuardDuty", "col": 1, "row": 1},
+      {"id": "ct", "icon": "cloudtrail", "label": "AWS CloudTrail", "col": 1, "row": 2},
+      {"id": "cfg", "icon": "config", "label": "AWS Config", "col": 1, "row": 3},
+      {"id": "cn", "box": true, "label": "Continuum\nfor threats", "col": 2, "row": 2, "badge": "NEW"},
+      {"id": "team", "icon": "users", "label": "セキュリティ\nチーム", "col": 3, "row": 2},
+      {"id": "act", "box": true, "label": "IAM 認証情報・\nEC2 を隔離", "col": 4, "row": 2}
+    ],
+    "edges": [
+      {"from": "gd", "to": "cn"},
+      {"from": "ct", "to": "cn"},
+      {"from": "cfg", "to": "cn"},
+      {"from": "cn", "to": "team", "label": "報告"},
+      {"from": "team", "to": "act", "accent": true, "label": "承認"}
+    ],
+    "caption": "Continuum コンソールのほか、Claude Code・ChatGPT Codex からも使える"},
+  "facts": [
+    {"label": "提供状況", "value": "gated preview"},
+    {"label": "リージョン", "value": "バージニア北部・オレゴン・フランクフルト"}
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "headline": "これまでに 11 件。AWS Context、Bedrock Gateway、IAM のエージェント ID",
+  "summary": "エージェントに業務の文脈を渡す新サービス **AWS Context** が一般提供、モデル利用を一元管理する **Amazon Bedrock Gateway** と smart routing、エージェントのルールを自動推論で検査する **AWS Greenlight**、IAM のエージェント・ワークロード ID がプレビューに。AWS Continuum 関連 3 件、Graviton5 の C9gn・X9gdz と M6・M5 Pro Mac の EC2 3 件、AWS Private CA の service-affiliated モードが続いた。"
+}

@@ -1,0 +1,31 @@
+{
+  "service": "AWS Greenlight",
+  "icon": null,
+  "category": "Artificial-Intelligence",
+  "kind": "プレビュー",
+  "pick": true,
+  "title": "AWS Greenlight、自動推論でエージェントの行動を制御",
+  "lead": "エージェントが守るルールを下書き・推定し、承認したルールで**実行前に毎回、決定的にチェック**する新サービス。",
+  "points": [
+    {"head": "何ができる", "text": "規則や手順からルールを下書きし、書かれていないルールはエージェントの trace から推定。ルール同士の抜けや矛盾も見つける。"},
+    {"head": "うれしい点", "text": "ルールはエージェントの外で強制される。例: 返金できる顧客対応エージェントでも、必要なチェックを先に済ませる。"},
+    {"head": "使うには", "text": "Kiro の power、Claude Code と Codex の plugin として提供。ポリシーは AgentCore Gateway と Strands Box に配備する。"}
+  ],
+  "visual": {"type": "architecture", "grid": [4, 1],
+    "nodes": [
+      {"id": "src", "box": true, "label": "規則・手順・\nエージェントの trace", "col": 1, "row": 1},
+      {"id": "gl", "box": true, "label": "Greenlight\n（自動推論）", "col": 2, "row": 1, "badge": "NEW"},
+      {"id": "gw", "icon": "agentcore", "label": "AgentCore Gateway・\nStrands Box", "col": 3, "row": 1},
+      {"id": "act", "box": true, "label": "エージェントの\n各アクション", "col": 4, "row": 1}
+    ],
+    "edges": [
+      {"from": "src", "to": "gl"},
+      {"from": "gl", "to": "gw", "label": "ポリシー"},
+      {"from": "gw", "to": "act", "accent": true}
+    ],
+    "caption": "承認したルールで、各アクションを実行前にエージェントの外から検査する"},
+  "facts": [
+    {"label": "提供状況", "value": "プレビュー"},
+    {"label": "リージョン", "value": "米国 3・欧州 3・シドニーの 7 リージョン"}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "service": "Amazon Bedrock",
+  "icon": "bedrock",
+  "kind": "プレビュー",
+  "pick": true,
+  "title": "Bedrock Gateway でモデル利用を一元管理",
+  "lead": "モデルへのアクセス・**利用額の上限**・監視をゲートウェイに集約。smart routing は依頼ごとに合うモデルへ振り分ける。",
+  "points": [
+    {"head": "何が変わった", "text": "Okta や Microsoft Entra ID、IAM とつなぎ、利用者・グループごとに使えるモデルと日・週・月の**ドル上限**を決められる。"},
+    {"head": "smart routing", "text": "複雑な処理はフロンティアモデル、簡単な処理は安いモデルへ。常に最上位を使う場合より推論費用が **40〜50% 低い**という初期結果。"},
+    {"head": "注意", "text": "一部の顧客向けのプレビュー（gated）。利用は製品ページから申し込む。"}
+  ],
+  "visual": {"type": "architecture", "grid": [3, 2],
+      "nodes": [
+        {"id": "app", "icon": "users", "label": "アプリ・\nコーディングツール", "col": 1, "row": 1.5},
+        {"id": "gw", "box": true, "label": "Bedrock\nGateway", "col": 2, "row": 1.5, "badge": "NEW"},
+        {"id": "br", "icon": "bedrock", "label": "Amazon Bedrock\nのモデル", "col": 3, "row": 1},
+        {"id": "ext", "box": true, "label": "対応する\n外部プロバイダー", "col": 3, "row": 2}
+      ],
+      "edges": [
+        {"from": "app", "to": "gw", "label": "依頼"},
+        {"from": "gw", "to": "br", "accent": true, "route": "vh"},
+        {"from": "gw", "to": "ext", "route": "vh"}
+      ],
+      "caption": "リクエストは呼び出し元・モデル・費用とともに自分の S3 バケットに記録される"},
+  "facts": [
+    {"label": "提供状況", "value": "プレビュー（一部の顧客）"},
+    {"label": "監視", "value": "S3・CloudWatch・OpenTelemetry・CloudTrail"}
+  ]
+}

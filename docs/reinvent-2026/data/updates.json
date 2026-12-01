@@ -6,7 +6,7 @@
   "start": "2026-11-30",
   "end": "2026-12-04"
  },
- "updated_at": "2026-12-01T14:02+09:00",
+ "updated_at": "2026-12-02T01:15+09:00",
  "updates": [
   {
    "day": "2026-11-24",
@@ -835,6 +835,138 @@
    "pick": false,
    "cat": "ストレージ",
    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-drs-supports-ebs-multi-az/"
+  },
+  {
+   "day": "2026-12-01",
+   "no": 1,
+   "service": "Amazon Bedrock",
+   "kind": "プレビュー",
+   "title": "Bedrock Gateway でモデル利用を一元管理",
+   "lead": "モデルへのアクセス・利用額の上限・監視をゲートウェイに集約。smart routing は依頼ごとに合うモデルへ振り分ける。",
+   "title_en": "Amazon Bedrock Gateway and smart routing are now available in gated preview",
+   "pick": true,
+   "cat": "AI / 機械学習",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/"
+  },
+  {
+   "day": "2026-12-01",
+   "no": 2,
+   "service": "AWS Context",
+   "kind": "新サービス",
+   "title": "AWS Context が一般提供、エージェントに業務の文脈を",
+   "lead": "社内のデータと知識からコンテキストグラフを作り、どのエージェントからも MCP ツールで参照できる。",
+   "title_en": "AWS Context is now generally available",
+   "pick": true,
+   "cat": "AI / 機械学習",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/"
+  },
+  {
+   "day": "2026-12-01",
+   "no": 3,
+   "service": "AWS Greenlight",
+   "kind": "プレビュー",
+   "title": "AWS Greenlight、自動推論でエージェントの行動を制御",
+   "lead": "エージェントが守るルールを下書き・推定し、承認したルールで実行前に毎回、決定的にチェックする新サービス。",
+   "title_en": "AWS Greenlight (Preview)",
+   "pick": true,
+   "cat": "AI / 機械学習",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview"
+  },
+  {
+   "day": "2026-12-01",
+   "no": 4,
+   "service": "Amazon EC2",
+   "kind": "プレビュー",
+   "title": "Graviton5 の EC2 C9gn インスタンスがプレビュー",
+   "lead": "ネットワーク最適化型で最大 600 Gbps。EC2 のコンピューティングインスタンスで初めて Nitro v7 Card を載せた。",
+   "title_en": "Amazon EC2 C9gn instances powered by AWS Graviton5 now in preview",
+   "pick": false,
+   "cat": "コンピューティング",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c9gn-instances-preview/"
+  },
+  {
+   "day": "2026-12-01",
+   "no": 5,
+   "service": "Amazon EC2",
+   "kind": "プレビュー",
+   "title": "EC2 M6 Mac と M5 Pro Mac インスタンスがプレビュー",
+   "lead": "Apple M6 と M5 Pro チップを搭載。iOS・macOS アプリのビルド・テスト・CI/CD や AI コーディングエージェントに。",
+   "title_en": "​​​​Amazon EC2 M6 and Amazon EC2 M5 Pro Mac instances now in preview​​​",
+   "pick": false,
+   "cat": "コンピューティング",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-m6-m5-pro-mac-preview/"
+  },
+  {
+   "day": "2026-12-01",
+   "no": 6,
+   "service": "Amazon EC2",
+   "kind": "プレビュー",
+   "title": "高周波数 Graviton5 の EC2 X9gdz がプレビュー",
+   "lead": "AWS で EDA 向けに最速、Graviton 系で最も周波数が高いインスタンス。コアあたりの性能が要る処理に。",
+   "title_en": "Introducing High-Frequency Graviton5-based Amazon EC2 X9gdz instances",
+   "pick": false,
+   "cat": "コンピューティング",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/high-frequency-graviton5-ec2-x9gdz/"
+  },
+  {
+   "day": "2026-12-01",
+   "no": 7,
+   "service": "AWS Continuum",
+   "kind": "プレビュー",
+   "title": "Continuum for threats が脅威の調査と対応を自律実行",
+   "lead": "GuardDuty などの検出結果をインフラの文脈と突き合わせ、調査レポートと推奨する対応を出す。対応の一部は自動で実行できる。",
+   "title_en": "​Introducing AWS Continuum for threats (Gated Preview)",
+   "pick": false,
+   "cat": "セキュリティ / ID",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-threats-gated-preview/"
+  },
+  {
+   "day": "2026-12-01",
+   "no": 8,
+   "service": "AWS Continuum",
+   "kind": "機能強化",
+   "title": "Continuum の脆弱性対応が OpenAI Daybreak と連携",
+   "lead": "Daybreak の検出結果を AWS 環境の実態で検証・優先度付け。開発者は Codex から離れずに直せる。",
+   "title_en": "AWS Continuum for code vulnerabilities now integrates with OpenAI Daybreak",
+   "pick": false,
+   "cat": "セキュリティ / ID",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-integrates-openai-daybreak/"
+  },
+  {
+   "day": "2026-12-01",
+   "no": 9,
+   "service": "AWS Continuum",
+   "kind": "プレビュー",
+   "title": "Continuum for agents が社内の AI エージェントを棚卸し",
+   "lead": "AWS・Azure・Google Cloud で動くエージェントを、登録されていない shadow agent も含めて見つけ、役割を超えたアクセスを指摘する。",
+   "title_en": "Introducing AWS Continuum for agents (Gated Preview)",
+   "pick": false,
+   "cat": "セキュリティ / ID",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-agents-gated-preview/"
+  },
+  {
+   "day": "2026-12-01",
+   "no": 10,
+   "service": "AWS IAM",
+   "kind": "プレビュー",
+   "title": "IAM がエージェントとワークロードの ID に対応",
+   "lead": "エージェントやワークロードごとに検証可能な ID を発行。どのエージェントのリクエストかが CloudTrail で分かる。",
+   "title_en": "AWS Identity and Access Management (IAM) announces support for agent and workload identity (preview)",
+   "pick": true,
+   "cat": "セキュリティ / ID",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/"
+  },
+  {
+   "day": "2026-12-01",
+   "no": 11,
+   "service": "AWS Private CA",
+   "kind": "一般提供",
+   "title": "AWS Private CA に service-affiliated モードが登場",
+   "lead": "1 つの AWS サービスだけが証明書を要求できる CA。設定ではなく作りとして安全になる。",
+   "title_en": "Service-affiliated operating mode is now generally available for AWS Private CA",
+   "pick": false,
+   "cat": "セキュリティ / ID",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-service-affiliated-mode/"
   }
  ]
 }

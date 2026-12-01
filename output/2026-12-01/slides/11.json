@@ -1,0 +1,21 @@
+{
+  "service": "AWS Private CA",
+  "icon": "private-ca",
+  "kind": "一般提供",
+  "title": "AWS Private CA に service-affiliated モードが登場",
+  "lead": "1 つの AWS サービスだけが証明書を要求できる CA。設定ではなく**作りとして安全**になる。",
+  "points": [
+    {"head": "何が変わった", "text": "これまでは自分の CA からの発行をサービスに広く許可し、正しく設定するのは利用者の責任だった。"},
+    {"head": "うれしい点", "text": "必要な種類だけを発行。例: IAM for agents 用の CA はコード署名・文書署名の証明書を出せない。関連付け中は削除もできない。"},
+    {"head": "使うには", "text": "最初の対象は IAM for agents（プレビュー）。ルート CA としても、既存のルートの下位 CA としても運用できる。"}
+  ],
+  "visual": {"type": "compare",
+    "left": {"label": "これまで：広い発行権限",
+      "items": ["サービスに CA からの発行を広く許可", "制限は主に証明書テンプレート", "正しい設定は利用者まかせ"]},
+    "right": {"label": "これから：service-affiliated CA",
+      "items": ["1 サービス・関連リソースだけに発行", "必要な証明書の種類だけ", "作成時に要件を検証、削除も防止"]}},
+  "facts": [
+    {"label": "リージョン", "value": "AWS Private CA がある全商用リージョン"},
+    {"label": "記録", "value": "発行した証明書は CloudTrail に記録"}
+  ]
+}

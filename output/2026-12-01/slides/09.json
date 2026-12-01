@@ -1,0 +1,33 @@
+{
+  "service": "AWS Continuum",
+  "icon": null,
+  "category": "Security-Identity",
+  "kind": "プレビュー",
+  "title": "Continuum for agents が社内の AI エージェントを棚卸し",
+  "lead": "AWS・Azure・Google Cloud で動くエージェントを、**登録されていない shadow agent** も含めて見つけ、役割を超えたアクセスを指摘する。",
+  "points": [
+    {"head": "何ができる", "text": "開発者のタグ付け・登録・コード変更なしで、最新のエージェント一覧を作る。ID・権限・モデル・ツールを根拠つきで示す。"},
+    {"head": "うれしい点", "text": "コンテナやサーバーレス関数の中で普通のアプリに見えるエージェントも、セキュリティチームから見えるようになる。"},
+    {"head": "AWS では", "text": "EKS 上のエージェントを AgentCore の **AWS Agent Registry** に公開し、持ち主が自分のものとして登録できる。"}
+  ],
+  "visual": {"type": "architecture", "grid": [4, 3],
+    "nodes": [
+      {"id": "aws", "icon": "eks", "label": "AWS\n（Amazon EKS など）", "col": 1, "row": 1},
+      {"id": "az", "box": true, "label": "Microsoft Azure", "col": 1, "row": 2},
+      {"id": "gc", "box": true, "label": "Google Cloud", "col": 1, "row": 3},
+      {"id": "cn", "box": true, "label": "Continuum\nfor agents", "col": 2.5, "row": 2, "badge": "NEW"},
+      {"id": "reg", "icon": "agentcore", "label": "AWS Agent\nRegistry", "col": 4, "row": 1},
+      {"id": "sec", "icon": "users", "label": "セキュリティ\nチーム", "col": 4, "row": 3}
+    ],
+    "edges": [
+      {"from": "aws", "to": "cn"},
+      {"from": "az", "to": "cn", "label": "発見"},
+      {"from": "gc", "to": "cn"},
+      {"from": "cn", "to": "reg"},
+      {"from": "cn", "to": "sec", "accent": true, "label": "一覧・指摘"}
+    ]},
+  "facts": [
+    {"label": "提供状況", "value": "gated preview"},
+    {"label": "リージョン", "value": "バージニア北部・オレゴン・フランクフルト・アイルランド"}
+  ]
+}
