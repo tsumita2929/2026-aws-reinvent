@@ -1,4 +1,4 @@
 {
-  "headline": "これまでに 34 件。AWS Context、AWS Assurance、Bedrock Gateway、AI 支出の管理",
-  "summary": "新サービス **AWS Context** と **AWS Assurance** が一般提供、モデル利用を一元管理する **Amazon Bedrock Gateway** と IAM のエージェント・ワークロード ID がプレビュー、AI の支出を可視化して予算で管理する機能が追加料金なしで登場。AWS Continuum 関連 6 件、Amazon Ergo を含む Bedrock・AgentCore 関連 8 件、Vera Rubin 搭載の P7 など EC2 6 件、DuckDB 対応の Athena・Redshift 3 件が続いた。"
+  "headline": "AWS Context、AWS Assurance、Bedrock Gateway、AI 支出の管理など、これまでに 34 件",
+  "summary": "新サービス **AWS Context** と **AWS Assurance** が一般提供になり、モデル利用を一元管理する **Amazon Bedrock Gateway** と IAM のエージェント・ワークロード ID がプレビューで登場しました。AI の支出を可視化して予算で管理する機能も、追加料金なしで使えるようになりました。AWS Continuum 関連 6 件、Amazon Ergo を含む Bedrock・AgentCore 関連 8 件、Vera Rubin 搭載の P7 など EC2 6 件、DuckDB 対応の Athena・Redshift 3 件が続きました。"
 }

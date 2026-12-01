@@ -1,4 +1,4 @@
 {
-  "headline": "開幕前日に 52 件。Payments Manager、IAM Credential Broker、S3 の既定クラス変更",
-  "summary": "新サービス **AWS Payments Manager**、外部システムの認証を一元化する **IAM Credential Broker**（プレビュー）、S3 の既定のストレージクラスを Intelligent-Tiering にできる設定、閾値なしで異常を検出する CloudWatch の新機能（プレビュー）が注目。Amazon Connect Customer 関連 9 件、AWS Quick 4 件のほか、Glue Data Catalog・S3 Tables まわりのデータ基盤と、EC2 の新インスタンス（C9a・M9i のプレビュー、U8inh）が続いた。"
+  "headline": "Payments Manager、IAM Credential Broker、S3 の既定クラス変更など、開幕前日に 52 件",
+  "summary": "注目は、新サービス **AWS Payments Manager**、外部システムの認証を一元化する **IAM Credential Broker**（プレビュー）、S3 の既定のストレージクラスを Intelligent-Tiering にできる設定、閾値なしで異常を検出する CloudWatch の新機能（プレビュー）です。Amazon Connect Customer 関連 9 件、AWS Quick 4 件のほか、Glue Data Catalog・S3 Tables まわりのデータ基盤と、EC2 の新インスタンス（C9a・M9i のプレビュー、U8inh）が続きました。"
 }

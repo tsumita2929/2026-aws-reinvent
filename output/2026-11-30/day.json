@@ -1,4 +1,4 @@
 {
-  "headline": "開幕初日はこれまでに 7 件。EBS の Adaptive Volumes とマルチ AZ、Amplify",
-  "summary": "Amazon EBS に、保存したデータ分だけ課金する **Adaptive Volumes**（gp3a・io2a）と、2 つの AZ に同期で書き込む**マルチ AZ ボリューム**が登場し、全ボリュームタイプの TRIM 対応、AWS Transform と AWS DRS の対応も合わせて EBS 関連が 5 件。**AWS Amplify** はホスティング・PostgreSQL・認証を 1 つにまとめた。Interconnect - last mile は AT&T 経由で一般提供に。"
+  "headline": "EBS の Adaptive Volumes とマルチ AZ、Amplify など、開幕初日は 7 件",
+  "summary": "Amazon EBS に、保存したデータ分だけ課金する **Adaptive Volumes**（gp3a・io2a）と、2 つの AZ に同期で書き込む**マルチ AZ ボリューム**が登場しました。全ボリュームタイプの TRIM 対応、AWS Transform と AWS DRS の対応も合わせて、EBS 関連は 5 件です。**AWS Amplify** はホスティング・PostgreSQL・認証を 1 つにまとめ、Interconnect - last mile は AT&T 経由で一般提供になりました。"
 }
