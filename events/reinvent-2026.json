@@ -11,7 +11,7 @@
   "base_url": "https://tsumita2929.github.io/2026-aws-reinvent/reinvent-2026",
   "repo_url": "https://github.com/tsumita2929/2026-aws-reinvent",
   "auto_update": {
-    "interval_minutes": 120,
+    "interval_minutes": 60,
     "grace_days": 2,
     "commit": true,
     "push": true,
