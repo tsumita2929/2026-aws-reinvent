@@ -6,7 +6,7 @@
   "start": "2026-11-30",
   "end": "2026-12-04"
  },
- "updated_at": "2026-12-01T08:42+09:00",
+ "updated_at": "2026-12-01T09:02+09:00",
  "updates": [
   {
    "day": "2026-11-24",
@@ -267,7 +267,7 @@
    "kind": "新機能",
    "title": "AgentCore payments で会話の中で決済まで完結",
    "lead": "ショッピングエージェントに Stripe・PayPal・Amazon Pay の決済を追加。購入者は別のチェックアウトページに移らず注文を終えられる。",
-   "title_en": "AgentCore payments introduces agentic commerce capabilities, with Stripe, Paypal and Amazon Pay",
+   "title_en": "AgentCore payments introduces agentic commerce capabilities, with Stripe, PayPal and Amazon Pay",
    "pick": false,
    "cat": "AI / 機械学習",
    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/"
@@ -395,6 +395,18 @@
   {
    "day": "2026-11-29",
    "no": 23,
+   "service": "Amazon Connect Customer",
+   "kind": "一般提供",
+   "title": "マネージャーがデータに自然言語で質問できる機能が GA",
+   "lead": "150 を超える指標の先にある、やり取り 1 件ごとの詳細データに直接質問できる。重要な点を見つけ、理由を説明し、次の一手を提案する。",
+   "title_en": "Chatting with your data in Amazon Connect Customer is now generally available",
+   "pick": false,
+   "cat": "ビジネスアプリ",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-connect-customer-chat-with-data-ga/"
+  },
+  {
+   "day": "2026-11-29",
+   "no": 24,
    "service": "Amazon Connect Customer Profiles",
    "kind": "一般提供",
    "title": "Web・モバイルの行動から顧客の意図を予測できるように",
@@ -406,7 +418,7 @@
   },
   {
    "day": "2026-11-29",
-   "no": 24,
+   "no": 25,
    "service": "AWS Quick",
    "kind": "プレビュー",
    "title": "AWS Quick に AI と共同編集する文書「Quick Docs」",
@@ -418,31 +430,7 @@
   },
   {
    "day": "2026-11-29",
-   "no": 25,
-   "service": "AWS Quick",
-   "kind": "プレビュー",
-   "title": "AWS Quick に法務チーム向けの専用プラグインが登場",
-   "lead": "ばらばらだった法務のシステムを1 つの管理されたワークスペースにつなぐ。調査から助言、下書きから最終成果物までを同じ場所で進められる。",
-   "title_en": "AWS Quick for legal teams (Preview)",
-   "pick": false,
-   "cat": "ビジネスアプリ",
-   "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-legal-preview/"
-  },
-  {
-   "day": "2026-11-29",
    "no": 26,
-   "service": "AWS Quick",
-   "kind": "プレビュー",
-   "title": "AWS Quick に 7 業界向けの専用プラグインが登場",
-   "lead": "業界のプロバイダーが持つツール・データ・機能を、普段使うシステムと並べて AI ワークスペースに取り込める。カタログは今後も拡充される。",
-   "title_en": "AWS Quick now includes specialized plugins, agents, skills, and connectors for industry verticals (Preview)",
-   "pick": false,
-   "cat": "ビジネスアプリ",
-   "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-for-industry-preview/"
-  },
-  {
-   "day": "2026-11-29",
-   "no": 27,
    "service": "AWS Quick",
    "kind": "プレビュー",
    "title": "AWS Quick で計画し、Kiro に開発を引き継げるように",
@@ -454,7 +442,7 @@
   },
   {
    "day": "2026-11-29",
-   "no": 28,
+   "no": 27,
    "service": "AWS Quick",
    "kind": "プレビュー",
    "title": "AWS Quick が仕事の変化を拾い、先回りでフォローアップ",
@@ -463,6 +451,18 @@
    "pick": false,
    "cat": "ビジネスアプリ",
    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-proactive-capabilities/"
+  },
+  {
+   "day": "2026-11-29",
+   "no": 28,
+   "service": "AWS Quick",
+   "kind": "プレビュー",
+   "title": "AWS Quick に 7 業界向けの専用プラグインが登場",
+   "lead": "業界のプロバイダーが持つツール・データ・機能を、普段使うシステムと並べて AI ワークスペースに取り込める。カタログは今後も拡充される。",
+   "title_en": "AWS Quick now includes specialized plugins, agents, skills, and connectors for industry verticals (Preview)",
+   "pick": false,
+   "cat": "ビジネスアプリ",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-for-industry-verticals-preview/"
   },
   {
    "day": "2026-11-29",

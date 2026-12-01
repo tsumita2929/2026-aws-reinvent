@@ -1,131 +1,67 @@
 {
-  "service": "AWS Quick",
-  "icon": null,
-  "category": "Business-Applications",
-  "kind": "プレビュー",
-  "title": "AWS Quick に AI と共同編集する文書「Quick Docs」",
-  "lead": "下書きから最終版まで、チームとエージェントが**同じ文書の上で**作業する。レビューのために書き出して**文脈が失われる**ことがなくなる。",
+  "service": "Amazon Connect Customer Profiles",
+  "icon": "connect",
+  "kind": "一般提供",
+  "title": "Web・モバイルの行動から顧客の意図を予測できるように",
+  "lead": "専用の LLM がリアルタイムの行動を **4 つの意図シグナル**に変換する。**モデルの学習は不要**で、セッション開始時か毎ターン読み込める。",
   "points": [
     {
       "head": "何が変わった",
-      "text": "Quick が過去の成果物や業務データから、**本人の書き方で**下書きを作る。チームとはリアルタイムで共同編集。"
+      "text": "これまでは問い合わせ前に顧客が何をしていたか分からず、やり取りが重複しがちだった。シグナルは人と AI エージェントの両方が使える。"
     },
     {
-      "head": "レビューも任せる",
-      "text": "Quick や専門エージェント（法務レビュー担当など）が正確性を確認し修正を提案。コメントでメンションすると、そのスレッドで対応・返信する。"
+      "head": "使いどころ",
+      "text": "セルフサービス・有人対応・アウトバウンドで応対を個別化。ノーコードの **agentic CX designer** でも使える。"
     },
     {
-      "head": "使うには",
-      "text": "管理者が登録ページからプレビューを申請する。承認されると **12 月から**利用できる。"
+      "head": "料金",
+      "text": "Customer Profiles は、利用したプロファイル分だけの従量課金。"
     }
   ],
-  "visual": {
-    "type": "compare",
-    "left": {
-      "label": "これまで：書き出してレビュー",
-      "diagram": {
-        "grid": [
-          3,
-          1
-        ],
-        "nodes": [
-          {
-            "id": "d",
-            "icon": "document",
-            "label": "下書き",
-            "col": 1,
-            "row": 1
-          },
-          {
-            "id": "x",
-            "icon": "document",
-            "label": "書き出した\nファイル",
-            "col": 2,
-            "row": 1
-          },
-          {
-            "id": "r",
-            "icon": "users",
-            "label": "レビュー担当",
-            "col": 3,
-            "row": 1
-          }
-        ],
-        "edges": [
-          {
-            "from": "d",
-            "to": "x"
-          },
-          {
-            "from": "x",
-            "to": "r"
-          }
-        ]
-      },
+  "visual": [
+    {
+      "type": "metrics",
       "items": [
-        "レビューのたびに書き出す",
-        "途中で文脈が失われがち"
+        {
+          "value": "94%",
+          "label": "用件（service intent）の識別精度",
+          "note": "11 万件超の合成 Web セッションによる社内テスト"
+        }
       ]
     },
-    "right": {
-      "label": "これから：1 か所で完成まで",
-      "diagram": {
-        "grid": [
-          3,
-          1
-        ],
-        "nodes": [
-          {
-            "id": "t",
-            "icon": "users",
-            "label": "チーム",
-            "col": 1,
-            "row": 1
-          },
-          {
-            "id": "q",
-            "box": true,
-            "label": "Quick\nDocs",
-            "col": 2,
-            "row": 1,
-            "highlight": true
-          },
-          {
-            "id": "a",
-            "icon": "generic-application",
-            "label": "専門\nエージェント",
-            "col": 3,
-            "row": 1
-          }
-        ],
-        "edges": [
-          {
-            "from": "t",
-            "to": "q",
-            "dir": "both"
-          },
-          {
-            "from": "a",
-            "to": "q",
-            "dir": "both"
-          }
-        ]
-      },
+    {
+      "type": "tiles",
+      "cols": 2,
+      "title": "4 つの意図シグナル",
       "items": [
-        "変更ごとに誰が・どの情報源かが残る",
-        "作成・共有された文書は Library に"
+        {
+          "label": "Web session summary",
+          "note": "閲覧ページ・比較した商品・操作の要約"
+        },
+        {
+          "label": "Last search intent",
+          "note": "直近に探していた商品・サービス・話題"
+        },
+        {
+          "label": "Price sensitivity",
+          "note": "割引ページの閲覧や価格比較から判定"
+        },
+        {
+          "label": "Upgrade or upsell propensity",
+          "note": "上位プランや追加購入への前向きさ"
+        }
       ]
     }
-  },
+  ],
   "facts": [
     {
-      "label": "リージョン",
-      "value": "バージニア北部・オレゴン・アイルランド・ロンドン・シドニー"
+      "label": "提供状況",
+      "value": "一般提供 (GA)"
     },
     {
-      "label": "利用環境",
-      "value": "Web・デスクトップ"
+      "label": "リージョン",
+      "value": "東京を含む 8 リージョン"
     }
   ],
-  "note": "AWS Quick の専用アイコンがパッケージに無いため Amazon Quick Suite のアイコンを使用（AWS Quick = Quick Suite の改称である旨は原文に記載なし）"
+  "note": "リージョン: US East (N. Virginia), US West (Oregon), Frankfurt, Seoul, Tokyo, Singapore, Sydney, Canada (Central)。94% は社内テスト（110,000 超の合成 Web セッション）の数字。"
 }

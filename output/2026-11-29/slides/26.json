@@ -3,66 +3,101 @@
   "icon": null,
   "category": "Business-Applications",
   "kind": "プレビュー",
-  "title": "AWS Quick に 7 業界向けの専用プラグインが登場",
-  "lead": "業界のプロバイダーが持つツール・データ・機能を、**普段使うシステムと並べて** AI ワークスペースに取り込める。カタログは今後も拡充される。",
+  "title": "AWS Quick で計画し、Kiro に開発を引き継げるように",
+  "lead": "Quick でまとめた調査を**タスクの概要**にして、PC 上で Kiro セッションを開始。Kiro のクレジットを Quick と**共有するライセンス**も登場。",
   "points": [
     {
-      "head": "プラグインとは",
-      "text": "用途ごとの**エージェント・スキル・コネクター**のセット。自社のシステムや業務プロセスに合わせて個別に設定できる。"
+      "head": "何が変わった",
+      "text": "Quick のデスクトップアプリで計画した内容を、文脈を説明し直さずに Kiro へ渡してソフトウェアを作らせられる。"
     },
     {
-      "head": "使いどころの例",
-      "text": "金融は約定後の照合や投資リサーチ、ライフサイエンスはオミクス・バリアント解析、通信はベンダーをまたぐアラームの相関分析と原因調査。"
+      "head": "進め方",
+      "text": "複数のセッションを Quick から並行して操作。Kiro の質問には Quick が回答案を作り、権限設定外の操作の前は Kiro が承認を求める。"
     },
     {
-      "head": "組み合わせ方",
-      "text": "Quick 自身のエージェントとスキルに、**各業界の提供元の機能**を組み合わせて使う。"
+      "head": "共有ライセンス",
+      "text": "Kiro のクレジットプールを Quick にも拡張。上限は Kiro コンソールで設定し、両方の使用量を Quick のダッシュボードで確認。"
     }
   ],
-  "visual": {
-    "type": "tiles",
-    "cols": 4,
-    "title": "対象の業界と連携先（一部）",
-    "items": [
-      {
-        "label": "金融サービス",
-        "note": "FactSet・Duco など"
-      },
-      {
-        "label": "ライフサイエンス",
-        "note": "Benchling・Seqera など"
-      },
-      {
-        "label": "法務",
-        "note": "Harvey・Clio など"
-      },
-      {
-        "label": "通信",
-        "note": "MoEngage など"
-      },
-      {
-        "label": "石油・ガス",
-        "note": "S&P Global Energy など"
-      },
-      {
-        "label": "電力・公益",
-        "note": "GE Vernova など"
-      },
-      {
-        "label": "自動車"
-      }
-    ],
-    "caption": "連携先は原文に挙がっている提供元の一部"
-  },
+  "visual": [
+    {
+      "type": "metrics",
+      "items": [
+        {
+          "value": "$20",
+          "label": "Kiro 1 シートの月額"
+        },
+        {
+          "value": "500",
+          "label": "1 シートで増える月間クレジット",
+          "note": "同じアカウント・リージョン内で共有"
+        }
+      ]
+    },
+    {
+      "type": "architecture",
+      "grid": [
+        4,
+        1
+      ],
+      "nodes": [
+        {
+          "id": "user",
+          "icon": "user",
+          "label": "利用者",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "quick",
+          "box": true,
+          "label": "AWS Quick\nデスクトップアプリ",
+          "col": 2.2,
+          "row": 1
+        },
+        {
+          "id": "kiro",
+          "box": true,
+          "label": "Kiro セッション\n(複数を並行)",
+          "col": 3.8,
+          "row": 1,
+          "badge": "NEW"
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "quick",
+          "label": "調査"
+        },
+        {
+          "from": "quick",
+          "to": "kiro",
+          "label": "タスク概要",
+          "accent": true,
+          "shift": -10
+        },
+        {
+          "from": "kiro",
+          "to": "quick",
+          "label": "質問",
+          "dashed": true,
+          "shift": 10,
+          "dy": 34
+        }
+      ],
+      "caption": "共有ライセンスは IAM Identity Center を使う新規の Quick 顧客と、Kiro のクレジットプール利用中の顧客が対象"
+    }
+  ],
   "facts": [
     {
       "label": "提供状況",
-      "value": "プレビュー（全顧客）"
+      "value": "プレビュー（管理者が申し込み）"
     },
     {
       "label": "リージョン",
-      "value": "12 リージョン（東京を含む）"
+      "value": "米国東部（バージニア北部）、欧州（フランクフルト）"
     }
   ],
-  "note": "自動車は原文に連携先の記載なし。原文の表記は Ge Vernova（GE Vernova と表記）。AWS Quick の専用アイコンが無いため Amazon Quick Suite のアイコンを使用"
+  "note": "AWS Quick の公式アイコンがパッケージに無い（Amazon Quick Suite はあるが同一サービスかを原文で確認できない）ため icon: null と box にした"
 }

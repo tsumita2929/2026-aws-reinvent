@@ -3,109 +3,66 @@
   "icon": null,
   "category": "Business-Applications",
   "kind": "プレビュー",
-  "title": "AWS Quick が仕事の変化を拾い、先回りでフォローアップ",
-  "lead": "見逃した会議や参加していないスレッドの変化も、**プロンプトなし**で拾い、**あなたのやり方で**フォローアップを準備する。",
+  "title": "AWS Quick に 7 業界向けの専用プラグインが登場",
+  "lead": "業界のプロバイダーが持つツール・データ・機能を、**普段使うシステムと並べて** AI ワークスペースに取り込める。カタログは今後も拡充される。",
   "points": [
     {
-      "head": "何が変わった",
-      "text": "質問への回答や Feed での更新集約に加え、メール・会議・チャット・ドキュメント・ダッシュボード・ニュースから重要な変化を見つける。"
+      "head": "プラグインとは",
+      "text": "用途ごとの**エージェント・スキル・コネクター**のセット。自社のシステムや業務プロセスに合わせて個別に設定できる。"
     },
     {
-      "head": "緊急度で仕分け",
-      "text": "例: 新しい価格が出たら、約束した提案書を修正し、急ぎならスマホに通知。急がないものは Quick や Feed で待つ。"
+      "head": "使いどころの例",
+      "text": "金融は約定後の照合や投資リサーチ、ライフサイエンスはオミクス・バリアント解析、通信はベンダーをまたぐアラームの相関分析と原因調査。"
     },
     {
-      "head": "安心な点",
-      "text": "利用者の設定は不要で、既存の権限の範囲で動く。出典を示し、**承認なしには何も送らない**。"
+      "head": "組み合わせ方",
+      "text": "Quick 自身のエージェントとスキルに、**各業界の提供元の機能**を組み合わせて使う。"
     }
   ],
   "visual": {
-    "type": "architecture",
-    "grid": [
-      4,
-      2
-    ],
-    "nodes": [
+    "type": "tiles",
+    "cols": 4,
+    "title": "対象の業界と連携先（一部）",
+    "items": [
       {
-        "id": "mail",
-        "icon": "email",
-        "label": "メール・会議\nチャット",
-        "col": 1,
-        "row": 1
+        "label": "金融サービス",
+        "note": "FactSet・Duco など"
       },
       {
-        "id": "doc",
-        "icon": "document",
-        "label": "ドキュメント・\nダッシュボード等",
-        "col": 1,
-        "row": 2
+        "label": "ライフサイエンス",
+        "note": "Benchling・Seqera など"
       },
       {
-        "id": "quick",
-        "box": true,
-        "label": "AWS Quick\n変化を検出",
-        "col": 2,
-        "row": 1.5,
-        "badge": "NEW"
+        "label": "法務",
+        "note": "Harvey・Clio など"
       },
       {
-        "id": "draft",
-        "box": true,
-        "label": "フォローアップ\nを準備",
-        "col": 3,
-        "row": 1.5
+        "label": "通信",
+        "note": "MoEngage など"
       },
       {
-        "id": "phone",
-        "icon": "mobile",
-        "label": "急ぎは\nスマホに通知",
-        "col": 4,
-        "row": 1
+        "label": "石油・ガス",
+        "note": "S&P Global Energy など"
       },
       {
-        "id": "feed",
-        "box": true,
-        "label": "急がないものは\nQuick / Feed",
-        "col": 4,
-        "row": 2
+        "label": "電力・公益",
+        "note": "GE Vernova など"
+      },
+      {
+        "label": "自動車"
       }
     ],
-    "edges": [
-      {
-        "from": "mail",
-        "to": "quick"
-      },
-      {
-        "from": "doc",
-        "to": "quick"
-      },
-      {
-        "from": "quick",
-        "to": "draft",
-        "accent": true
-      },
-      {
-        "from": "draft",
-        "to": "phone",
-        "route": "vh"
-      },
-      {
-        "from": "draft",
-        "to": "feed",
-        "route": "vh"
-      }
-    ],
-    "caption": "プロジェクトや優先度など、Quick が既に知っていることを起点に判断する"
+    "caption": "連携先は原文に挙がっている提供元の一部"
   },
   "facts": [
     {
       "label": "提供状況",
-      "value": "プレビュー（管理者が申し込み）"
+      "value": "プレビュー（全顧客）"
     },
     {
       "label": "リージョン",
-      "value": "AWS Quick が使える全リージョン"
+      "value": "12 リージョン（東京を含む）"
     }
   ],
-  "note": "AWS Quick の公式アイコンがパッケージに無い（Amazon Quick Suite はあるが同一サービスかを原文で確認できない）ため icon: null と box にした"
+  "note": "自動車は原文に連携先の記載なし。原文の表記は Ge Vernova（GE Vernova と表記）。AWS Quick の専用アイコンが無いため Amazon Quick Suite のアイコンを使用"
 }

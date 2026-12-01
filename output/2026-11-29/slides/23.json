@@ -1,67 +1,35 @@
 {
-  "service": "Amazon Connect Customer Profiles",
+  "service": "Amazon Connect Customer",
   "icon": "connect",
   "kind": "一般提供",
-  "title": "Web・モバイルの行動から顧客の意図を予測できるように",
-  "lead": "専用の LLM がリアルタイムの行動を **4 つの意図シグナル**に変換する。**モデルの学習は不要**で、セッション開始時か毎ターン読み込める。",
+  "title": "マネージャーがデータに自然言語で質問できる機能が GA",
+  "lead": "**150 を超える指標**の先にある、やり取り 1 件ごとの詳細データに直接質問できる。重要な点を見つけ、理由を説明し、**次の一手**を提案する。",
   "points": [
     {
       "head": "何が変わった",
-      "text": "これまでは問い合わせ前に顧客が何をしていたか分からず、やり取りが重複しがちだった。シグナルは人と AI エージェントの両方が使える。"
+      "text": "セルフサービス・エージェント・キューの指標を見るだけでなく、その背後のデータに**平易な言葉**で質問できる機能が一般提供に。"
     },
     {
-      "head": "使いどころ",
-      "text": "セルフサービス・有人対応・アウトバウンドで応対を個別化。ノーコードの **agentic CX designer** でも使える。"
+      "head": "うれしい点",
+      "text": "全体の傾向から**個々のコンタクト**まで、同じ会話の中で掘り下げられる。アナリストにカスタムクエリを頼む必要がなくなる。"
     },
     {
-      "head": "料金",
-      "text": "Customer Profiles は、利用したプロファイル分だけの従量課金。"
+      "head": "使える場所",
+      "text": "Amazon Connect Customer の **AI エージェント**に対応しているすべての AWS リージョン。"
     }
   ],
-  "visual": [
-    {
-      "type": "metrics",
-      "items": [
-        {
-          "value": "94%",
-          "label": "用件（service intent）の識別精度",
-          "note": "11 万件超の合成 Web セッションによる社内テスト"
-        }
-      ]
-    },
-    {
-      "type": "tiles",
-      "cols": 2,
-      "title": "4 つの意図シグナル",
-      "items": [
-        {
-          "label": "Web session summary",
-          "note": "閲覧ページ・比較した商品・操作の要約"
-        },
-        {
-          "label": "Last search intent",
-          "note": "直近に探していた商品・サービス・話題"
-        },
-        {
-          "label": "Price sensitivity",
-          "note": "割引ページの閲覧や価格比較から判定"
-        },
-        {
-          "label": "Upgrade or upsell propensity",
-          "note": "上位プランや追加購入への前向きさ"
-        }
-      ]
-    }
-  ],
+  "visual": {
+    "type": "steps",
+    "title": "例: 先週 CSAT（顧客満足度）が下がった理由を調べる",
+    "items": [
+      {"title": "「先週 CSAT が下がったのはなぜ？」と質問", "text": "クエリを書かず、平易な言葉で尋ねる"},
+      {"title": "低下の背後にある要因を特定", "text": "問い合わせの理由と、会話のパターン"},
+      {"title": "該当するコンタクトを抽出", "text": "何が起きたか、何を直すべきかを具体的に確認"}
+    ],
+    "caption": "アナリストのカスタムクエリが必要だった質問に、1 回の会話で答えが出る"
+  },
   "facts": [
-    {
-      "label": "提供状況",
-      "value": "一般提供 (GA)"
-    },
-    {
-      "label": "リージョン",
-      "value": "東京を含む 8 リージョン"
-    }
-  ],
-  "note": "リージョン: US East (N. Virginia), US West (Oregon), Frankfurt, Seoul, Tokyo, Singapore, Sydney, Canada (Central)。94% は社内テスト（110,000 超の合成 Web セッション）の数字。"
+    {"label": "提供状況", "value": "一般提供"},
+    {"label": "リージョン", "value": "AI エージェント対応の全リージョン"}
+  ]
 }

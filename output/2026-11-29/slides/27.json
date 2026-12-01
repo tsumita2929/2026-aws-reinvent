@@ -3,92 +3,100 @@
   "icon": null,
   "category": "Business-Applications",
   "kind": "プレビュー",
-  "title": "AWS Quick で計画し、Kiro に開発を引き継げるように",
-  "lead": "Quick でまとめた調査を**タスクの概要**にして、PC 上で Kiro セッションを開始。Kiro のクレジットを Quick と**共有するライセンス**も登場。",
+  "title": "AWS Quick が仕事の変化を拾い、先回りでフォローアップ",
+  "lead": "見逃した会議や参加していないスレッドの変化も、**プロンプトなし**で拾い、**あなたのやり方で**フォローアップを準備する。",
   "points": [
     {
       "head": "何が変わった",
-      "text": "Quick のデスクトップアプリで計画した内容を、文脈を説明し直さずに Kiro へ渡してソフトウェアを作らせられる。"
+      "text": "質問への回答や Feed での更新集約に加え、メール・会議・チャット・ドキュメント・ダッシュボード・ニュースから重要な変化を見つける。"
     },
     {
-      "head": "進め方",
-      "text": "複数のセッションを Quick から並行して操作。Kiro の質問には Quick が回答案を作り、権限設定外の操作の前は Kiro が承認を求める。"
+      "head": "緊急度で仕分け",
+      "text": "例: 新しい価格が出たら、約束した提案書を修正し、急ぎならスマホに通知。急がないものは Quick や Feed で待つ。"
     },
     {
-      "head": "共有ライセンス",
-      "text": "Kiro のクレジットプールを Quick にも拡張。上限は Kiro コンソールで設定し、両方の使用量を Quick のダッシュボードで確認。"
+      "head": "安心な点",
+      "text": "利用者の設定は不要で、既存の権限の範囲で動く。出典を示し、**承認なしには何も送らない**。"
     }
   ],
-  "visual": [
-    {
-      "type": "metrics",
-      "items": [
-        {
-          "value": "$20",
-          "label": "Kiro 1 シートの月額"
-        },
-        {
-          "value": "500",
-          "label": "1 シートで増える月間クレジット",
-          "note": "同じアカウント・リージョン内で共有"
-        }
-      ]
-    },
-    {
-      "type": "architecture",
-      "grid": [
-        4,
-        1
-      ],
-      "nodes": [
-        {
-          "id": "user",
-          "icon": "user",
-          "label": "利用者",
-          "col": 1,
-          "row": 1
-        },
-        {
-          "id": "quick",
-          "box": true,
-          "label": "AWS Quick\nデスクトップアプリ",
-          "col": 2.2,
-          "row": 1
-        },
-        {
-          "id": "kiro",
-          "box": true,
-          "label": "Kiro セッション\n(複数を並行)",
-          "col": 3.8,
-          "row": 1,
-          "badge": "NEW"
-        }
-      ],
-      "edges": [
-        {
-          "from": "user",
-          "to": "quick",
-          "label": "調査"
-        },
-        {
-          "from": "quick",
-          "to": "kiro",
-          "label": "タスク概要",
-          "accent": true,
-          "shift": -10
-        },
-        {
-          "from": "kiro",
-          "to": "quick",
-          "label": "質問",
-          "dashed": true,
-          "shift": 10,
-          "dy": 34
-        }
-      ],
-      "caption": "共有ライセンスは IAM Identity Center を使う新規の Quick 顧客と、Kiro のクレジットプール利用中の顧客が対象"
-    }
-  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [
+      4,
+      2
+    ],
+    "nodes": [
+      {
+        "id": "mail",
+        "icon": "email",
+        "label": "メール・会議\nチャット",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "doc",
+        "icon": "document",
+        "label": "ドキュメント・\nダッシュボード等",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "id": "quick",
+        "box": true,
+        "label": "AWS Quick\n変化を検出",
+        "col": 2,
+        "row": 1.5,
+        "badge": "NEW"
+      },
+      {
+        "id": "draft",
+        "box": true,
+        "label": "フォローアップ\nを準備",
+        "col": 3,
+        "row": 1.5
+      },
+      {
+        "id": "phone",
+        "icon": "mobile",
+        "label": "急ぎは\nスマホに通知",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "id": "feed",
+        "box": true,
+        "label": "急がないものは\nQuick / Feed",
+        "col": 4,
+        "row": 2
+      }
+    ],
+    "edges": [
+      {
+        "from": "mail",
+        "to": "quick"
+      },
+      {
+        "from": "doc",
+        "to": "quick"
+      },
+      {
+        "from": "quick",
+        "to": "draft",
+        "accent": true
+      },
+      {
+        "from": "draft",
+        "to": "phone",
+        "route": "vh"
+      },
+      {
+        "from": "draft",
+        "to": "feed",
+        "route": "vh"
+      }
+    ],
+    "caption": "プロジェクトや優先度など、Quick が既に知っていることを起点に判断する"
+  },
   "facts": [
     {
       "label": "提供状況",
@@ -96,7 +104,7 @@
     },
     {
       "label": "リージョン",
-      "value": "米国東部（バージニア北部）、欧州（フランクフルト）"
+      "value": "AWS Quick が使える全リージョン"
     }
   ],
   "note": "AWS Quick の公式アイコンがパッケージに無い（Amazon Quick Suite はあるが同一サービスかを原文で確認できない）ため icon: null と box にした"
