@@ -1,0 +1,31 @@
+{
+  "service": "AWS Transform",
+  "icon": "transform",
+  "kind": "機能強化",
+  "title": "AWS Transform が EBS Adaptive Volumes に対応",
+  "lead": "オンプレミスのシンプロビジョニングを、そのまま**使った分だけ課金**の gp3a / io2a へ。移行前に**削減見込み**が分かる。",
+  "points": [
+    {"head": "何が変わった", "text": "移行先に EBS Adaptive Volumes（gp3a・io2a）を選べるように。ボリュームごとの推奨を確認・承認して移行する。"},
+    {"head": "うれしい点", "text": "500 GB のシンディスクに 180 GB のデータなら、払うのは **180 GB** 分。カットオーバー後の追加作業は不要。"},
+    {"head": "使うには", "text": "AWS Transform for migrations から。削減額の大きいサーバーを AWS Transform が見つけ、Adaptive Volumes へ直接移す。"}
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [3, 1],
+    "groups": [{"kind": "aws-cloud", "cells": [2, 1, 3, 1]}],
+    "nodes": [
+      {"id": "vm", "icon": "servers", "label": "オンプレミス\n（シンディスク）", "col": 1, "row": 1},
+      {"id": "tf", "icon": "transform", "label": "AWS Transform", "col": 2, "row": 1},
+      {"id": "ebs", "icon": "ebs", "label": "EBS Adaptive\n（gp3a / io2a）", "col": 3, "row": 1, "badge": "NEW"}
+    ],
+    "edges": [
+      {"from": "vm", "to": "tf", "label": "分析"},
+      {"from": "tf", "to": "ebs", "label": "直接移行", "accent": true}
+    ],
+    "caption": "例：500 GB のシンディスクに 180 GB のデータ → 課金は 180 GB 分"
+  },
+  "facts": [
+    {"label": "リージョン", "value": "商用リージョンと GovCloud"},
+    {"label": "対象", "value": "gp3a / io2a"}
+  ]
+}

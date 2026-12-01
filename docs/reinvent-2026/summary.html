@@ -43,11 +43,11 @@
 <section class="sec" id="daily">
 <h2>日ごとのまとめ</h2>
 <div class="dgs"><article class="dg" data-scope="event" data-day="2026-11-30">
-<header><span class="dg-date"><b>11.30</b><i>月</i></span><span class="dg-count"><b>1</b>件</span>
+<header><span class="dg-date"><b>11.30</b><i>月</i></span><span class="dg-count"><b>7</b>件</span>
 <a class="btn small" href="days/2026-11-30.html">スライドを開く</a></header>
-<h3>開幕初日はこれまでに 1 件。Interconnect - last mile が AT&amp;T 経由で一般提供</h3>
-<p>拠点から AWS への閉域接続 <b class="em">AWS Interconnect - last mile</b> が、Lumen に続き <b class="em">AT&amp;T</b> 経由でも一般提供に。99.99% の可用性 SLA、離れた 2 拠点・4 本の冗長リンクと MACsec 暗号化が既定で、帯域は <b class="em">1〜100 Gbps</b> で変えられる。提供はバージニア北部メトロから。</p>
-<div class="dg-kinds"><span class="kind k-solid"><span>一般提供<em>1</em></span></span></div>
+<h3>開幕初日はこれまでに 7 件。EBS の Adaptive Volumes とマルチ AZ、Amplify</h3>
+<p>Amazon EBS に、保存したデータ分だけ課金する <b class="em">Adaptive Volumes</b>（gp3a・io2a）と、2 つの AZ に同期で書き込む<b class="em">マルチ AZ ボリューム</b>が登場し、全ボリュームタイプの TRIM 対応、AWS Transform と AWS DRS の対応も合わせて EBS 関連が 5 件。<b class="em">AWS Amplify</b> はホスティング・PostgreSQL・認証を 1 つにまとめた。Interconnect - last mile は AT&amp;T 経由で一般提供に。</p>
+<div class="dg-kinds"><span class="kind k-solid"><span>新機能<em>4</em></span></span><span class="kind k-line"><span>機能強化<em>2</em></span></span><span class="kind k-solid"><span>一般提供<em>1</em></span></span></div>
 
 </article><article class="dg" data-scope="pre" data-day="2026-11-29">
 <header><span class="dg-date"><b>11.29</b><i>日</i></span><span class="dg-count"><b>52</b>件</span>
@@ -78,18 +78,54 @@
 <h2>全アップデート</h2>
 <form class="filters" onsubmit="return false">
 <label class="f-q"><span>キーワード</span><input type="search" name="q" placeholder="サービス名や機能名（例: S3、Bedrock、プレビュー）" autocomplete="off"></label>
-<label><span>日付</span><select name="day"><option value="">すべての日</option><option value="2026-11-30" data-scope="event">11.30（月） 1 件</option><option value="2026-11-29" data-scope="pre">11.29（日） 52 件</option><option value="2026-11-27" data-scope="pre">11.27（金） 3 件</option><option value="2026-11-24" data-scope="pre">11.24（火） 7 件</option></select></label>
+<label><span>日付</span><select name="day"><option value="">すべての日</option><option value="2026-11-30" data-scope="event">11.30（月） 7 件</option><option value="2026-11-29" data-scope="pre">11.29（日） 52 件</option><option value="2026-11-27" data-scope="pre">11.27（金） 3 件</option><option value="2026-11-24" data-scope="pre">11.24（火） 7 件</option></select></label>
 <label><span>分野</span><select name="cat"><option value="">すべての分野</option></select></label>
 <label><span>種別</span><select name="kind"><option value="">すべての種別</option></select></label>
 <label class="f-pick"><input type="checkbox" name="pick"><span>注目だけ</span></label>
 </form>
-<p class="result" aria-live="polite"><b data-stat="shown">63</b> 件を表示<button type="button" class="reset" hidden>絞り込みを解除</button></p>
-<ol class="rows"><li class="row" data-scope="event" data-day="2026-11-30" data-cat="ネットワーク / CDN" data-cat-color="#8C4FFF" data-cat-icon="assets/icons/category-networking-content-delivery.svg" data-kind="一般提供" data-kind-class="k-solid" data-pick="0" data-text="aws interconnect - last mile interconnect - last mile が at&amp;t 経由で一般提供に 拠点から aws への閉域接続を at&amp;t のネットワークで。99.99% の可用性 sla が付き、帯域は 1〜100 gbps の間でコンソールから変えられる。 aws interconnect - last mile is now generally available with at&amp;t 一般提供 ネットワーク / cdn">
+<p class="result" aria-live="polite"><b data-stat="shown">69</b> 件を表示<button type="button" class="reset" hidden>絞り込みを解除</button></p>
+<ol class="rows"><li class="row" data-scope="event" data-day="2026-11-30" data-cat="フロントエンド / モバイル" data-cat-color="#DD344C" data-cat-icon="assets/icons/category-front-end-web-mobile.svg" data-kind="新機能" data-kind-class="k-solid" data-pick="0" data-text="aws amplify aws amplify がホスティング・db・認証を 1 つに ホスティング、postgresql、認証、自動生成の data api を 1 サービスで。コードから公開 url まで 1 分以内。 reintroducing aws amplify for web apps that go live in under a minute 新機能 フロントエンド / モバイル">
+<img class="ic" src="assets/icons/aws-amplify.svg" alt="" width="40" height="40" loading="lazy">
+<div class="row-main"><div class="row-meta"><span class="row-svc">AWS Amplify</span><span class="kind k-solid"><span>新機能</span></span></div>
+<a class="row-title" href="days/2026-11-30.html#1">AWS Amplify がホスティング・DB・認証を 1 つに</a>
+<p class="row-lead">ホスティング、<b class="em">PostgreSQL</b>、認証、自動生成の Data API を 1 サービスで。コードから公開 URL まで <b class="em">1 分以内</b>。</p></div>
+<div class="row-side"><span class="row-day">11.30</span><a class="row-src" href="https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/" rel="noopener" title="Reintroducing AWS Amplify for web apps that go live in under a minute">公式発表</a></div>
+</li><li class="row" data-scope="event" data-day="2026-11-30" data-cat="移行 / モダナイゼーション" data-cat-color="#01A88D" data-cat-icon="assets/icons/category-migration-modernization.svg" data-kind="機能強化" data-kind-class="k-line" data-pick="0" data-text="aws transform aws transform が ebs adaptive volumes に対応 オンプレミスのシンプロビジョニングを、そのまま使った分だけ課金の gp3a / io2a へ。移行前に削減見込みが分かる。 aws transform now supports ebs adaptive volumes 機能強化 移行 / モダナイゼーション">
+<img class="ic" src="assets/icons/aws-transform.svg" alt="" width="40" height="40" loading="lazy">
+<div class="row-main"><div class="row-meta"><span class="row-svc">AWS Transform</span><span class="kind k-line"><span>機能強化</span></span></div>
+<a class="row-title" href="days/2026-11-30.html#2">AWS Transform が EBS Adaptive Volumes に対応</a>
+<p class="row-lead">オンプレミスのシンプロビジョニングを、そのまま<b class="em">使った分だけ課金</b>の gp3a / io2a へ。移行前に<b class="em">削減見込み</b>が分かる。</p></div>
+<div class="row-side"><span class="row-day">11.30</span><a class="row-src" href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-ebs-adaptive-volumes/" rel="noopener" title="AWS Transform now supports EBS Adaptive Volumes">公式発表</a></div>
+</li><li class="row" data-scope="event" data-day="2026-11-30" data-cat="ネットワーク / CDN" data-cat-color="#8C4FFF" data-cat-icon="assets/icons/category-networking-content-delivery.svg" data-kind="一般提供" data-kind-class="k-solid" data-pick="0" data-text="aws interconnect - last mile interconnect - last mile が at&amp;t 経由で一般提供に 拠点から aws への閉域接続を at&amp;t のネットワークで。99.99% の可用性 sla が付き、帯域は 1〜100 gbps の間でコンソールから変えられる。 aws interconnect - last mile is now generally available with at&amp;t 一般提供 ネットワーク / cdn">
 <span class="ic none" aria-hidden="true">AWS</span>
 <div class="row-main"><div class="row-meta"><span class="row-svc">AWS Interconnect - last mile</span><span class="kind k-solid"><span>一般提供</span></span></div>
-<a class="row-title" href="days/2026-11-30.html#1">Interconnect - last mile が AT&amp;T 経由で一般提供に</a>
+<a class="row-title" href="days/2026-11-30.html#3">Interconnect - last mile が AT&amp;T 経由で一般提供に</a>
 <p class="row-lead">拠点から AWS への閉域接続を AT&amp;T のネットワークで。<b class="em">99.99% の可用性 SLA</b> が付き、帯域は <b class="em">1〜100 Gbps</b> の間でコンソールから変えられる。</p></div>
 <div class="row-side"><span class="row-day">11.30</span><a class="row-src" href="https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/" rel="noopener" title="AWS Interconnect - last mile is now generally available with AT&amp;T">公式発表</a></div>
+</li><li class="row" data-scope="event" data-day="2026-11-30" data-cat="ストレージ" data-cat-color="#7AA116" data-cat-icon="assets/icons/category-storage.svg" data-kind="新機能" data-kind-class="k-solid" data-pick="0" data-text="amazon ebs amazon ebs が全ボリュームタイプで trim に対応 os が「もう使っていない」と伝えたブロックを、以後のスナップショットから除外。スナップショットの保存料金が下がる。 amazon ebs adds trim support for all volume types to reduce snapshot storage costs 新機能 ストレージ">
+<img class="ic" src="assets/icons/amazon-elastic-block-store.svg" alt="" width="40" height="40" loading="lazy">
+<div class="row-main"><div class="row-meta"><span class="row-svc">Amazon EBS</span><span class="kind k-solid"><span>新機能</span></span></div>
+<a class="row-title" href="days/2026-11-30.html#4">Amazon EBS が全ボリュームタイプで TRIM に対応</a>
+<p class="row-lead">OS が「もう使っていない」と伝えたブロックを、以後のスナップショットから除外。<b class="em">スナップショットの保存料金</b>が下がる。</p></div>
+<div class="row-side"><span class="row-day">11.30</span><a class="row-src" href="https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-trim-command-all-volume-types/" rel="noopener" title="Amazon EBS adds TRIM support for all volume types to reduce snapshot storage costs">公式発表</a></div>
+</li><li class="row" data-scope="event" data-day="2026-11-30" data-cat="ストレージ" data-cat-color="#7AA116" data-cat-icon="assets/icons/category-storage.svg" data-kind="新機能" data-kind-class="k-solid" data-pick="0" data-text="amazon ebs amazon ebs にマルチ az ボリュームが登場 データを 2 つの az に同期で書き込む。rpo はゼロ、フェイルオーバーは api 1 回で始められる。 amazon ebs now supports multi-availability zone volumes 新機能 ストレージ">
+<img class="ic" src="assets/icons/amazon-elastic-block-store.svg" alt="" width="40" height="40" loading="lazy">
+<div class="row-main"><div class="row-meta"><span class="row-svc">Amazon EBS</span><span class="kind k-solid"><span>新機能</span></span></div>
+<a class="row-title" href="days/2026-11-30.html#5">Amazon EBS にマルチ AZ ボリュームが登場</a>
+<p class="row-lead">データを <b class="em">2 つの AZ に同期で書き込む</b>。RPO はゼロ、フェイルオーバーは <b class="em">API 1 回</b>で始められる。</p></div>
+<div class="row-side"><span class="row-day">11.30</span><a class="row-src" href="https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-multi-az-volumes" rel="noopener" title="Amazon EBS now supports multi-Availability Zone volumes">公式発表</a></div>
+</li><li class="row" data-scope="event" data-day="2026-11-30" data-cat="ストレージ" data-cat-color="#7AA116" data-cat-icon="assets/icons/category-storage.svg" data-kind="新機能" data-kind-class="k-solid" data-pick="0" data-text="amazon ebs ebs adaptive volumes で保存したデータ分だけ課金 プロビジョンしたサイズではなく、保存したデータ量に課金。gp3a は gp3 比最大 50%、io2a は io2 比最大 25% 安い。 amazon ebs announces adaptive volumes that charge for the storage you use, not the volume size you provision 新機能 ストレージ">
+<img class="ic" src="assets/icons/amazon-elastic-block-store.svg" alt="" width="40" height="40" loading="lazy">
+<div class="row-main"><div class="row-meta"><span class="row-svc">Amazon EBS</span><span class="kind k-solid"><span>新機能</span></span></div>
+<a class="row-title" href="days/2026-11-30.html#6">EBS Adaptive Volumes で保存したデータ分だけ課金</a>
+<p class="row-lead">プロビジョンしたサイズではなく、<b class="em">保存したデータ量</b>に課金。gp3a は gp3 比<b class="em">最大 50%</b>、io2a は io2 比<b class="em">最大 25%</b> 安い。</p></div>
+<div class="row-side"><span class="row-day">11.30</span><a class="row-src" href="https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes" rel="noopener" title="Amazon EBS announces Adaptive Volumes that charge for the storage you use, not the volume size you provision">公式発表</a></div>
+</li><li class="row" data-scope="event" data-day="2026-11-30" data-cat="ストレージ" data-cat-color="#7AA116" data-cat-icon="assets/icons/category-storage.svg" data-kind="機能強化" data-kind-class="k-line" data-pick="0" data-text="aws elastic disaster recovery aws drs が ebs マルチ az ボリュームに対応 az 障害は ebs マルチ az、リージョン障害は aws drs で。両方を組み合わせても保護に切れ目が出ない。 aws elastic disaster recovery now supports amazon ebs multi-az volumes 機能強化 ストレージ">
+<img class="ic" src="assets/icons/aws-elastic-disaster-recovery.svg" alt="" width="40" height="40" loading="lazy">
+<div class="row-main"><div class="row-meta"><span class="row-svc">AWS Elastic Disaster Recovery</span><span class="kind k-line"><span>機能強化</span></span></div>
+<a class="row-title" href="days/2026-11-30.html#7">AWS DRS が EBS マルチ AZ ボリュームに対応</a>
+<p class="row-lead">AZ 障害は <b class="em">EBS マルチ AZ</b>、リージョン障害は <b class="em">AWS DRS</b> で。両方を組み合わせても保護に切れ目が出ない。</p></div>
+<div class="row-side"><span class="row-day">11.30</span><a class="row-src" href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-drs-supports-ebs-multi-az/" rel="noopener" title="AWS Elastic Disaster Recovery now supports Amazon EBS multi-AZ volumes">公式発表</a></div>
 </li><li class="row" data-scope="pre" data-day="2026-11-29" data-cat="分析" data-cat-color="#8C4FFF" data-cat-icon="assets/icons/category-analytics.svg" data-kind="新機能" data-kind-class="k-solid" data-pick="0" data-text="amazon emr amazon emr の利用状況をシステムテーブルで sql 分析 ec2・eks・serverless 上の spark ジョブとセッションの利用データが、数分以内に s3 tables の読み取り専用 iceberg テーブルへ集まる。 amazon emr introduces system tables for observability, auditing, and usage analytics 新機能 分析">
 <img class="ic" src="assets/icons/amazon-emr.svg" alt="" width="40" height="40" loading="lazy">
 <div class="row-main"><div class="row-meta"><span class="row-svc">Amazon EMR</span><span class="kind k-solid"><span>新機能</span></span></div>
@@ -469,7 +505,7 @@
 <footer class="foot">
 <p>各スライドは <a href="https://aws.amazon.com/new/" rel="noopener">AWS What's New</a> の発表（英語の原文）をもとに作成しています。提供リージョン・料金・提供状況は変わることがあるため、使う前に各スライド右下のリンクから公式の発表を確認してください。</p>
 <p>AWS や Amazon が運営するサイトではありません。個人が作っている非公式の解説です。</p>
-<p class="foot-meta"><span>最終更新 <time datetime="2026-12-01T10:00+09:00">2026/12/1 10:00（日本時間）</time></span><a href="https://github.com/tsumita2929/2026-aws-reinvent" rel="noopener">このサイトのソース（GitHub）</a></p>
+<p class="foot-meta"><span>最終更新 <time datetime="2026-12-01T14:02+09:00">2026/12/1 14:02（日本時間）</time></span><a href="https://github.com/tsumita2929/2026-aws-reinvent" rel="noopener">このサイトのソース（GitHub）</a></p>
 </footer>
 <script src="assets/site.js?v=f74ba97b" defer></script>
 </body>

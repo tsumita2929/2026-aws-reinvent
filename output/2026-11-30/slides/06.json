@@ -1,0 +1,36 @@
+{
+  "service": "Amazon EBS",
+  "icon": "ebs",
+  "kind": "新機能",
+  "title": "EBS Adaptive Volumes で保存したデータ分だけ課金",
+  "lead": "プロビジョンしたサイズではなく、**保存したデータ量**に課金。gp3a は gp3 比**最大 50%**、io2a は io2 比**最大 25%** 安い。",
+  "points": [
+    {"head": "何が変わった", "text": "gp3a・io2a が登場。性能と耐久性は gp3・io2 と同じで、容量と性能を分けて払う。gp3a には基本の IOPS・スループットが含まれない。"},
+    {"head": "うれしい点", "text": "将来の伸びを見込んで大きく作っても空き容量は無料。データが 500 GB を超えた分は単価が最大 28% 下がる。"},
+    {"head": "注意", "text": "gp3a は空きが 250 GB を超えるボリューム向け。ブートボリュームなど 250 GB 未満は gp3 のままが推奨。"}
+  ],
+  "visual": [
+    {
+      "type": "metrics",
+      "items": [
+        {"value": "最大50%", "label": "gp3a のコスト削減", "note": "250 GB 超のボリュームで gp3 比"},
+        {"value": "最大25%", "label": "io2a のコスト削減", "note": "io2 比"},
+        {"value": "最大28%", "label": "容量単価の引き下げ", "note": "保存データが 500 GB を超えると自動"}
+      ]
+    },
+    {
+      "type": "table",
+      "head": ["", "使う場面", "置き換え元"],
+      "rows": [
+        ["io2a", "I/O が多い基幹アプリ", "io2（推奨）"],
+        ["gp3a", "空きが 250 GB 超の大きなボリューム", "gp3"],
+        ["gp3", "250 GB 未満（ブートなど）", "—"]
+      ]
+    }
+  ],
+  "facts": [
+    {"label": "リージョン", "value": "大半の AWS リージョン"},
+    {"label": "移行", "value": "Elastic Volumes でダウンタイムなし"},
+    {"label": "使用量", "value": "CloudWatch の VolumeConsumedBytes"}
+  ]
+}

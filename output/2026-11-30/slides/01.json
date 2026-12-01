@@ -1,51 +1,40 @@
 {
-  "service": "AWS Interconnect - last mile",
-  "icon": null,
-  "category": "Networking-Content-Delivery",
-  "kind": "一般提供",
-  "title": "Interconnect - last mile が AT&T 経由で一般提供に",
-  "lead": "拠点から AWS への閉域接続を AT&T のネットワークで。**99.99% の可用性 SLA** が付き、帯域は **1〜100 Gbps** の間でコンソールから変えられる。",
+  "service": "AWS Amplify",
+  "icon": "amplify",
+  "kind": "新機能",
+  "title": "AWS Amplify がホスティング・DB・認証を 1 つに",
+  "lead": "ホスティング、**PostgreSQL**、認証、自動生成の Data API を 1 サービスで。コードから公開 URL まで **1 分以内**。",
   "points": [
-    {
-      "head": "何が変わった",
-      "text": "AT&T 経由の接続が**一般提供**に。データセンター・支社・コロケーション施設を AWS につなげる。Lumen に続く一般提供。"
-    },
-    {
-      "head": "うれしい点",
-      "text": "クロスコネクトの手配やルーターの設定が要らない。離れた 2 拠点・**4 本の冗長リンク**と MACsec 暗号化が既定。"
-    },
-    {
-      "head": "対象と条件",
-      "text": "AT&T 経由は**バージニア北部**メトロから。サンノゼは 2026 年 12 月末までに追加予定。Megaport と Equinix はプレビュー。"
-    }
+    {"head": "何が変わった", "text": "Next.js・SvelteKit・Astro などの SSR に対応。ホスティング・DB・サインインを**月額プラン 1 つ**で、席ごとの料金なし。"},
+    {"head": "うれしい点", "text": "Kiro や Claude Code などの AI エージェントが、別の事業者をつながずに DB とサインインを足せる。プレビュー環境には専用の DB。"},
+    {"head": "使うには", "text": "エージェントに手順のドキュメントを渡すか、Amplify CLI・コンソールから。既存の Amplify アプリはコード変更なしで動き続ける。"}
   ],
   "visual": [
     {
       "type": "metrics",
       "items": [
-        {"value": "99.99%", "label": "可用性 SLA", "note": "Direct Connect ポートまで"},
-        {"value": "4本", "label": "冗長リンク", "note": "物理的に離れた 2 拠点"},
-        {"value": "100Gbps", "label": "最大帯域", "note": "1 Gbps からオンデマンドで変更"}
+        {"value": "1分以内", "label": "公開 URL まで", "note": "コードから"},
+        {"value": "9", "label": "リージョン", "note": "東京を含む"},
+        {"value": "25", "label": "Basic プランのアプリ数", "note": "無料、バックエンドは 2 つまで"}
       ]
     },
     {
       "type": "architecture",
-      "grid": [3, 1],
+      "grid": [4, 1],
+      "groups": [{"kind": "generic-dashed", "label": "AWS Amplify", "cells": [2, 1, 4, 1]}],
       "nodes": [
-        {"id": "site", "icon": "office", "label": "データセンター\n支社など", "col": 1, "row": 1},
-        {"id": "att", "box": true, "label": "AT&T の\nネットワーク", "col": 2, "row": 1, "badge": "GA"},
-        {"id": "dx", "icon": "direct-connect", "label": "Direct Connect\nポート", "col": 3, "row": 1}
+        {"id": "agent", "icon": "client", "label": "AI エージェント\nと開発者", "col": 1, "row": 1},
+        {"id": "host", "icon": "amplify", "label": "ホスティング\n（SSR）", "col": 2, "row": 1},
+        {"id": "db", "box": true, "label": "PostgreSQL\nData API", "col": 3, "row": 1, "highlight": true},
+        {"id": "auth", "box": true, "label": "認証\n（サインイン）", "col": 4, "row": 1}
       ],
-      "groups": [{"kind": "aws-cloud", "cells": [3, 1, 3, 1]}],
       "edges": [
-        {"from": "site", "to": "att"},
-        {"from": "att", "to": "dx", "accent": true}
-      ],
-      "caption": "メンテナンス時もダウンタイムなし。AWS と AT&T の機器の間は既定で MACsec 暗号化"
+        {"from": "agent", "to": "host", "label": "デプロイ"}
+      ]
     }
   ],
   "facts": [
-    {"label": "提供エリア", "value": "バージニア北部メトロ"},
-    {"label": "作成方法", "value": "コンソール / AT&T ポータル / CLI / API"}
+    {"label": "リージョン", "value": "東京を含む 9 リージョン"},
+    {"label": "料金", "value": "Basic プランは無料で開始"}
   ]
 }

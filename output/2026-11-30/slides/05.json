@@ -1,0 +1,40 @@
+{
+  "service": "Amazon EBS",
+  "icon": "ebs",
+  "kind": "新機能",
+  "title": "Amazon EBS にマルチ AZ ボリュームが登場",
+  "lead": "データを **2 つの AZ に同期で書き込む**。RPO はゼロ、フェイルオーバーは **API 1 回**で始められる。",
+  "points": [
+    {"head": "何が変わった", "text": "これまでの EBS は 1 つの AZ 内で複製。マルチ AZ ボリュームではスタンバイの AZ を選び、そこへ同期で複製する。"},
+    {"head": "うれしい点", "text": "gp3・io2 で、計画停止や予期しない障害の間もデータを使える。AZ をまたぐ複製を自前で組まなくてよい。"},
+    {"head": "使うには", "text": "使い慣れた EBS API のまま。準備ができたら API を 1 回呼んでフェイルオーバーする。料金は料金ページを参照。"}
+  ],
+  "visual": [
+    {
+      "type": "metrics",
+      "items": [
+        {"value": "0", "label": "RPO（目標復旧時点）"},
+        {"value": "99.99999999%", "label": "耐久性（io2）", "note": "10 nines"},
+        {"value": "99.9999%", "label": "耐久性（gp3）", "note": "6 nines"}
+      ]
+    },
+    {
+      "type": "architecture",
+      "grid": [4, 1],
+      "groups": [{"kind": "region", "cells": [1, 1, 4, 1]}],
+      "nodes": [
+        {"id": "ec2", "icon": "ec2", "label": "アプリ", "col": 1, "row": 1},
+        {"id": "p", "icon": "ebs", "label": "AZ-a\nプライマリ", "col": 2, "row": 1},
+        {"id": "s", "icon": "ebs", "label": "AZ-b\nスタンバイ", "col": 4, "row": 1, "badge": "NEW"}
+      ],
+      "edges": [
+        {"from": "ec2", "to": "p", "label": "書き込み"},
+        {"from": "p", "to": "s", "label": "同期複製", "accent": true}
+      ]
+    }
+  ],
+  "facts": [
+    {"label": "リージョン", "value": "大半の AWS リージョン"},
+    {"label": "対象", "value": "gp3 / io2"}
+  ]
+}

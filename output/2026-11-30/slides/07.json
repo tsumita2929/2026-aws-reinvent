@@ -1,0 +1,36 @@
+{
+  "service": "AWS Elastic Disaster Recovery",
+  "icon": "elastic-disaster-recovery",
+  "kind": "機能強化",
+  "title": "AWS DRS が EBS マルチ AZ ボリュームに対応",
+  "lead": "AZ 障害は **EBS マルチ AZ**、リージョン障害は **AWS DRS** で。両方を組み合わせても保護に切れ目が出ない。",
+  "points": [
+    {"head": "何が変わった", "text": "書き込みを同じリージョンの 2 つの AZ に同期で複製する EBS マルチ AZ ボリュームを、AWS DRS で保護できるように。"},
+    {"head": "うれしい点", "text": "マルチ AZ のフェイルオーバー後も、スタンバイ側から**自動でレプリケーションを継続**。再インストールや再登録は不要。"},
+    {"head": "対象と条件", "text": "リカバリポイントと設定はそのまま。AWS DRS と EBS マルチ AZ ボリュームの両方が使える商用リージョンで利用できる。"}
+  ],
+  "visual": {
+    "type": "architecture",
+    "grid": [4, 2],
+    "groups": [
+      {"kind": "region", "label": "Region（本番）", "cells": [1, 1, 2, 2]},
+      {"kind": "region", "label": "Region（復旧先）", "cells": [4, 1, 4, 2]}
+    ],
+    "nodes": [
+      {"id": "a", "icon": "ebs", "label": "AZ-a\nプライマリ", "col": 1, "row": 1},
+      {"id": "b", "icon": "ebs", "label": "AZ-b\nスタンバイ", "col": 2, "row": 1},
+      {"id": "drs", "icon": "elastic-disaster-recovery", "label": "AWS DRS", "col": 3, "row": 2, "badge": "NEW"},
+      {"id": "dr", "box": true, "label": "復旧先の\nリージョン", "col": 4, "row": 2}
+    ],
+    "edges": [
+      {"from": "a", "to": "b", "label": "同期複製"},
+      {"from": "b", "to": "drs", "route": "vh", "label": "切替後も継続", "accent": true},
+      {"from": "drs", "to": "dr", "label": "複製"}
+    ],
+    "caption": "フェイルオーバー後は、スタンバイ側のインスタンスから同じソースサーバーとして複製が続く"
+  },
+  "facts": [
+    {"label": "リージョン", "value": "両機能が使える全商用リージョン"},
+    {"label": "再登録", "value": "不要"}
+  ]
+}

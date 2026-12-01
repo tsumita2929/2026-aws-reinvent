@@ -6,7 +6,7 @@
   "start": "2026-11-30",
   "end": "2026-12-04"
  },
- "updated_at": "2026-12-01T10:00+09:00",
+ "updated_at": "2026-12-01T14:02+09:00",
  "updates": [
   {
    "day": "2026-11-24",
@@ -755,6 +755,30 @@
   {
    "day": "2026-11-30",
    "no": 1,
+   "service": "AWS Amplify",
+   "kind": "新機能",
+   "title": "AWS Amplify がホスティング・DB・認証を 1 つに",
+   "lead": "ホスティング、PostgreSQL、認証、自動生成の Data API を 1 サービスで。コードから公開 URL まで 1 分以内。",
+   "title_en": "Reintroducing AWS Amplify for web apps that go live in under a minute",
+   "pick": false,
+   "cat": "フロントエンド / モバイル",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/"
+  },
+  {
+   "day": "2026-11-30",
+   "no": 2,
+   "service": "AWS Transform",
+   "kind": "機能強化",
+   "title": "AWS Transform が EBS Adaptive Volumes に対応",
+   "lead": "オンプレミスのシンプロビジョニングを、そのまま使った分だけ課金の gp3a / io2a へ。移行前に削減見込みが分かる。",
+   "title_en": "AWS Transform now supports EBS Adaptive Volumes",
+   "pick": false,
+   "cat": "移行 / モダナイゼーション",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-ebs-adaptive-volumes/"
+  },
+  {
+   "day": "2026-11-30",
+   "no": 3,
    "service": "AWS Interconnect - last mile",
    "kind": "一般提供",
    "title": "Interconnect - last mile が AT&T 経由で一般提供に",
@@ -763,6 +787,54 @@
    "pick": false,
    "cat": "ネットワーク / CDN",
    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/interconnect-last-mile-ga-att/"
+  },
+  {
+   "day": "2026-11-30",
+   "no": 4,
+   "service": "Amazon EBS",
+   "kind": "新機能",
+   "title": "Amazon EBS が全ボリュームタイプで TRIM に対応",
+   "lead": "OS が「もう使っていない」と伝えたブロックを、以後のスナップショットから除外。スナップショットの保存料金が下がる。",
+   "title_en": "Amazon EBS adds TRIM support for all volume types to reduce snapshot storage costs",
+   "pick": false,
+   "cat": "ストレージ",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-trim-command-all-volume-types/"
+  },
+  {
+   "day": "2026-11-30",
+   "no": 5,
+   "service": "Amazon EBS",
+   "kind": "新機能",
+   "title": "Amazon EBS にマルチ AZ ボリュームが登場",
+   "lead": "データを 2 つの AZ に同期で書き込む。RPO はゼロ、フェイルオーバーは API 1 回で始められる。",
+   "title_en": "Amazon EBS now supports multi-Availability Zone volumes",
+   "pick": false,
+   "cat": "ストレージ",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-multi-az-volumes"
+  },
+  {
+   "day": "2026-11-30",
+   "no": 6,
+   "service": "Amazon EBS",
+   "kind": "新機能",
+   "title": "EBS Adaptive Volumes で保存したデータ分だけ課金",
+   "lead": "プロビジョンしたサイズではなく、保存したデータ量に課金。gp3a は gp3 比最大 50%、io2a は io2 比最大 25% 安い。",
+   "title_en": "Amazon EBS announces Adaptive Volumes that charge for the storage you use, not the volume size you provision",
+   "pick": false,
+   "cat": "ストレージ",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes"
+  },
+  {
+   "day": "2026-11-30",
+   "no": 7,
+   "service": "AWS Elastic Disaster Recovery",
+   "kind": "機能強化",
+   "title": "AWS DRS が EBS マルチ AZ ボリュームに対応",
+   "lead": "AZ 障害は EBS マルチ AZ、リージョン障害は AWS DRS で。両方を組み合わせても保護に切れ目が出ない。",
+   "title_en": "AWS Elastic Disaster Recovery now supports Amazon EBS multi-AZ volumes",
+   "pick": false,
+   "cat": "ストレージ",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-drs-supports-ebs-multi-az/"
   }
  ]
 }
