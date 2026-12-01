@@ -1,0 +1,28 @@
+{
+  "service": "Amazon EC2",
+  "icon": "ec2",
+  "kind": "プレビュー",
+  "title": "高周波数 Graviton5 の EC2 X9gdz がプレビュー",
+  "lead": "AWS で **EDA 向けに最速**、Graviton 系で最も周波数が高いインスタンス。コアあたりの性能が要る処理に。",
+  "points": [
+    {"head": "構成", "text": "vCPU とメモリは 1:16。最大 96 vCPU・メモリ 1.5TiB・ローカル NVMe SSD 11.4TB。"},
+    {"head": "うれしい点", "text": "逐次処理の EDA ジョブが同等のインスタンス比で**最大 32%** 速い。リレーショナル DB やリアルタイム分析にも。"},
+    {"head": "注意", "text": "プレビューは米国西部（オレゴン）のみ。利用は申し込みが必要。"}
+  ],
+  "visual": [
+    {"type": "metrics", "items": [
+      {"value": "96", "label": "最大 vCPU"},
+      {"value": "1.5TiB", "label": "最大メモリ", "note": "vCPU:メモリ = 1:16"},
+      {"value": "11.4TB", "label": "ローカル NVMe SSD"}
+    ]},
+    {"type": "bars", "title": "逐次処理の EDA ジョブ（同等のインスタンスを 100 とした場合）", "items": [
+      {"label": "同等のインスタンス", "value": 100, "text": "基準 100"},
+      {"label": "X9gdz", "value": 132, "text": "最大 132", "highlight": true, "note": "最大 32% 高速"}
+    ]}
+  ],
+  "facts": [
+    {"label": "提供状況", "value": "プレビュー"},
+    {"label": "リージョン", "value": "米国西部（オレゴン）"},
+    {"label": "基盤", "value": "第 6 世代 Nitro System"}
+  ]
+}

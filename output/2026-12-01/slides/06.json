@@ -1,28 +1,30 @@
 {
-  "service": "Amazon EC2",
-  "icon": "ec2",
+  "service": "Amazon Bedrock",
+  "icon": "bedrock",
   "kind": "プレビュー",
-  "title": "高周波数 Graviton5 の EC2 X9gdz がプレビュー",
-  "lead": "AWS で **EDA 向けに最速**、Graviton 系で最も周波数が高いインスタンス。コアあたりの性能が要る処理に。",
+  "title": "Claude Managed Agents が Bedrock でプレビュー",
+  "lead": "Anthropic が Claude 向けに調整したエージェント基盤を **AWS が運用**。長時間・多段の自律タスクを、AWS の権限管理のまま動かせる。",
   "points": [
-    {"head": "構成", "text": "vCPU とメモリは 1:16。最大 96 vCPU・メモリ 1.5TiB・ローカル NVMe SSD 11.4TB。"},
-    {"head": "うれしい点", "text": "逐次処理の EDA ジョブが同等のインスタンス比で**最大 32%** 速い。リレーショナル DB やリアルタイム分析にも。"},
-    {"head": "注意", "text": "プレビューは米国西部（オレゴン）のみ。利用は申し込みが必要。"}
+    {"head": "何が変わった", "text": "計画・コードの作成と実行・ツール呼び出しを長く続ける Claude エージェントを、フルマネージドで構築できる。"},
+    {"head": "データと権限", "text": "入出力データは AWS 内に保たれ保存時も暗号化。ツールとコードは自分のアカウントで動き、IAM で制御、CloudTrail・CloudWatch で監査。"},
+    {"head": "料金と条件", "text": "Claude Managed Agents 自体は**追加料金なし**。使った Claude モデルと AWS リソースの分だけ支払う。"}
   ],
-  "visual": [
-    {"type": "metrics", "items": [
-      {"value": "96", "label": "最大 vCPU"},
-      {"value": "1.5TiB", "label": "最大メモリ", "note": "vCPU:メモリ = 1:16"},
-      {"value": "11.4TB", "label": "ローカル NVMe SSD"}
-    ]},
-    {"type": "bars", "title": "逐次処理の EDA ジョブ（同等のインスタンスを 100 とした場合）", "items": [
-      {"label": "同等のインスタンス", "value": 100, "text": "基準 100"},
-      {"label": "X9gdz", "value": 132, "text": "最大 132", "highlight": true, "note": "最大 32% 高速"}
-    ]}
-  ],
+  "visual": {"type": "architecture", "grid": [3, 2],
+      "nodes": [
+        {"id": "dev", "icon": "sdk", "label": "Bedrock コンソール\n/ Anthropic SDK", "col": 1, "row": 1},
+        {"id": "cma", "box": true, "label": "Claude Managed\nAgents", "col": 2, "row": 1, "badge": "NEW"},
+        {"id": "br", "icon": "bedrock", "label": "Claude モデル\n（Amazon Bedrock）", "col": 3, "row": 1},
+        {"id": "tool", "box": true, "label": "ツール・コード\n（自分のアカウント）", "col": 2, "row": 2}
+      ],
+      "edges": [
+        {"from": "dev", "to": "cma", "label": "開始"},
+        {"from": "cma", "to": "br", "label": "推論"},
+        {"from": "cma", "to": "tool", "accent": true}
+      ],
+      "caption": "Anthropic 提供の Third-Party Content。Bedrock の Anthropic モデルと同じ規約"},
   "facts": [
     {"label": "提供状況", "value": "プレビュー"},
-    {"label": "リージョン", "value": "米国西部（オレゴン）"},
-    {"label": "基盤", "value": "第 6 世代 Nitro System"}
+    {"label": "リージョン", "value": "14 リージョン（北米・南米・欧州・APAC）"},
+    {"label": "料金", "value": "追加料金なし"}
   ]
 }

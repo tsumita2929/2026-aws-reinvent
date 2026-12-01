@@ -1,32 +1,31 @@
 {
-  "service": "AWS IAM",
-  "icon": "iam",
-  "kind": "プレビュー",
+  "service": "AWS Context",
+  "icon": null,
+  "category": "Artificial-Intelligence",
+  "kind": "新サービス",
   "pick": true,
-  "title": "IAM がエージェントとワークロードの ID に対応",
-  "lead": "エージェントやワークロードごとに**検証可能な ID** を発行。どのエージェントのリクエストかが CloudTrail で分かる。",
+  "title": "AWS Context が一般提供、エージェントに業務の文脈を",
+  "lead": "社内のデータと知識から**コンテキストグラフ**を作り、どのエージェントからも **MCP ツール**で参照できる。",
   "points": [
-    {"head": "何が変わった", "text": "ID は既存の IAM ロールの上に作られ、ロールが権限を、ID が呼び出し元を示す。IAM ポリシーで ID を参照できる。"},
-    {"head": "仕組み", "text": "**SPIFFE** 準拠。実行環境のサービスが正体を証明してから発行され、JWT・X.509 の短期の認証情報は自動で更新される。"},
-    {"head": "使うには", "text": "アカウントか組織ごとに 1 回設定し、数百万のエージェント・ワークロードまで拡張できる。"}
+    {"head": "何ができる", "text": "用語の意味・数字の計算方法・適用されるルールをグラフにまとめ、エージェントが検索・複数ソースからの取得・直接のクエリに使う。"},
+    {"head": "うれしい点", "text": "エージェントは利用者が見てよい情報だけを使い、回答には出典のデータと文書が示される。監査で最初から追い直せる。"},
+    {"head": "注意", "text": "オントロジー、フィードバックからの学習、SageMaker AI・Databricks・Snowflake などとの接続はプレビュー。"}
   ],
   "visual": {"type": "architecture", "grid": [4, 2],
     "nodes": [
-      {"id": "eks", "icon": "eks", "label": "Amazon EKS", "col": 1, "row": 1},
-      {"id": "ac", "icon": "agentcore", "label": "Amazon Bedrock\nAgentCore", "col": 1, "row": 2},
-      {"id": "iam", "icon": "iam", "label": "エージェント・\nワークロードの ID", "col": 2.5, "row": 1.5, "badge": "NEW"},
-      {"id": "dst", "box": true, "label": "AWS・自社 API・\n他社サービス", "col": 4, "row": 1},
-      {"id": "ct", "icon": "cloudtrail", "label": "AWS CloudTrail", "col": 4, "row": 2}
+      {"id": "aws", "box": true, "label": "S3・Redshift・\nGlue など", "col": 1, "row": 1},
+      {"id": "saas", "box": true, "label": "SharePoint・\nConfluence など", "col": 1, "row": 2},
+      {"id": "ctx", "box": true, "label": "AWS Context\nコンテキストグラフ", "col": 2.5, "row": 1.5, "badge": "GA"},
+      {"id": "ac", "box": true, "label": "AgentCore・Kiro\nなどのエージェント", "col": 4, "row": 1.5}
     ],
     "edges": [
-      {"from": "eks", "to": "iam"},
-      {"from": "ac", "to": "iam"},
-      {"from": "iam", "to": "dst", "accent": true, "label": "認証情報"},
-      {"from": "iam", "to": "ct", "dashed": true, "label": "監査"}
+      {"from": "aws", "to": "ctx"},
+      {"from": "saas", "to": "ctx"},
+      {"from": "ac", "to": "ctx", "accent": true, "label": "MCP"}
     ],
-    "caption": "IAM for agents には IAM Credential Broker（プレビュー）なども含まれる"},
+    "caption": "データは今ある場所のまま接続する"},
   "facts": [
-    {"label": "リージョン", "value": "全商用リージョン"},
-    {"label": "対象", "value": "Amazon EKS、AgentCore Runtime・Gateway"}
+    {"label": "リージョン", "value": "バージニア北部・オレゴン・アイルランド"},
+    {"label": "料金", "value": "対象の AWS データ系サービス分のグラフ作成・保存は追加料金なし"}
   ]
 }

@@ -1,0 +1,37 @@
+{
+  "service": "AWS Billing and Cost Management",
+  "icon": null,
+  "category": "Cloud-Financial-Management",
+  "kind": "新機能",
+  "pick": true,
+  "title": "AI の支出を数分で可視化、予算で管理できるように",
+  "lead": "Amazon Bedrock・AWS Quick・Kiro の AI 支出を**利用から数分**で集計。AI 予算でアラートや新規支出の停止ができ、**追加料金なし**。",
+  "points": [
+    {"head": "何が変わった", "text": "AI Cost Dashboard で、アカウント・リージョン・サービス・モデル・IAM プリンシパル別、Identity Center のユーザー・グループ別に追える。"},
+    {"head": "うれしい点", "text": "日次・週次・月次の AI 予算を組織全体や選んだリンクアカウントに設定し、決めたしきい値でアラートを受け取れる。"},
+    {"head": "注意", "text": "新規支出の停止は当初、Bedrock のアカウント単位のみ。ユーザー・グループ単位の予算はプレビュー。"}
+  ],
+  "visual": {"type": "architecture", "grid": [5, 3],
+    "nodes": [
+      {"id": "br", "icon": "bedrock", "label": "Amazon Bedrock", "col": 1, "row": 1},
+      {"id": "qk", "box": true, "label": "AWS Quick", "col": 1, "row": 2},
+      {"id": "kiro", "box": true, "label": "Kiro", "col": 1, "row": 3},
+      {"id": "dash", "box": true, "label": "AI Cost\nDashboard", "col": 2.5, "row": 2, "badge": "無料"},
+      {"id": "bud", "box": true, "label": "AI 予算", "col": 4, "row": 2},
+      {"id": "alert", "icon": "alert", "label": "アラート", "col": 5, "row": 1},
+      {"id": "stop", "box": true, "label": "新規支出を停止\n（Bedrock）", "col": 5, "row": 3}
+    ],
+    "edges": [
+      {"from": "br", "to": "dash"},
+      {"from": "qk", "to": "dash"},
+      {"from": "kiro", "to": "dash"},
+      {"from": "dash", "to": "bud", "accent": true},
+      {"from": "bud", "to": "alert", "route": "vh"},
+      {"from": "bud", "to": "stop", "route": "vh", "dashed": true}
+    ],
+    "caption": "予算は日次・週次・月次で設定できる"},
+  "facts": [
+    {"label": "料金", "value": "追加料金なし"},
+    {"label": "リージョン", "value": "全商用リージョン（GovCloud・中国を除く）"}
+  ]
+}

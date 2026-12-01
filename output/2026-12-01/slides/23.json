@@ -1,0 +1,28 @@
+{
+  "service": "AWS Continuum",
+  "icon": null,
+  "category": "Security-Identity",
+  "kind": "機能強化",
+  "title": "Continuum の脆弱性対応が OpenAI Daybreak と連携",
+  "lead": "Daybreak の検出結果を **AWS 環境の実態**で検証・優先度付け。開発者は **Codex** から離れずに直せる。",
+  "points": [
+    {"head": "何が変わった", "text": "Continuum for code vulnerabilities が、ネットワーク経路やアクセスポリシーをもとに、実際に露出しているかを確かめる。"},
+    {"head": "うれしい点", "text": "同じ脆弱性でもデプロイ先によって影響が違う。業務への影響で優先度が付くので、今直すべきものに集中できる。"},
+    {"head": "修正まで", "text": "Continuum が提案したパッチを Codex がコードに合わせ、ビルドと既存テストでマージ前に確かめる。"}
+  ],
+  "visual": {"type": "architecture", "grid": [5, 2],
+    "nodes": [
+      {"id": "db", "box": true, "label": "OpenAI\nDaybreak", "col": 1, "row": 1},
+      {"id": "cn", "box": true, "label": "AWS\nContinuum", "col": 3, "row": 1, "highlight": true},
+      {"id": "env", "box": true, "label": "AWS 環境\n（経路・権限）", "col": 3, "row": 2, "dim": true},
+      {"id": "cx", "box": true, "label": "Codex\n（修正・テスト）", "col": 5, "row": 1}
+    ],
+    "edges": [
+      {"from": "db", "to": "cn", "label": "検出結果"},
+      {"from": "env", "to": "cn", "label": "根拠"},
+      {"from": "cn", "to": "cx", "accent": true, "label": "優先度"}
+    ]},
+  "facts": [
+    {"label": "リージョン", "value": "AWS Continuum の提供リージョン（リージョン表を参照）"}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "service": "Amazon CloudWatch",
+  "icon": "cloudwatch",
+  "kind": "機能強化",
+  "title": "CloudWatch Omni にエージェント実験・コスト・SLO",
+  "lead": "リリース前に**品質の後退**を検出し、エージェントの費用を見積もり、サービスの信頼性目標を追える。",
+  "points": [
+    {"head": "agent experiments", "text": "新バージョンをデータセットと評価器で採点し合否を出す。CI パイプラインにコマンドを足すだけでリリース前に止められる。"},
+    {"head": "agent cost", "text": "モデル呼び出しと評価の費用をエージェント・モデル・セッション別に見積もる。Bedrock のモデルが対象。"},
+    {"head": "注意", "text": "agent cost は**プレビュー**。提供は CloudWatch Omni が使える全リージョン。"}
+  ],
+  "visual": [
+    {"type": "tiles", "cols": 3, "items": [
+      {"label": "agent experiments", "note": "リリース前の合否判定"},
+      {"label": "agent cost", "note": "プレビュー・しきい値で通知"},
+      {"label": "SLOs", "note": "可用性・レイテンシの目標", "highlight": true}
+    ]},
+    {"type": "architecture", "grid": [3, 1],
+      "nodes": [
+        {"id": "cw", "icon": "cloudwatch", "label": "CloudWatch Omni\nの SLO", "col": 1, "row": 1},
+        {"id": "alert", "icon": "alert", "label": "SLO の\nアラート", "col": 2, "row": 1},
+        {"id": "devops", "icon": "devops-agent", "label": "AWS DevOps\nAgent など", "col": 3, "row": 1}
+      ],
+      "edges": [
+        {"from": "cw", "to": "alert"},
+        {"from": "alert", "to": "devops", "accent": true, "label": "調査を起動"}
+      ]}
+  ],
+  "facts": [
+    {"label": "リージョン", "value": "CloudWatch Omni の提供リージョン"},
+    {"label": "連携", "value": "AWS DevOps Agent、ResolveAI など"}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "service": "Amazon EC2",
+  "icon": "ec2",
+  "kind": "プレビュー",
+  "title": "Graviton5 の EC2 C9gn インスタンスがプレビュー",
+  "lead": "ネットワーク最適化型で**最大 600 Gbps**。EC2 のコンピューティングインスタンスで初めて **Nitro v7 Card** を載せた。",
+  "points": [
+    {"head": "何が変わった", "text": "Graviton4 の C8gn と比べ、パケット性能は最大 50%、コンピューティング性能は最大 25% 高い。"},
+    {"head": "向く用途", "text": "次世代ファイアウォール・ロードバランサーなどの仮想アプライアンス、リアルタイム分析、AI/ML のデータ処理、キャッシュ。"},
+    {"head": "注意", "text": "プレビューはバージニア北部のみ。EFA v5 に対応するのは大きいサイズ。"}
+  ],
+  "visual": [
+    {"type": "metrics", "items": [
+      {"value": "600Gbps", "label": "最大ネットワーク帯域", "note": "ネットワーク最適化型 EC2 で最高"}
+    ]},
+    {"type": "bars", "title": "Graviton4 の C8gn を 100 とした場合", "items": [
+      {"label": "C8gn", "value": 100, "text": "基準 100"},
+      {"label": "C9gn パケット", "value": 150, "text": "最大 150", "highlight": true, "note": "最大 50% 高い"},
+      {"label": "C9gn 計算", "value": 125, "text": "最大 125", "note": "最大 25% 高い"}
+    ]}
+  ],
+  "facts": [
+    {"label": "提供状況", "value": "プレビュー"},
+    {"label": "リージョン", "value": "米国東部（バージニア北部）"}
+  ]
+}

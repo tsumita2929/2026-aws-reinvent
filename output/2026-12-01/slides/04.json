@@ -1,26 +1,26 @@
 {
-  "service": "Amazon EC2",
-  "icon": "ec2",
-  "kind": "プレビュー",
-  "title": "Graviton5 の EC2 C9gn インスタンスがプレビュー",
-  "lead": "ネットワーク最適化型で**最大 600 Gbps**。EC2 のコンピューティングインスタンスで初めて **Nitro v7 Card** を載せた。",
+  "service": "AWS Agent Registry",
+  "icon": null,
+  "category": "Artificial-Intelligence",
+  "kind": "新機能",
+  "title": "Agent Registry に組織全体を見渡す fleet view",
+  "lead": "AWS 組織で動く**すべてのエージェント**を 1 画面に。リスクシグナル、**ワンクリックの隔離**、discovery policies で統制する。",
   "points": [
-    {"head": "何が変わった", "text": "Graviton4 の C8gn と比べ、パケット性能は最大 50%、コンピューティング性能は最大 25% 高い。"},
-    {"head": "向く用途", "text": "次世代ファイアウォール・ロードバランサーなどの仮想アプライアンス、リアルタイム分析、AI/ML のデータ処理、キャッシュ。"},
-    {"head": "注意", "text": "プレビューはバージニア北部のみ。EFA v5 に対応するのは大きいサイズ。"}
+    {"head": "何が変わった", "text": "自動検出の対象に Amazon Quick・Amazon EKS・AWS DevOps Agent が加わる。EKS は deployment に予約ラベルを付けて登録する。"},
+    {"head": "統制の手段", "text": "AgentCore Runtime のエージェントを 1 クリックか API で隔離し、実行中のセッションを終了・新規を遮断。独自のリスクデータも承認に使える。"},
+    {"head": "注意", "text": "Continuum 連携による shadow agents の表示、workload identity、コストと利用状況の表示はプレビュー。"}
   ],
-  "visual": [
-    {"type": "metrics", "items": [
-      {"value": "600Gbps", "label": "最大ネットワーク帯域", "note": "ネットワーク最適化型 EC2 で最高"}
-    ]},
-    {"type": "bars", "title": "Graviton4 の C8gn を 100 とした場合", "items": [
-      {"label": "C8gn", "value": 100, "text": "基準 100"},
-      {"label": "C9gn パケット", "value": 150, "text": "最大 150", "highlight": true, "note": "最大 50% 高い"},
-      {"label": "C9gn 計算", "value": 125, "text": "最大 125", "note": "最大 25% 高い"}
-    ]}
-  ],
+  "visual": {"type": "tiles", "cols": 3, "title": "fleet view で見えるエージェント",
+    "items": [
+      {"icon": "agentcore", "label": "AgentCore runtime", "note": "従来から"},
+      {"icon": "agentcore", "label": "AgentCore gateway", "note": "従来から"},
+      {"label": "Amazon Quick", "note": "追加", "highlight": true},
+      {"icon": "eks", "label": "Amazon EKS", "note": "追加", "highlight": true},
+      {"icon": "devops agent", "label": "AWS DevOps Agent", "note": "追加", "highlight": true}
+    ],
+    "caption": "discovery policies で、どのチームがどのエージェントを見つけられるかを制御"},
   "facts": [
-    {"label": "提供状況", "value": "プレビュー"},
-    {"label": "リージョン", "value": "米国東部（バージニア北部）"}
+    {"label": "提供状況", "value": "一般提供（一部機能はプレビュー）"},
+    {"label": "リージョン", "value": "Agent Registry の全提供リージョン"}
   ]
 }

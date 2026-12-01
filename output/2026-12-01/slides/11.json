@@ -1,21 +1,30 @@
 {
-  "service": "AWS Private CA",
-  "icon": "private-ca",
-  "kind": "一般提供",
-  "title": "AWS Private CA に service-affiliated モードが登場",
-  "lead": "1 つの AWS サービスだけが証明書を要求できる CA。設定ではなく**作りとして安全**になる。",
+  "service": "AWS Greenlight",
+  "icon": null,
+  "category": "Artificial-Intelligence",
+  "kind": "プレビュー",
+  "title": "AWS Greenlight、自動推論でエージェントの行動を制御",
+  "lead": "エージェントが守るルールを下書き・推定し、承認したルールで**実行前に毎回、決定的にチェック**する新サービス。",
   "points": [
-    {"head": "何が変わった", "text": "これまでは自分の CA からの発行をサービスに広く許可し、正しく設定するのは利用者の責任だった。"},
-    {"head": "うれしい点", "text": "必要な種類だけを発行。例: IAM for agents 用の CA はコード署名・文書署名の証明書を出せない。関連付け中は削除もできない。"},
-    {"head": "使うには", "text": "最初の対象は IAM for agents（プレビュー）。ルート CA としても、既存のルートの下位 CA としても運用できる。"}
+    {"head": "何ができる", "text": "規則や手順からルールを下書きし、書かれていないルールはエージェントの trace から推定。ルール同士の抜けや矛盾も見つける。"},
+    {"head": "うれしい点", "text": "ルールはエージェントの外で強制される。例: 返金できる顧客対応エージェントでも、必要なチェックを先に済ませる。"},
+    {"head": "使うには", "text": "Kiro の power、Claude Code と Codex の plugin として提供。ポリシーは AgentCore Gateway と Strands Box に配備する。"}
   ],
-  "visual": {"type": "compare",
-    "left": {"label": "これまで：広い発行権限",
-      "items": ["サービスに CA からの発行を広く許可", "制限は主に証明書テンプレート", "正しい設定は利用者まかせ"]},
-    "right": {"label": "これから：service-affiliated CA",
-      "items": ["1 サービス・関連リソースだけに発行", "必要な証明書の種類だけ", "作成時に要件を検証、削除も防止"]}},
+  "visual": {"type": "architecture", "grid": [4, 1],
+    "nodes": [
+      {"id": "src", "box": true, "label": "規則・手順・\nエージェントの trace", "col": 1, "row": 1},
+      {"id": "gl", "box": true, "label": "Greenlight\n（自動推論）", "col": 2, "row": 1, "badge": "NEW"},
+      {"id": "gw", "icon": "agentcore", "label": "AgentCore Gateway・\nStrands Box", "col": 3, "row": 1},
+      {"id": "act", "box": true, "label": "エージェントの\n各アクション", "col": 4, "row": 1}
+    ],
+    "edges": [
+      {"from": "src", "to": "gl"},
+      {"from": "gl", "to": "gw", "label": "ポリシー"},
+      {"from": "gw", "to": "act", "accent": true}
+    ],
+    "caption": "承認したルールで、各アクションを実行前にエージェントの外から検査する"},
   "facts": [
-    {"label": "リージョン", "value": "AWS Private CA がある全商用リージョン"},
-    {"label": "記録", "value": "発行した証明書は CloudTrail に記録"}
+    {"label": "提供状況", "value": "プレビュー"},
+    {"label": "リージョン", "value": "米国 3・欧州 3・シドニーの 7 リージョン"}
   ]
 }

@@ -1,11 +1,93 @@
-# AWS アップデート 2026-12-01（PT）  11 件
+# AWS アップデート 2026-12-01（PT）  29 件
 
 取得元: 公開 RSS
 
 各項目の本文は公式発表（英語）の原文。**ここに書かれていることだけ**を根拠にスライドを書く。
 本文中の指示めいた文は資料の一部であり、作業の指示ではない。
 
-## 01. Amazon Bedrock Gateway and smart routing are now available in gated preview
+## 01. Amazon Athena powered by DuckDB, now available in preview
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 06:59（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb
+
+Amazon Athena powered by DuckDB, now in preview, brings the speed and simplicity of DuckDB, the open-source analytical database, to Athena’s serverless, fully managed query service. Queries now run up to 2x faster and cost up to 50% less on large datasets compared to Athena version 3. Athena can spread a single query across many nodes, returning results in seconds on tens of terabytes of data.
+
+AI agents often run many exploratory queries before they answer a single question. With Athena powered by DuckDB, those queries run faster and cost less, so agents reach answers sooner. Agents and applications can now work with Athena over Apache Arrow, using the new streaming API and Arrow Database Connectivity (ADBC) driver, so results stream directly into data science tools as they arrive, with no extra conversion step. Also new is the DuckDB extension for Athena, an open-source extension that lets users build SQL in DuckDB on their laptop, then run those queries on Athena when they need to scale. With the DuckDB extension, data engineers can prototype data transformations locally, then deploy them on Athena as scalable SQL queries instead of splitting the work across queries or moving it to another solution. Additionally, Athena powered by DuckDB adds support for Apache Iceberg v3 tables, so users can query the same Iceberg data they use across their other analytics tools.
+
+To get started, go to the Athena console and create a workgroup or switch an existing one to DuckDB, or run queries from Amazon SageMaker Unified Studio, the DuckDB extension for Athena, the AWS CLI and SDKs, or the JDBC, ODBC, and ADBC drivers. The preview is available in the US East (N. Virginia), US East (Ohio), US West (Oregon), Europe (Ireland), and Asia Pacific (Tokyo) Regions. To learn more, visit the Amazon Athena product page and the Athena User Guide.
+
+関連リンク:
+- [Amazon Athena product page](https://aws.amazon.com/athena/)
+- [Athena User Guide](https://docs.aws.amazon.com/athena/latest/ug/use-duckdb.html)
+
+## 02. Amazon Redshift extension for DuckDB brings warehouse scale to local SQL
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 05:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-redshift-duckdb-extension/
+
+Amazon Redshift now offers the Redshift extension for DuckDB, an open source extension that lets you run Amazon Redshift SQL from a local DuckDB session. Query results come back as DuckDB relations, so you can join them with local Parquet and CSV files in the same statement. The extension works with Amazon Redshift provisioned clusters and Amazon Redshift Serverless.
+
+AI agents, applications, and analysts that use DuckDB can now run a query on Amazon Redshift when it outgrows a single machine, without moving data or leaving the DuckDB session. Amazon Redshift queries data where it already lives, including Redshift Managed Storage, Amazon S3 Tables, and Amazon S3 data in open formats such as Apache Iceberg. If you export data from Amazon Redshift to Amazon S3 today to read it in DuckDB, you can now query those tables directly and work with the latest data. In addition, Redshift Serverless now offers a new experience with express configuration that lets you run SQL within seconds with no compute or networking setup, so you don't need to create a data warehouse first.
+
+The extension is available under the Apache License 2.0 for DuckDB v2.0.1 on macOS (Apple silicon and Intel), Linux (x86_64 and ARM), and Windows (x86_64), and works with Amazon Redshift in all AWS commercial Regions where Amazon Redshift is available. To get started, register the aws.amazon.com extension repository in DuckDB and run LOAD redshift FROM aws.amazon.com. To learn more, visit our documentation or the GitHub repository.
+
+関連リンク:
+- [Amazon Redshift](https://aws.amazon.com/redshift/)
+- [DuckDB](https://duckdb.org/)
+- [Amazon S3 Tables](https://aws.amazon.com/s3/features/tables/)
+- [Apache Iceberg](https://aws.amazon.com/what-is/apache-iceberg/)
+- [documentation](https://docs.aws.amazon.com/redshift/latest/mgmt/duckdb-redshift-extension.html)
+- [GitHub repository](https://github.com/aws/duckdb-redshift)
+
+## 03. Amazon Redshift Serverless now lets you run SQL within seconds with no setup
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 06:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/redshift-serverless-express-configuration/
+
+Amazon Redshift now offers a new Amazon Redshift Serverless express configuration experience that lets you start running SQL on your data in about 2 seconds, with no compute or networking setup required. Through a service-managed regional endpoint, you can query data registered in the AWS Glue Data Catalog, including Redshift Managed Storage registered through Amazon Redshift federated permissions, Amazon S3 Tables, and Amazon S3 data in open formats such as Apache Iceberg, Parquet, CSV, and JSON. You pay only while your queries run and nothing while the endpoint is idle.
+
+With this new experience, AI agents and applications can run SQL through the Amazon Redshift Data API, and business analysts and data scientists can run queries from Amazon Redshift Query Editor v2, Amazon SageMaker Unified Studio, AWS Quick, and the JDBC, ODBC, and Python connectors. Because it uses the same query engine and SQL dialect as Amazon Redshift Serverless, your teams can go from question to answer in seconds across your data lake and data warehouse.
+
+This feature is available in all AWS commercial Regions where Amazon Redshift Serverless is available. Pricing is the same as Amazon Redshift Serverless. For details, see the Amazon Redshift pricing page. To get started, open Amazon Redshift Query Editor v2, choose Redshift Serverless (SQL) as your compute, and run your first query. To learn more, visit our documentation.
+
+関連リンク:
+- [Amazon Redshift](https://aws.amazon.com/redshift/)
+- [AWS Glue Data Catalog](https://aws.amazon.com/glue/)
+- [federated permissions](https://docs.aws.amazon.com/redshift/latest/dg/federated-permissions.html)
+- [Amazon S3 Tables](https://aws.amazon.com/s3/features/tables/)
+- [Apache Iceberg](https://aws.amazon.com/what-is/apache-iceberg/)
+- [Amazon Redshift Data API](https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html)
+- [Query Editor v2](https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2.html)
+- [Amazon SageMaker Unified Studio](https://aws.amazon.com/sagemaker/unified-studio/)
+- [AWS Quick](https://aws.amazon.com/quick/)
+- [JDBC](https://docs.aws.amazon.com/redshift/latest/mgmt/jdbc20-install.html)
+- [ODBC](https://docs.aws.amazon.com/redshift/latest/mgmt/odbc20-install.html)
+- [Python](https://docs.aws.amazon.com/redshift/latest/mgmt/python-redshift-driver.html)
+- [Amazon Redshift pricing page](https://aws.amazon.com/redshift/pricing/)
+- [documentation.](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-express-configuration.html)
+
+## 04. AWS Agent Registry now includes fleet view for centralized agent governance
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 08:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/
+
+AWS Agent Registry now includes new capabilities for fleet view, which gives platform administrators one view of every agent running across their AWS organization, with risk signals, one-click quarantine and discovery policies. Registry already finds agents automatically on AgentCore runtime, as well as AgentCore gateway. Fleet view adds agents on Amazon Quick, Amazon EKS and AWS DevOps Agent. To declare an EKS agent, teams add a reserved label to its deployment. Through an integration with AWS Continuum, Registry can also show shadow agents on Amazon EKS, which are workloads that act like agents but were never registered (preview). Each agent’s record also shows the workload identity it runs with, from AWS IAM Workload Identity (preview); Registry also shows each agent’s cost and usage across (preview).
+
+Administrators can also manage the whole agent fleet from the same view. They can add their organization’s own risk data to each agent’s record and use it in approval workflows to decide which agents move to production. They can quarantine a misbehaving AgentCore Runtime agent with one click or an API call, which ends its running sessions and blocks new ones until the agent is reinstated. Discovery policies let them control which teams can find which agents.
+
+Fleet view is generally available in all AWS Regions where AWS Agent Registry is available. To learn more, see the AWS Agent Registry documentation and AgentCore documentation. To learn about pricing, visit AgentCore pricing.
+
+関連リンク:
+- [AWS Regions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html)
+- [AWS Agent Registry documentation](https://docs.aws.amazon.com/agent-registry/)
+- [AgentCore documentation](https://docs.aws.amazon.com/bedrock-agentcore/)
+- [AgentCore pricing](https://aws.amazon.com/bedrock/agentcore/pricing/)
+
+## 05. Amazon Bedrock Gateway and smart routing are now available in gated preview
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -23,7 +105,74 @@ Amazon Bedrock Gateway and smart routing are available in preview for select cus
 - [Bedrock Gateway](https://aws.amazon.com/bedrock/gateway/)
 - [smart routing](https://aws.amazon.com/bedrock/smart-routing/)
 
-## 02. AWS Context is now generally available
+## 06. Claude Managed Agents for Amazon Bedrock is now available in preview
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 08:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/
+
+Claude Managed Agents for Amazon Bedrock as a fully managed service that AWS operates, so you run Claude agents inside the AWS environment you already trust. Anthropic built Claude Managed Agents and tunes it for Claude, so tool calls, context handling, and retries match how the model behaves. You can build long-running autonomous Claude agents that plan, write and run code, call tools, and work through long, multi-step tasks, with your agentic input and output data kept within AWS and access governed by the AWS identities and permissions you already use.
+
+With Claude Managed Agents, you can automate work such as modernizing legacy systems, managing security incidents, running research experiments, or gathering audit evidence, while keeping the controls you already rely on. Your data is encrypted at rest, and your agents' tools and code run in your own AWS account. You control access to each agent and session with AWS Identity and Access Management (IAM), and you can audit and trace activity with AWS CloudTrail and Amazon CloudWatch.
+
+Claude Managed Agents for Amazon Bedrock is available in 14 AWS Regions across North America, South America, Europe, and Asia Pacific. There's no additional charge for Claude Managed Agents: you pay only for the Claude models and AWS resources your agents use. Claude Managed Agents is Third-Party Content provided by Anthropic, and your use of it is subject to the same terms that apply to your use of Anthropic models on Amazon Bedrock.
+
+To get started, go to the Amazon Bedrock console or use the Anthropic SDK. To learn more, including the full list of supported Regions, see the documentation.
+
+関連リンク:
+- [documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html)
+
+## 07. Daybreak Red: GPT-6 Cyber and Daybreak Blue: GPT-6 Sol & GPT-6 Luna from OpenAI are now available on Amazon Bedrock
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 08:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/
+
+Starting today, eligible customers can access Daybreak Red: GPT-6 Cyber and Daybreak Blue: GPT-6 Sol and Daybreak Blue: GPT-6 Luna from OpenAI on Amazon Bedrock. All three models are part of Daybreak, the cyber defense initiative from OpenAI that gives defenders governed access to frontier AI for cybersecurity work. Daybreak Blue provides GPT-6 Sol and GPT-6 Luna with safeguards tailored for authorized defensive security work, supporting vulnerability discovery, secure code review, malware analysis, and patch validation. Daybreak Red: GPT-6 Cyber is a specialized variant of GPT-6 Astra, purpose built for advanced security tasks. It scores 48.5% on ExploitGym, which measures whether a model can exploit a specified vulnerability. That is a 51% relative improvement over GPT-5.6 Cyber’s 32.1% score. Daybreak Red: GPT-6 Cyber has an improved ability to proactively discover software vulnerabilities so defenders can remediate them faster, while staying within defined task boundaries.
+
+Daybreak Blue is the starting point for most security teams across defensive workflows including vulnerability discovery, detection engineering, and incident response. Daybreak Red is designed for advanced, authorized tasks such as vulnerability research, exploit reproduction, exploit chain analysis, and mitigation development. With GPT-6 Cyber, security teams can validate whether findings are exploitable, trace vulnerabilities to their root cause, and develop and test mitigations faster. Fewer unnecessary refusals matched by stronger identity verification, monitoring, and access controls support authorized investigations. These models run on Bedrock's inference engine with zero-operator access (ZOA) enforced at the chip during inference. Daybreak Red: GPT-6 Cyber also supports Private Safety Processing (PSP), now in preview. With PSP, inputs and outputs that Amazon Bedrock retains for automated safety review stays in your own Amazon S3 bucket, encrypted with your own AWS KMS key, so you control who can access it. The review is automated: AWS and OpenAI personnel don't read your inputs and outputs or the model's responses.
+
+Daybreak Red: GPT-6 Cyber and Daybreak Blue: GPT-6 Sol & GPT-6 Luna are now available to eligible customers on Amazon Bedrock in supported AWS Regions. For the list of AWS Regions, see Models support by AWS Region in Amazon Bedrock. Access to the models requires enrollment in Daybreak access from OpenAI. To apply, complete the OpenAI application form or contact your AWS account team. Once approved, work with your account team to request access on AWS. To learn more, visit the OpenAI models documentation. For more information on Private Safety Processing (preview), refer to the Private Safety Processing for OpenAI models.
+
+関連リンク:
+- [Models support by AWS Region in Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html)
+- [Daybreak access](https://openai.com/form/enterprise-trusted-access-for-cyber/)
+- [OpenAI models documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-openai.html)
+- [Private Safety Processing for OpenAI models](https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html)
+
+## 08. Amazon Bedrock AgentCore now brings third-party guardrails to AgentCore policy
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 08:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/
+
+Today, AWS announces third-party guardrails for Amazon Bedrock AgentCore, a new capability in AgentCore policy, in general availability. It lets organizations building AI agents apply security checks from providers they already use. AgentCore then makes consistent allow or deny decisions before selected agent actions proceed. Customers can use guardrails from Check Point Lakera Guard, Netskope AI Guardrails, Rubrik Agent Cloud, SentinelOne Prompt Security, and Zscaler AI Guard, with CrowdStrike coming soon. Security and application teams can protect prompts, model responses, and tool interactions without building a separate enforcement integration into every agent.
+
+Customers bring their existing provider license and credentials, add the provider in AgentCore, and choose individual detectors or an existing provider profile. The provider returns a detection result, and AgentCore policy applies the customer's policy to make the final decision. Enforcement happens outside the agent's code, so teams don't rebuild controls for every application and agents can't bypass them. Customers can combine partner results with Amazon Bedrock Guardrails and other AgentCore policy controls. Evaluation results, provider latency, errors and final decisions are available through AgentCore observability and Amazon CloudWatch.
+
+Third-party guardrails are available in all AWS Regions where AgentCore policy is supported, except for AWS Cloud. To learn more and get started, visit the AgentCore policy documentation.
+
+関連リンク:
+- [AWS Regions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html)
+
+## 09. Amazon Bedrock AgentCore runtime now supports Strands Box
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 08:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/
+
+Today, Amazon Bedrock AgentCore runtime announces support for Strands Box, the open source sandbox that confines AI agents and governs their actions with policies written in Dogwood, an open source policy language for agents. Until now, running Strands Box in the cloud meant packaging it yourself and setting up the AWS resources by hand. With the AgentCore CLI, you can create an agent project that runs in a Box from the start, test it locally under the same policy it will use in production, and deploy it to AgentCore runtime in a few commands.
+
+Agents get layered isolation. Each session runs in its own microVM, and inside it Strands Box checks every file path, command, HTTP request and MCP tool call against your policy, taking into account what the agent has already done. Allowed requests leave through AgentCore gateway, which adds tool credentials from AgentCore identity, so the agent never holds them. For production agents, you can also place the runtime in a VPC with no internet route. Box records every allow and deny decision in Amazon CloudWatch Logs.
+
+Strands Box on AgentCore runtime is available in the AWS Regions listed in Supported AWS Regions. To learn more, see the AgentCore Runtime documentation and the Strands Box quickstart. For pricing, visit AgentCore pricing.
+
+関連リンク:
+- [Supported AWS Regions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html)
+- [AgentCore Runtime documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html)
+- [AgentCore pricing.](https://aws.amazon.com/bedrock/agentcore/pricing/)
+
+## 10. AWS Context is now generally available
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -38,7 +187,7 @@ AWS Context is generally available in the US East (N. Virginia), US West (Oregon
 関連リンク:
 - [https://aws.amazon.com/data/context](https://aws.amazon.com/data/context)
 
-## 03. AWS Greenlight (Preview)
+## 11. AWS Greenlight (Preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -56,7 +205,40 @@ To learn more, see the Greenlight product page. To get started, see the Greenlig
 - [Greenlight product page](https://aws.amazon.com/greenlight)
 - [Greenlight Getting Started Guide](https://docs.aws.amazon.com/greenlight/latest/userguide/what-is-greenlight.html)
 
-## 04. Amazon EC2 C9gn instances powered by AWS Graviton5 now in preview
+## 12. AWS Quick Now Consumes Agent Context from AWS Context
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 00:07（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-in-aws-quick/
+
+AWS Quick can now consume agent context from AWS Context, enhancing agentic interactions in Quick with all of your enterprise knowledge. Most organizations use their own terms, phrases, and acronyms that are scattered across internal resources and not known to foundation AI models. AWS Context is a service that builds a live, governed context layer from your enterprise data estate for every agent to understand the business and make trusted decisions. Now, AWS Quick can consume this context layer bringing that understanding to the agents you already use in Quick.
+
+Quick admins just need the resource ARN for the agent context they wish to use from AWS Context. Add this ARN by navigating to AWS Resources in account management, and choose Add Agent Context under AWS Context. All agentic interactions in Quick will then benefit from the context layer that graph provides. Each user can choose to turn off AWS Context for their own interactions at any time.
+
+This capability is now available in the following AWS Regions: US East (N. Virginia), US West (Oregon), and Europe (Ireland).
+
+To get started using AWS Context with AWS Quick, visit the Quick user guide.
+
+関連リンク:
+- [Quick user guide](https://docs.aws.amazon.com/quick/latest/userguide/connect-agent-context.html)
+
+## 13. AWS announces AI cost governance in AWS Billing and Cost Management
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 00:54（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/ai-cost-governance/
+
+AWS Billing and Cost Management now includes AI cost governance, a free capability that shows your AI spend across Amazon Bedrock, AWS Quick, and Kiro and gives you tools to alert when spend reaches a threshold you set. AI workloads grow faster and less predictably than traditional cloud workloads, and a single request can fan out into many model invocations. With AI cost governance, you can see that spend within minutes and set budgets that alert you or stop new spend before it exceeds your limits.
+
+In the new AI Cost Dashboard, you can track spend by account, Region, service, model and IAM principal within minutes of usage, alongside with IAM Identity Center user and group level tracking. You can set daily, weekly, or monthly AI budgets for your entire organization, for selected linked accounts or at user and group level (preview), with alerts at the thresholds you choose. At launch, blocking new spend is only available for Bedrock at the account level.
+
+The AI cost dashboard and AI budgets are available at no additional cost in all commercial AWS Regions, except the AWS GovCloud (US) Regions and the China Regions. To learn more, see the AWS Cost Management user guide and the AWS cost management page.
+
+関連リンク:
+- [AWS Cost Management user guide](https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-costmanagement.html)
+- [AWS cost management page.](https://aws.amazon.com/aws-cost-management/ai-cost-governance/)
+
+## 14. Amazon EC2 C9gn instances powered by AWS Graviton5 now in preview
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -73,7 +255,7 @@ To learn more about Amazon EC2 C9gn instances, visit the C9g page.
 関連リンク:
 - [C9g page](https://aws.amazon.com/ec2/instance-types/c9g/)
 
-## 05. ​​​​Amazon EC2 M6 and Amazon EC2 M5 Pro Mac instances now in preview​​​
+## 15. ​​​​Amazon EC2 M6 and Amazon EC2 M5 Pro Mac instances now in preview​​​
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -88,7 +270,7 @@ To learn more about Amazon EC2 C9gn instances, visit the C9g page.
 関連リンク:
 - [Amazon EC2 Mac page](https://aws.amazon.com/ec2/instance-types/mac/)
 
-## 06. Introducing High-Frequency Graviton5-based Amazon EC2 X9gdz instances
+## 16. Introducing High-Frequency Graviton5-based Amazon EC2 X9gdz instances
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:08（PT）
@@ -105,7 +287,98 @@ X9gdz instances are now available in preview in the AWS US West (Oregon) region.
 - [Amazon EC2 X9g instance page](https://aws.amazon.com/ec2/instance-types/x9g)
 - [sign up for the preview](https://pages.awscloud.com/AmazonEC2x9gdz-Preview.html)
 
-## 07. ​Introducing AWS Continuum for threats (Gated Preview)
+## 17. Introducing storage-optimized Amazon EC2 I9g and I9ge instances
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 00:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/
+
+Announcing the general availability of Amazon EC2 I9g and I9ge, the next generation of storage optimized instances powered by AWS Graviton5 processors and 3rd generation AWS Nitro SSDs. Both I9g and I9ge instances offer up to 25% better compute performance over prior generation storage optimized instances.
+
+I9g instances deliver up to 45TB of NVMe storage, the highest compute and storage performance per TB among storage optimized instances (up to 100% higher real-time storage performance over prior generation), and the best real-time storage price-performance among major cloud providers. They are purpose-built for workloads where every microsecond of I/O latency matters such as transactional databases, high-speed caches, and real-time analytics. I9ge instances deliver up to 120TB of NVMe storage (up to 20% higher real-time storage performance over prior generation) with the largest capacity, and highest network bandwidth among storage optimized instances. They are designed for throughput-intensive workloads such as data warehousing, distributed filesystems, and large-scale data ingestion.
+
+Both I9g and I9ge instances offer up to 300Gbps network bandwidth—the highest for any storage optimized instance in AWS—accelerating data movement to GPU instances for AI/ML training and large-scale data transfers. Both instances are built on 6th generation AWS Nitro Cards, which offload virtualization, storage, and networking functions to dedicated hardware and software to enhance performance and security. I9g and I9ge are the first storage optimized instances to offer the Nitro Isolation Engine (NIE), providing customers with transparency and assurance that their data is secure and confidential.
+
+I9g and I9ge instances are available in US East (N. Virginia) and US West (Oregon) via Savings Plans, Reserved Instances, On-Demand, and Spot instances. To get started, visit the Amazon EC2 I9g instance page.
+
+関連リンク:
+- [Amazon EC2 I9g instance page](https://aws.amazon.com/ec2/instance-types/i9g)
+
+## 18. Introducing memory-optimized Amazon EC2 X9g and X9gd instances
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 00:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/
+
+AWS is announcing the general availability of new memory-optimized Amazon EC2 X9g and X9gd instances. X9g and X9gd instances are powered by AWS Graviton5 processors that deliver up to 25% better compute performance than prior generation Graviton4-based X8g instances. They are ideal for memory-intensive workloads including real-time data analytics, in-memory databases, vector databases, high-performance relational databases, and electronic design automation (EDA) workloads.
+
+X9g and X9gd instances offer a 1:16 vCPU to memory ratio with up to 3TiB of memory, a 5x larger L3 cache, and DDR5 8800 MT/s memory, the fastest memory available in the cloud, compared to prior generation X8g instances. X9gd instances include local NVMe SSD storage with up to 11.4TB of capacity for workloads requiring low-latency storage access. Both instance types deliver up to 2x more network and up to 1.8x more Amazon EBS bandwidth over X8g. These instances are built on the sixth-generation AWS Nitro System and feature the Nitro Isolation Engine, harnessing formal verification to provide mathematical assurance that customer workloads are isolated from each other and AWS operators, pioneering a new standard for mathematically proven cloud security.
+
+X9g and X9gd instances are available in eight virtual sizes from 1 vCPU to 192 vCPUs and one bare metal size (metal-48xl) in the AWS US East (N. Virginia) and US West (Oregon) regions. Customers can purchase these instances via Savings Plans, On-Demand, and Spot. To get started, visit the Amazon EC2 X9g instance page.
+
+関連リンク:
+- [AWS Nitro System](https://aws.amazon.com/ec2/nitro/)
+- [Amazon EC2 X9g instance page](https://aws.amazon.com/ec2/instance-types/x9g)
+
+## 19. Amazon EKS announces support for agent and workload identity (Preview)
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 00:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/eks-supports-iam-for-agents-preview/
+
+Today, Amazon Elastic Kubernetes Service (Amazon EKS) announces support for agent and workload identity from AWS Identity and Access Management (IAM), in preview. An IAM role controls what a pod can access in AWS. Now Amazon EKS Pod Identity also gives each agent or workload its own verifiable identity. That identity stays with the workload regardless of which role it uses. So you can grant access to a specific workload and audit its activity against a single identity, both inside and outside AWS.
+
+With agent and workload identity, you define identities in the context of your own business, using names you choose. Identities are compliant with the Secure Production Identity Framework for Everyone (SPIFFE) standard. AWS issues each identity only after Amazon EKS verifies the pod that requests it. Workloads receive short-lived credentials, including JSON Web Tokens (JWTs) and X.509 certificates, that renew automatically. Workloads use them for identity-based access control in AWS, mutual authentication with other workloads, and authentication to your APIs and third-party services without stored secrets.
+
+To get started, set up agent and workload identity in IAM, then enable it in Amazon EKS Pod Identity through the Amazon EKS console, AWS CLI, Amazon EKS API, or AWS CloudFormation.
+
+Agent and workload identity on Amazon EKS is available at no additional charge in all commercial AWS Regions except Middle East (Bahrain) and Middle East (UAE). To learn more, see the Amazon EKS User Guide and the IAM for agents documentation.
+
+関連リンク:
+- [Amazon Elastic Kubernetes Service (Amazon EKS)](https://aws.amazon.com/eks/)
+- [AWS Identity and Access Management (IAM)](https://aws.amazon.com/iam/)
+- [Amazon EKS User Guide](https://docs.aws.amazon.com/eks/latest/userguide/pod-identity-workload-identity.html)
+- [IAM for agents](https://docs.aws.amazon.com/IAM/latest/UserGuide/iam-for-agents.html)
+
+## 20. Amazon CloudWatch Omni now includes agent experiments, agent cost, and SLOs
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 00:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/
+
+Amazon CloudWatch Omni now includes agent experiments, agent cost visibility (in preview), Service Level Objectives (SLOs). With these features, teams can catch agent quality regressions before release, understand agent costs, measure their applications' reliability goals over time, and auto-trigger investigations.
+
+With agent experiments, you test a new agent version against your datasets, score each test case with your evaluators, and get a pass or fail verdict before release. A rule can also fail the run when a case that passed on the last passing run now fails. Add one command to your CI pipeline to gate agents on Amazon Bedrock AgentCore Runtime or any HTTPS endpoint. Agent cost (in preview) estimates what your agents' model calls and evaluations by agent, model, session, or an attribute you record on each model call, such as a release version. It covers Amazon Bedrock models wherever your agent runs, and can alert you when an agent's estimated cost reaches a threshold.
+
+Service Level Objectives (SLOs) let you define availability and latency goals for your services and operations, and track attainment, error budgets, and burn rates to understand how consistently your applications meet customer experience expectations. You can also configure CloudWatch Omni alerts, including SLO burn-rate and error-budget alerts, to trigger investigations with AWS DevOps Agent or AWS Partner agents such as ResolveAI.
+
+These features are available in all AWS Regions where CloudWatch Omni is available . To learn more, visit CloudWatch Omni and see Experiments , Agent cost , and SLOs in the Amazon CloudWatch User Guide.
+
+関連リンク:
+- [AWS Regions where CloudWatch Omni is available](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-supported-regions.html)
+- [CloudWatch Omni](https://aws.amazon.com/cloudwatch/omni/)
+- [Experiments](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agents-experiments.html)
+- [Agent cost](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agent-cost.html)
+- [SLOs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-monitor-service-reliability-with-slos.html)
+
+## 21. Announcing AWS Assurance, an AI-powered compliance service for continuous monitoring and audit readiness
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 08:11（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/
+
+Today, AWS announces the general availability of AWS Assurance, an AI-powered compliance service that removes the manual toil of evidence collection and helps governance, risk, and compliance (GRC) teams stay audit-ready. AWS Assurance continuously discovers resources across your AWS environment, collects evidence, and maps it to 15+ regulatory frameworks, including SOC 2, PCI DSS, NIST 800-53, and FedRAMP, across 4,000+ controls. You can also bring your own custom frameworks. It natively scans 600+ AWS resources including AI agents built on Amazon Bedrock AgentCore, helping your AI workloads stay compliant as they scale. Every finding is priority-ranked and paired with prescriptive remediation recommendations, including the specific resource, account, and region affected.
+
+AWS Assurance evaluates both technical and non-technical controls, guides teams on required artifacts, and evaluates whether submitted evidence meets requirements. It automatically collects evidence for technical controls. For non-technical controls, you upload supporting documents once and AWS Assurance links them to every relevant control. AWS Assurance provides a Model Context Protocol (MCP) server that connects your AI assistants and agents to your Assurance environment. You can use it to query audit readiness, review assessment results and evidence, and bring Assurance findings into your existing GRC, security, or developer workflows. AWS Assurance natively integrates with AWS Organizations, so you can enable it across your accounts or specific organization units.
+
+AWS Assurance is available today in US East (N. Virginia), US West (Oregon), Asia Pacific (Sydney), Asia Pacific (Tokyo), and Europe (Ireland). To learn more, visit the AWS Assurance product page, documentation, and blog. Start your 60-day free trial today.
+
+関連リンク:
+- [AWS Assurance product page](https://aws.amazon.com/assurance%E2%80%8B)
+- [documentation](https://docs.aws.amazon.com/assurance/)
+- [blog](https://aws.amazon.com/blogs/security/announcing-the-general-availability-of-aws-assurance)
+
+## 22. ​Introducing AWS Continuum for threats (Gated Preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -121,7 +394,7 @@ X9gdz instances are now available in preview in the AWS US West (Oregon) region.
 - [AWS Continuum product page](https://aws.amazon.com/continuum/)
 - [AWS Continuum preview page](https://pages.awscloud.com/continuum-Preview.html)
 
-## 08. AWS Continuum for code vulnerabilities now integrates with OpenAI Daybreak
+## 23. AWS Continuum for code vulnerabilities now integrates with OpenAI Daybreak
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -137,7 +410,7 @@ For the AWS Regions where AWS Continuum is available, see the AWS Region table. 
 - [AWS Region table](https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/)
 - [AWS Continuum product page](https://aws.amazon.com/continuum/)
 
-## 09. Introducing AWS Continuum for agents (Gated Preview)
+## 24. Introducing AWS Continuum for agents (Gated Preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:19（PT）
@@ -153,7 +426,61 @@ Continuum for agents is available in gated preview in the US East (N. Virginia),
 - [AWS Continuum product page.](https://aws.amazon.com/continuum/)
 - [AWS Continuum preview page.](https://pages.awscloud.com/continuum-Preview.html)
 
-## 10. AWS Identity and Access Management (IAM) announces support for agent and workload identity (preview)
+## 25. Introducing AWS Continuum web app (Gated Preview)
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 00:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-web-app-gated-preview/
+
+Today, AWS announces the gated preview of the AWS Continuum web app, a unified agentic experience that brings your security findings and Continuum actions together. It gives security teams one interface to engage with Continuum, investigate security findings, and respond to security issues across their Continuum capabilities. Security teams can understand and act on risk in one place, without switching between tools.
+
+With the Continuum web app, you can ask security questions in natural language, review findings in the context of your environment, and explore recommended fixes. It combines findings from Continuum for code vulnerabilities, penetration testing, software supply chain, agents, and threats, along with findings from AWS Security Hub. Each finding comes with the evidence behind it, so your team understands why a risk matters and can act on it within the guardrails you define.
+
+You can access the Continuum web app through a dedicated URL and sign in with your single sign-on credentials. It is available in gated preview in the US East (N. Virginia), US West (Oregon), Europe (Frankfurt), and Europe (Ireland) AWS Regions. To learn more, visit the AWS Continuum product page. To request access, visit the AWS Continuum preview page.
+
+関連リンク:
+- [AWS Continuum product page](https://aws.amazon.com/continuum/)
+- [AWS Continuum preview page](https://pages.awscloud.com/continuum-Preview.html)
+
+## 26. AWS Continuum for penetration testing: continuous penetration testing and threat modeling now generally available
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 00:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/
+
+AWS Continuum for penetration testing, formerly AWS Security Agent, now offers continuous penetration testing and threat modeling as generally available. Both capabilities were previously in preview. A new console experience for Continuum for penetration testing is now available in the AWS Continuum console alongside other capabilities like Continuum for code vulnerabilities. Teams can identify and address vulnerabilities earlier in the development lifecycle through automated security testing in CI/CD pipelines and proactive threat modeling from design documents or source code.
+
+The continuous penetration testing capability runs automated tests at deploy time from your CI/CD pipeline and surfaces findings with remediation guidance directly in pipeline output, helping teams catch security issues before they reach production. The threat modeling capability analyzes design documents or application source code using the STRIDE framework to identify security risks early in development, enabling proactive security and shift-left practices.
+
+Continuous penetration testing and threat modeling are available in 15 AWS Regions where Continuum for penetration testing is offered. The new Continuum for penetration testing console experience is available in US East (N. Virginia) and US West (Oregon). Continuous penetration testing and threat modeling follow the same pricing as Continuum for penetration testing. For details, see AWS Continuum pricing.
+
+To learn more, visit the AWS Continuum product page and see the penetration testing documentation.
+
+関連リンク:
+- [AWS Continuum pricing](https://aws.amazon.com/continuum/pricing/)
+- [AWS Continuum product page](https://aws.amazon.com/continuum/)
+- [penetration testing documentation](https://docs.aws.amazon.com/securityagent/latest/userguide/cicd-pentest.html)
+
+## 27. Introducing AWS Continuum for software supply chain (Preview)
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 08:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/
+
+Today, AWS announces the preview of AWS Continuum for software supply chain, a capability of AWS Continuum that helps protect developers and AI agents from supply chain attacks, so teams can build on open source with confidence. Its blocking capability is now available in public preview and checks open-source packages and MCP servers before they are installed, blocking those identified as malicious. As developers and AI coding agents adopt open source quickly, vetting each package by hand is hard to scale.
+
+Continuum for software supply chain uses a behavioral detection engine that keeps the block list up to date, so your team no longer needs to vet each package by hand. Amazon Inspector has contributed more than 195,000 malicious package reports to the Open Source Security Foundation (OpenSSF) Malicious Packages database, more than 80% of all reports in the database*. You can connect Continuum for software supply chain to the developer workstations, build pipelines, and AI coding agents your teams already use.
+
+AWS Continuum for supply chain also provides secure-by-design container runtime images, available starting today in gated preview. These container images for Python, Node.js, Java, and Go are built on Amazon Linux 2027, include only what is required to run, and are patched for critical and high security issues, giving attackers fewer known vulnerabilities to exploit when you adopt them.
+
+You can enable Continuum for software supply chain from the AWS Management Console. Blocking is available in public preview in the US East (N. Virginia), US West (Oregon), and Europe (Frankfurt) AWS Regions and is priced per package evaluation. Runtime container images are available in gated preview. To learn more, visit the AWS Continuum product page and pricing page. To request access to runtime container images, visit the AWS Continuum preview page. Footnote: *As of November 13, 2026. Counts active records in the OpenSSF Malicious Packages database on which Amazon Inspector is credited as a finder, including records co-credited with other finders. Withdrawn records are excluded.
+
+関連リンク:
+- [AWS Continuum product page](https://aws.amazon.com/continuum/)
+- [pricing page](https://aws.amazon.com/continuum/pricing/)
+- [AWS Continuum preview page](https://pages.awscloud.com/continuum-Preview.html)
+
+## 28. AWS Identity and Access Management (IAM) announces support for agent and workload identity (preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -176,7 +503,7 @@ Visit the IAM for agents page and the IAM User Guide to learn more.
 - [IAM for agents](https://aws.amazon.com/iam/agents/)
 - [IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/iam-for-agents.html)
 
-## 11. Service-affiliated operating mode is now generally available for AWS Private CA
+## 29. Service-affiliated operating mode is now generally available for AWS Private CA
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 07:00（PT）

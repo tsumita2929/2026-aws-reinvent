@@ -1,31 +1,34 @@
 {
-  "service": "AWS Greenlight",
-  "icon": null,
-  "category": "Artificial-Intelligence",
-  "kind": "プレビュー",
-  "pick": true,
-  "title": "AWS Greenlight、自動推論でエージェントの行動を制御",
-  "lead": "エージェントが守るルールを下書き・推定し、承認したルールで**実行前に毎回、決定的にチェック**する新サービス。",
+  "service": "Amazon Redshift",
+  "icon": "redshift",
+  "kind": "新機能",
+  "title": "Redshift Serverless が設定なしで数秒から SQL 実行",
+  "lead": "新しい **express configuration** で、コンピュートもネットワークも設定せず**約 2 秒**でクエリを始められる。",
   "points": [
-    {"head": "何ができる", "text": "規則や手順からルールを下書きし、書かれていないルールはエージェントの trace から推定。ルール同士の抜けや矛盾も見つける。"},
-    {"head": "うれしい点", "text": "ルールはエージェントの外で強制される。例: 返金できる顧客対応エージェントでも、必要なチェックを先に済ませる。"},
-    {"head": "使うには", "text": "Kiro の power、Claude Code と Codex の plugin として提供。ポリシーは AgentCore Gateway と Strands Box に配備する。"}
+    {"head": "何が変わった", "text": "リージョンのエンドポイントから、Glue Data Catalog に登録したデータ（S3 Tables、S3 上の Iceberg・Parquet・CSV・JSON など）にクエリ。"},
+    {"head": "うれしい点", "text": "支払いはクエリの実行中だけで、アイドル中は無料。エンジンと SQL 方言は Redshift Serverless と同じ。"},
+    {"head": "使うには", "text": "Query Editor v2 でコンピュートに **Redshift Serverless (SQL)** を選び、クエリを実行する。"}
   ],
-  "visual": {"type": "architecture", "grid": [4, 1],
-    "nodes": [
-      {"id": "src", "box": true, "label": "規則・手順・\nエージェントの trace", "col": 1, "row": 1},
-      {"id": "gl", "box": true, "label": "Greenlight\n（自動推論）", "col": 2, "row": 1, "badge": "NEW"},
-      {"id": "gw", "icon": "agentcore", "label": "AgentCore Gateway・\nStrands Box", "col": 3, "row": 1},
-      {"id": "act", "box": true, "label": "エージェントの\n各アクション", "col": 4, "row": 1}
-    ],
-    "edges": [
-      {"from": "src", "to": "gl"},
-      {"from": "gl", "to": "gw", "label": "ポリシー"},
-      {"from": "gw", "to": "act", "accent": true}
-    ],
-    "caption": "承認したルールで、各アクションを実行前にエージェントの外から検査する"},
+  "visual": [
+    {"type": "metrics", "items": [
+      {"value": "約2秒", "label": "SQL を実行し始めるまで", "note": "コンピュート・ネットワークの設定不要"},
+      {"value": "0", "label": "アイドル中の料金", "note": "支払いはクエリ実行中だけ"}
+    ]},
+    {"type": "architecture", "grid": [4, 1],
+     "nodes": [
+       {"id": "user", "icon": "users", "label": "Data API・Query\nEditor v2 など", "col": 1, "row": 1},
+       {"id": "ep", "box": true, "label": "サービス管理の\nエンドポイント", "col": 2, "row": 1, "badge": "NEW"},
+       {"id": "glue", "icon": "glue", "label": "AWS Glue\nData Catalog", "col": 3, "row": 1},
+       {"id": "data", "box": true, "label": "RMS・S3 Tables・\nS3 上のデータ", "col": 4, "row": 1}
+     ],
+     "edges": [
+       {"from": "user", "to": "ep", "label": "SQL"},
+       {"from": "ep", "to": "glue", "accent": true},
+       {"from": "glue", "to": "data", "dir": "none"}
+     ]}
+  ],
   "facts": [
-    {"label": "提供状況", "value": "プレビュー"},
-    {"label": "リージョン", "value": "米国 3・欧州 3・シドニーの 7 リージョン"}
+    {"label": "料金", "value": "Redshift Serverless と同じ"},
+    {"label": "リージョン", "value": "Redshift Serverless の全商用リージョン"}
   ]
 }

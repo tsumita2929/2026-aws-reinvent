@@ -1,28 +1,32 @@
 {
-  "service": "AWS Continuum",
-  "icon": null,
-  "category": "Security-Identity",
-  "kind": "機能強化",
-  "title": "Continuum の脆弱性対応が OpenAI Daybreak と連携",
-  "lead": "Daybreak の検出結果を **AWS 環境の実態**で検証・優先度付け。開発者は **Codex** から離れずに直せる。",
+  "service": "Amazon Bedrock AgentCore",
+  "icon": "agentcore",
+  "kind": "一般提供",
+  "title": "AgentCore policy が他社のガードレールに対応",
+  "lead": "すでに使っているセキュリティ製品の検出結果をもとに、エージェントの操作を AgentCore が**許可・拒否**する。",
   "points": [
-    {"head": "何が変わった", "text": "Continuum for code vulnerabilities が、ネットワーク経路やアクセスポリシーをもとに、実際に露出しているかを確かめる。"},
-    {"head": "うれしい点", "text": "同じ脆弱性でもデプロイ先によって影響が違う。業務への影響で優先度が付くので、今直すべきものに集中できる。"},
-    {"head": "修正まで", "text": "Continuum が提案したパッチを Codex がコードに合わせ、ビルドと既存テストでマージ前に確かめる。"}
+    {"head": "何が変わった", "text": "プロンプト・モデルの応答・ツールの呼び出しを他社のガードレールで検査し、AgentCore policy が最終判断を下す。"},
+    {"head": "うれしい点", "text": "判断はエージェントのコードの外で行われ、エージェントは回避できない。Amazon Bedrock Guardrails とも組み合わせられる。"},
+    {"head": "使うには", "text": "既存のライセンスと認証情報でプロバイダーを追加し、個別の検出器か既存のプロファイルを選ぶ。"}
   ],
-  "visual": {"type": "architecture", "grid": [5, 2],
-    "nodes": [
-      {"id": "db", "box": true, "label": "OpenAI\nDaybreak", "col": 1, "row": 1},
-      {"id": "cn", "box": true, "label": "AWS\nContinuum", "col": 3, "row": 1, "highlight": true},
-      {"id": "env", "box": true, "label": "AWS 環境\n（経路・権限）", "col": 3, "row": 2, "dim": true},
-      {"id": "cx", "box": true, "label": "Codex\n（修正・テスト）", "col": 5, "row": 1}
-    ],
-    "edges": [
-      {"from": "db", "to": "cn", "label": "検出結果"},
-      {"from": "env", "to": "cn", "label": "根拠"},
-      {"from": "cn", "to": "cx", "accent": true, "label": "優先度"}
-    ]},
+  "visual":
+    {"type": "architecture", "grid": [4, 3],
+     "nodes": [
+       {"id": "agent", "icon": "generic-application", "label": "AI エージェント", "col": 1, "row": 1},
+       {"id": "pol", "icon": "agentcore", "label": "AgentCore\npolicy", "col": 2.5, "row": 1},
+       {"id": "tool", "box": true, "label": "ツール・\nモデル", "col": 4, "row": 1},
+       {"id": "prov", "box": true, "label": "他社の\nガードレール", "col": 2.5, "row": 2.7, "highlight": true}
+     ],
+     "edges": [
+       {"from": "agent", "to": "pol"},
+       {"from": "pol", "to": "tool", "label": "許可時"},
+       {"from": "pol", "to": "prov", "dir": "both", "accent": true, "label": "検出結果", "dx": 50}
+     ],
+     "caption": "対応: Check Point Lakera Guard、Netskope AI Guardrails、Rubrik Agent Cloud、SentinelOne Prompt Security、Zscaler AI Guard（CrowdStrike は近日対応）"},
   "facts": [
-    {"label": "リージョン", "value": "AWS Continuum の提供リージョン（リージョン表を参照）"}
-  ]
+    {"label": "提供状況", "value": "一般提供"},
+    {"label": "リージョン", "value": "AgentCore policy の対応リージョン"},
+    {"label": "可視化", "value": "AgentCore observability・CloudWatch"}
+  ],
+  "note": "原文の地域条件は 'except for AWS Cloud' と書かれており意味が不明確なため、除外条件はスライドに書いていない。"
 }

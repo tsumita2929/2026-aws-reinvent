@@ -1,0 +1,33 @@
+{
+  "service": "AWS Continuum",
+  "icon": null,
+  "category": "Security-Identity",
+  "kind": "プレビュー",
+  "title": "Continuum がソフトウェアサプライチェーン攻撃を防御",
+  "lead": "OSS パッケージと MCP サーバーを**インストール前に検査**し、悪意あるものをブロック。開発者と AI コーディングエージェントを守る。",
+  "points": [
+    {"head": "何が変わった", "text": "振る舞い検知エンジンがブロックリストを最新に保つ。パッケージを 1 つずつ手作業で審査する必要がなくなる。"},
+    {"head": "つなぐ先", "text": "チームが使っている開発端末、ビルドパイプライン、AI コーディングエージェントに接続できる。"},
+    {"head": "コンテナ", "text": "Python・Node.js・Java・Go 用の secure-by-design ランタイムイメージ（Amazon Linux 2027 ベース）は gated preview。"}
+  ],
+  "visual": [
+    {"type": "metrics", "items": [
+      {"value": "195,000件超", "label": "悪意あるパッケージの報告", "note": "Amazon Inspector から OpenSSF へ"},
+      {"value": "80%超", "label": "OpenSSF DB の全報告に占める割合", "note": "2026/11/13 時点"}]},
+    {"type": "architecture", "grid": [5, 1],
+      "nodes": [
+        {"id": "pkg", "box": true, "label": "OSS パッケージ・\nMCP サーバー", "col": 1, "row": 1},
+        {"id": "cn", "box": true, "label": "Continuum\n（ブロック）", "col": 3, "row": 1, "highlight": true},
+        {"id": "dev", "box": true, "label": "開発端末・ビルド・\nAI エージェント", "col": 5, "row": 1}
+      ],
+      "edges": [
+        {"from": "pkg", "to": "cn", "label": "導入前"},
+        {"from": "cn", "to": "dev", "accent": true, "label": "許可"}
+      ]}
+  ],
+  "facts": [
+    {"label": "リージョン", "value": "バージニア北部・オレゴン・フランクフルト"},
+    {"label": "料金", "value": "パッケージ評価ごと"}
+  ],
+  "note": "ブロック機能はパブリックプレビュー（3 リージョン）、コンテナイメージは gated preview"
+}

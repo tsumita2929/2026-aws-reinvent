@@ -1,0 +1,27 @@
+{
+  "service": "AWS Assurance",
+  "icon": null,
+  "category": "Security-Identity",
+  "kind": "新サービス",
+  "pick": true,
+  "title": "AWS Assurance でコンプライアンスの証跡収集を自動化",
+  "lead": "AI でリソースを継続的に検出し、証跡を集めて規制フレームワークに対応付け。GRC チームが**常に監査に備えられる**。",
+  "points": [
+    {"head": "何をする", "text": "SOC 2・PCI DSS・NIST 800-53・FedRAMP などに対応。AgentCore で作った AI エージェントも含めて 600 種以上のリソースを走査する。"},
+    {"head": "うれしい点", "text": "指摘は優先度付きで、対象のリソース・アカウント・リージョンを示す修正案が付く。非技術的な統制の書類は一度の登録で関連統制に紐づく。"},
+    {"head": "連携", "text": "MCP サーバーで AI アシスタントから監査準備の状況を照会できる。AWS Organizations と統合し、アカウントや OU 単位で有効化。"}
+  ],
+  "visual": [
+    {"type": "metrics", "items": [
+      {"value": "15以上", "label": "規制フレームワーク", "note": "独自のフレームワークも追加可"},
+      {"value": "4,000以上", "label": "コントロール"},
+      {"value": "600以上", "label": "対応する AWS リソース"}]},
+    {"type": "regions",
+      "new": ["us-east-1", "us-west-2", "ap-southeast-2", "ap-northeast-1", "eu-west-1"],
+      "complete": true}
+  ],
+  "facts": [
+    {"label": "提供状況", "value": "一般提供"},
+    {"label": "試用", "value": "60 日間の無料トライアル"}
+  ]
+}

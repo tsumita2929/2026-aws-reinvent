@@ -1,24 +1,30 @@
 {
-  "service": "Amazon EC2",
-  "icon": "ec2",
+  "service": "Amazon Bedrock",
+  "icon": "bedrock",
   "kind": "プレビュー",
-  "title": "EC2 M6 Mac と M5 Pro Mac インスタンスがプレビュー",
-  "lead": "Apple **M6** と **M5 Pro** チップを搭載。iOS・macOS アプリのビルド・テスト・CI/CD や AI コーディングエージェントに。",
+  "pick": true,
+  "title": "Bedrock Gateway でモデル利用を一元管理",
+  "lead": "モデルへのアクセス・**利用額の上限**・監視をゲートウェイに集約。smart routing は依頼ごとに合うモデルへ振り分ける。",
   "points": [
-    {"head": "M6 Mac", "text": "12 コア CPU・12 コア GPU・統合メモリ 32GB。M4 Mac 比でビルド性能が**最大 34%** 高い。"},
-    {"head": "M5 Pro Mac", "text": "18 コア CPU・20 コア GPU・統合メモリ 64GB。M4 Pro Mac 比でビルド性能が**最大 22%** 高い。"},
-    {"head": "使うには", "text": "プレビューは米国東部（オハイオ）。Amazon EC2 Mac のページから申し込む。"}
+    {"head": "何が変わった", "text": "Okta や Microsoft Entra ID、IAM とつなぎ、利用者・グループごとに使えるモデルと日・週・月の**ドル上限**を決められる。"},
+    {"head": "smart routing", "text": "複雑な処理はフロンティアモデル、簡単な処理は安いモデルへ。常に最上位を使う場合より推論費用が **40〜50% 低い**という初期結果。"},
+    {"head": "注意", "text": "一部の顧客向けのプレビュー（gated）。利用は製品ページから申し込む。"}
   ],
-  "visual": {"type": "table", "head": ["", "M6 Mac", "M5 Pro Mac"],
-    "rows": [
-      ["CPU", "12 コア", "18 コア"],
-      ["GPU", "12 コア", "20 コア"],
-      ["統合メモリ", "32GB", "64GB"],
-      ["ビルド性能", "最大 34% 向上", "最大 22% 向上"],
-      ["比較対象", "M4 Mac", "M4 Pro Mac"]
-    ]},
+  "visual": {"type": "architecture", "grid": [3, 2],
+      "nodes": [
+        {"id": "app", "icon": "users", "label": "アプリ・\nコーディングツール", "col": 1, "row": 1.5},
+        {"id": "gw", "box": true, "label": "Bedrock\nGateway", "col": 2, "row": 1.5, "badge": "NEW"},
+        {"id": "br", "icon": "bedrock", "label": "Amazon Bedrock\nのモデル", "col": 3, "row": 1},
+        {"id": "ext", "box": true, "label": "対応する\n外部プロバイダー", "col": 3, "row": 2}
+      ],
+      "edges": [
+        {"from": "app", "to": "gw", "label": "依頼"},
+        {"from": "gw", "to": "br", "accent": true, "route": "vh"},
+        {"from": "gw", "to": "ext", "route": "vh"}
+      ],
+      "caption": "リクエストは呼び出し元・モデル・費用とともに自分の S3 バケットに記録される"},
   "facts": [
-    {"label": "提供状況", "value": "プレビュー"},
-    {"label": "リージョン", "value": "米国東部（オハイオ）"}
+    {"label": "提供状況", "value": "プレビュー（一部の顧客）"},
+    {"label": "監視", "value": "S3・CloudWatch・OpenTelemetry・CloudTrail"}
   ]
 }

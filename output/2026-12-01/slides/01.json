@@ -1,30 +1,25 @@
 {
-  "service": "Amazon Bedrock",
-  "icon": "bedrock",
+  "service": "Amazon Athena",
+  "icon": "athena",
   "kind": "プレビュー",
-  "pick": true,
-  "title": "Bedrock Gateway でモデル利用を一元管理",
-  "lead": "モデルへのアクセス・**利用額の上限**・監視をゲートウェイに集約。smart routing は依頼ごとに合うモデルへ振り分ける。",
+  "title": "Amazon Athena が DuckDB エンジンで高速・低コストに",
+  "lead": "大きなデータセットで Athena version 3 比**最大 2 倍高速**、コストは**最大 50% 減**。東京リージョンでもプレビュー。",
   "points": [
-    {"head": "何が変わった", "text": "Okta や Microsoft Entra ID、IAM とつなぎ、利用者・グループごとに使えるモデルと日・週・月の**ドル上限**を決められる。"},
-    {"head": "smart routing", "text": "複雑な処理はフロンティアモデル、簡単な処理は安いモデルへ。常に最上位を使う場合より推論費用が **40〜50% 低い**という初期結果。"},
-    {"head": "注意", "text": "一部の顧客向けのプレビュー（gated）。利用は製品ページから申し込む。"}
+    {"head": "何が変わった", "text": "1 つのクエリを多数のノードに分散し、数十 TB のデータにも数秒で応答する。Apache Iceberg v3 テーブルにも対応。"},
+    {"head": "新しい接続", "text": "Apache Arrow のストリーミング API と ADBC ドライバーで、結果を変換なしで受け取れる。DuckDB extension for Athena も公開。"},
+    {"head": "使うには", "text": "Athena コンソールでワークグループを作成するか、既存のワークグループを DuckDB に切り替える。"}
   ],
-  "visual": {"type": "architecture", "grid": [3, 2],
-      "nodes": [
-        {"id": "app", "icon": "users", "label": "アプリ・\nコーディングツール", "col": 1, "row": 1.5},
-        {"id": "gw", "box": true, "label": "Bedrock\nGateway", "col": 2, "row": 1.5, "badge": "NEW"},
-        {"id": "br", "icon": "bedrock", "label": "Amazon Bedrock\nのモデル", "col": 3, "row": 1},
-        {"id": "ext", "box": true, "label": "対応する\n外部プロバイダー", "col": 3, "row": 2}
-      ],
-      "edges": [
-        {"from": "app", "to": "gw", "label": "依頼"},
-        {"from": "gw", "to": "br", "accent": true, "route": "vh"},
-        {"from": "gw", "to": "ext", "route": "vh"}
-      ],
-      "caption": "リクエストは呼び出し元・モデル・費用とともに自分の S3 バケットに記録される"},
+  "visual": [
+    {"type": "metrics", "items": [
+      {"value": "最大2倍", "label": "高速化", "note": "大規模データで Athena version 3 比"},
+      {"value": "最大50%", "label": "コスト削減", "note": "大規模データで Athena version 3 比"}
+    ]},
+    {"type": "regions",
+     "new": ["us-east-1", "us-east-2", "us-west-2", "eu-west-1", "ap-northeast-1"],
+     "complete": true}
+  ],
   "facts": [
-    {"label": "提供状況", "value": "プレビュー（一部の顧客）"},
-    {"label": "監視", "value": "S3・CloudWatch・OpenTelemetry・CloudTrail"}
+    {"label": "提供状況", "value": "プレビュー"},
+    {"label": "接続", "value": "コンソール・CLI・SDK・JDBC・ODBC・ADBC"}
   ]
 }

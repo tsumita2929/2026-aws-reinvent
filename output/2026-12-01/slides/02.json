@@ -1,31 +1,32 @@
 {
-  "service": "AWS Context",
-  "icon": null,
-  "category": "Artificial-Intelligence",
-  "kind": "新サービス",
-  "pick": true,
-  "title": "AWS Context が一般提供、エージェントに業務の文脈を",
-  "lead": "社内のデータと知識から**コンテキストグラフ**を作り、どのエージェントからも **MCP ツール**で参照できる。",
+  "service": "Amazon Redshift",
+  "icon": "redshift",
+  "kind": "新機能",
+  "title": "DuckDB から Redshift の SQL を直接実行できるように",
+  "lead": "オープンソースの **Redshift extension for DuckDB** が登場。結果は DuckDB の relation で返り、ローカルのファイルと**同じ文で結合**できる。",
   "points": [
-    {"head": "何ができる", "text": "用語の意味・数字の計算方法・適用されるルールをグラフにまとめ、エージェントが検索・複数ソースからの取得・直接のクエリに使う。"},
-    {"head": "うれしい点", "text": "エージェントは利用者が見てよい情報だけを使い、回答には出典のデータと文書が示される。監査で最初から追い直せる。"},
-    {"head": "注意", "text": "オントロジー、フィードバックからの学習、SageMaker AI・Databricks・Snowflake などとの接続はプレビュー。"}
+    {"head": "何が変わった", "text": "ローカルの DuckDB セッションから Redshift の SQL を実行できる。provisioned クラスターと Redshift Serverless の両方に対応。"},
+    {"head": "うれしい点", "text": "1 台に収まらないクエリをデータを動かさずに Redshift へ。S3 へ書き出して DuckDB で読んでいたテーブルも、最新のまま直接引ける。"},
+    {"head": "使うには", "text": "DuckDB に aws.amazon.com の拡張リポジトリを登録し、`LOAD redshift FROM aws.amazon.com` を実行する。"}
   ],
   "visual": {"type": "architecture", "grid": [4, 2],
     "nodes": [
-      {"id": "aws", "box": true, "label": "S3・Redshift・\nGlue など", "col": 1, "row": 1},
-      {"id": "saas", "box": true, "label": "SharePoint・\nConfluence など", "col": 1, "row": 2},
-      {"id": "ctx", "box": true, "label": "AWS Context\nコンテキストグラフ", "col": 2.5, "row": 1.5, "badge": "GA"},
-      {"id": "ac", "box": true, "label": "AgentCore・Kiro\nなどのエージェント", "col": 4, "row": 1.5}
+      {"id": "user", "icon": "users", "label": "エージェント・\nアプリ・アナリスト", "col": 1, "row": 1},
+      {"id": "duck", "box": true, "label": "DuckDB セッション\n＋ Redshift 拡張", "col": 2, "row": 1, "badge": "NEW"},
+      {"id": "files", "icon": "document", "label": "ローカルの\nParquet・CSV", "col": 2, "row": 2, "dim": true},
+      {"id": "rs", "icon": "redshift", "label": "Amazon Redshift", "col": 3, "row": 1},
+      {"id": "data", "box": true, "label": "RMS・S3 Tables・\nS3 上の Iceberg", "col": 4, "row": 2}
     ],
     "edges": [
-      {"from": "aws", "to": "ctx"},
-      {"from": "saas", "to": "ctx"},
-      {"from": "ac", "to": "ctx", "accent": true, "label": "MCP"}
+      {"from": "user", "to": "duck"},
+      {"from": "duck", "to": "rs", "accent": true, "label": "SQL"},
+      {"from": "files", "to": "duck", "dir": "both", "dashed": true, "label": "結合"},
+      {"from": "rs", "to": "data", "route": "hv"}
     ],
-    "caption": "データは今ある場所のまま接続する"},
+    "caption": "Redshift はデータを今ある場所のままクエリする"},
   "facts": [
-    {"label": "リージョン", "value": "バージニア北部・オレゴン・アイルランド"},
-    {"label": "料金", "value": "対象の AWS データ系サービス分のグラフ作成・保存は追加料金なし"}
+    {"label": "ライセンス", "value": "Apache License 2.0"},
+    {"label": "対象", "value": "DuckDB v2.0.1（macOS・Linux・Windows）"},
+    {"label": "リージョン", "value": "Redshift の全商用リージョン"}
   ]
 }

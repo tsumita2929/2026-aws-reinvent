@@ -1,0 +1,30 @@
+{
+  "service": "AWS Continuum",
+  "icon": null,
+  "category": "Security-Identity",
+  "kind": "プレビュー",
+  "title": "Continuum web app で検出結果を 1 か所で調査",
+  "lead": "Continuum の各機能と Security Hub の検出結果を**ひとつの画面**に集約。自然言語で質問し、修正案まで確かめられる。",
+  "points": [
+    {"head": "何が変わった", "text": "コード脆弱性・侵入テスト・サプライチェーン・エージェント・脅威の検出結果をまとめて扱える。"},
+    {"head": "うれしい点", "text": "ツールを切り替えずにリスクを把握して対応できる。検出結果ごとに**根拠**が付き、定めたガードレールの中で動ける。"},
+    {"head": "注意", "text": "gated preview。専用の URL からシングルサインオンで入る。利用はプレビューのページから申し込む。"}
+  ],
+  "visual": {"type": "architecture", "grid": [3, 2],
+    "nodes": [
+      {"id": "cn", "box": true, "label": "Continuum の\n各機能", "col": 1, "row": 1},
+      {"id": "sh", "icon": "security-hub", "label": "AWS Security Hub", "col": 1, "row": 2},
+      {"id": "web", "box": true, "label": "Continuum\nweb app", "col": 2, "row": 1.5, "badge": "NEW"},
+      {"id": "team", "icon": "users", "label": "セキュリティ\nチーム", "col": 3, "row": 1.5}
+    ],
+    "edges": [
+      {"from": "cn", "to": "web", "label": "検出結果"},
+      {"from": "sh", "to": "web", "label": "検出結果"},
+      {"from": "team", "to": "web", "dir": "both", "accent": true, "label": "質問・対応"}
+    ],
+    "caption": "各機能: code vulnerabilities・penetration testing・software supply chain・agents・threats"},
+  "facts": [
+    {"label": "提供状況", "value": "gated preview"},
+    {"label": "リージョン", "value": "バージニア北部・オレゴン・フランクフルト・アイルランド"}
+  ]
+}

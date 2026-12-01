@@ -1,0 +1,31 @@
+{
+  "service": "Amazon EKS",
+  "icon": "eks",
+  "kind": "プレビュー",
+  "title": "EKS Pod Identity がエージェント・ワークロード ID に対応",
+  "lead": "Pod ごとのワークロードに**検証可能な ID** を付与。どのロールを使っても ID は変わらず、AWS の内外で 1 つの ID で監査できる。",
+  "points": [
+    {"head": "何が変わった", "text": "これまでは IAM ロールで Pod の権限を決めるだけだった。今後はワークロード自身の ID で特定のワークロードに権限を与えられる。"},
+    {"head": "仕組み", "text": "**SPIFFE** 準拠。EKS が Pod を検証してから発行し、JWT・X.509 の短期の認証情報は自動で更新される。"},
+    {"head": "使うには", "text": "IAM で設定してから、EKS Pod Identity で有効にする（コンソール・CLI・API・CloudFormation）。"}
+  ],
+  "visual": {"type": "architecture", "grid": [4, 2],
+    "nodes": [
+      {"id": "pod", "icon": "eks", "label": "Amazon EKS\nの Pod", "col": 1, "row": 1.5},
+      {"id": "pi", "box": true, "label": "EKS Pod\nIdentity", "col": 2, "row": 1.5},
+      {"id": "id", "icon": "iam", "label": "エージェント・\nワークロードの ID", "col": 3, "row": 1.5, "badge": "NEW"},
+      {"id": "aws", "box": true, "label": "AWS の\nアクセス制御", "col": 4, "row": 1},
+      {"id": "ext", "box": true, "label": "他ワークロード・\n自社 API・他社", "col": 4, "row": 2}
+    ],
+    "edges": [
+      {"from": "pod", "to": "pi", "label": "要求"},
+      {"from": "pi", "to": "id", "label": "検証"},
+      {"from": "id", "to": "aws", "route": "hv"},
+      {"from": "id", "to": "ext", "route": "hv", "accent": true}
+    ],
+    "caption": "保存したシークレットなしで、自社 API や他社サービスに認証できる"},
+  "facts": [
+    {"label": "料金", "value": "追加料金なし"},
+    {"label": "リージョン", "value": "バーレーン・UAE を除く全商用リージョン"}
+  ]
+}
