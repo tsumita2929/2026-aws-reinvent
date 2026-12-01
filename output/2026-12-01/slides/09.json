@@ -1,34 +1,32 @@
 {
   "service": "Amazon Bedrock AgentCore",
   "icon": "agentcore",
-  "kind": "新機能",
-  "title": "AgentCore Runtime が Strands Box に対応",
-  "lead": "AI エージェントを閉じ込め、**Dogwood** のポリシーで行動を制御する OSS サンドボックス。手作業だったクラウドでの実行が**数コマンド**に。",
+  "kind": "一般提供",
+  "title": "AgentCore policy が他社のガードレールに対応",
+  "lead": "すでに使っているセキュリティ製品の検出結果をもとに、エージェントの操作を AgentCore が**許可・拒否**する。",
   "points": [
-    {"head": "何が変わった", "text": "AgentCore CLI で最初から Box で動くプロジェクトを作り、本番と同じポリシーでローカルテストしてそのままデプロイできる。"},
-    {"head": "多層の分離", "text": "セッションごとに microVM。その中で Box がファイルパス・コマンド・HTTP・MCP ツール呼び出しを、過去の行動も踏まえて判定する。"},
-    {"head": "認証情報", "text": "許可された通信は AgentCore gateway 経由。ツールの認証情報は AgentCore identity が付けるので、エージェントは持たない。"}
+    {"head": "何が変わった", "text": "プロンプト・モデルの応答・ツールの呼び出しを他社のガードレールで検査し、AgentCore policy が最終判断を下す。"},
+    {"head": "うれしい点", "text": "判断はエージェントのコードの外で行われ、エージェントは回避できない。Amazon Bedrock Guardrails とも組み合わせられる。"},
+    {"head": "使うには", "text": "既存のライセンスと認証情報でプロバイダーを追加し、個別の検出器か既存のプロファイルを選ぶ。"}
   ],
-  "visual": {"type": "architecture", "grid": [4, 2],
-    "groups": [{"kind": "generic-dashed", "label": "セッションごとの microVM", "cells": [1, 1, 2, 1]}],
-    "nodes": [
-      {"id": "ag", "icon": "generic-application", "label": "AI エージェント", "col": 1, "row": 1},
-      {"id": "box", "box": true, "label": "Strands Box\n（Dogwood）", "col": 2, "row": 1, "badge": "NEW"},
-      {"id": "gw", "icon": "agentcore", "label": "AgentCore\ngateway", "col": 3, "row": 1},
-      {"id": "tool", "box": true, "label": "ツール・\nMCP サーバー", "col": 4, "row": 1},
-      {"id": "cw", "icon": "cloudwatch", "label": "Amazon\nCloudWatch Logs", "col": 2, "row": 2},
-      {"id": "id", "icon": "agentcore", "label": "AgentCore\nidentity", "col": 3, "row": 2}
-    ],
-    "edges": [
-      {"from": "ag", "to": "box", "label": "操作"},
-      {"from": "box", "to": "gw", "accent": true, "label": "許可分"},
-      {"from": "gw", "to": "tool"},
-      {"from": "id", "to": "gw", "label": "認証情報"},
-      {"from": "box", "to": "cw", "dashed": true, "label": "判定を記録"}
-    ],
-    "caption": "本番ではインターネット経路の無い VPC に runtime を置くこともできる"},
+  "visual":
+    {"type": "architecture", "grid": [4, 3],
+     "nodes": [
+       {"id": "agent", "icon": "generic-application", "label": "AI エージェント", "col": 1, "row": 1},
+       {"id": "pol", "icon": "agentcore", "label": "AgentCore\npolicy", "col": 2.5, "row": 1},
+       {"id": "tool", "box": true, "label": "ツール・\nモデル", "col": 4, "row": 1},
+       {"id": "prov", "box": true, "label": "他社の\nガードレール", "col": 2.5, "row": 2.7, "highlight": true}
+     ],
+     "edges": [
+       {"from": "agent", "to": "pol"},
+       {"from": "pol", "to": "tool", "label": "許可時"},
+       {"from": "pol", "to": "prov", "dir": "both", "accent": true, "label": "検出結果", "dx": 50}
+     ],
+     "caption": "対応: Check Point Lakera Guard、Netskope AI Guardrails、Rubrik Agent Cloud、SentinelOne Prompt Security、Zscaler AI Guard（CrowdStrike は近日対応）"},
   "facts": [
-    {"label": "リージョン", "value": "AgentCore の対応リージョン"},
-    {"label": "料金", "value": "AgentCore の料金に準拠"}
-  ]
+    {"label": "提供状況", "value": "一般提供"},
+    {"label": "リージョン", "value": "AgentCore policy の対応リージョン"},
+    {"label": "可視化", "value": "AgentCore observability・CloudWatch"}
+  ],
+  "note": "原文の地域条件は 'except for AWS Cloud' と書かれており意味が不明確なため、除外条件はスライドに書いていない。"
 }

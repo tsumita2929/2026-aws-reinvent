@@ -1,28 +1,31 @@
 {
-  "service": "AWS Continuum",
-  "icon": null,
-  "category": "Security-Identity",
-  "kind": "機能強化",
-  "title": "Continuum の脆弱性対応が OpenAI Daybreak と連携",
-  "lead": "Daybreak の検出結果を **AWS 環境の実態**で検証・優先度付け。開発者は **Codex** から離れずに直せる。",
+  "service": "Amazon EKS",
+  "icon": "eks",
+  "kind": "プレビュー",
+  "title": "EKS Pod Identity がエージェント・ワークロード ID に対応",
+  "lead": "Pod ごとのワークロードに**検証可能な ID** を付与。どのロールを使っても ID は変わらず、AWS の内外で 1 つの ID で監査できる。",
   "points": [
-    {"head": "何が変わった", "text": "Continuum for code vulnerabilities が、ネットワーク経路やアクセスポリシーをもとに、実際に露出しているかを確かめる。"},
-    {"head": "うれしい点", "text": "同じ脆弱性でもデプロイ先によって影響が違う。業務への影響で優先度が付くので、今直すべきものに集中できる。"},
-    {"head": "修正まで", "text": "Continuum が提案したパッチを Codex がコードに合わせ、ビルドと既存テストでマージ前に確かめる。"}
+    {"head": "何が変わった", "text": "これまでは IAM ロールで Pod の権限を決めるだけだった。今後はワークロード自身の ID で特定のワークロードに権限を与えられる。"},
+    {"head": "仕組み", "text": "**SPIFFE** 準拠。EKS が Pod を検証してから発行し、JWT・X.509 の短期の認証情報は自動で更新される。"},
+    {"head": "使うには", "text": "IAM で設定してから、EKS Pod Identity で有効にする（コンソール・CLI・API・CloudFormation）。"}
   ],
-  "visual": {"type": "architecture", "grid": [5, 2],
+  "visual": {"type": "architecture", "grid": [4, 2],
     "nodes": [
-      {"id": "db", "box": true, "label": "OpenAI\nDaybreak", "col": 1, "row": 1},
-      {"id": "cn", "box": true, "label": "AWS\nContinuum", "col": 3, "row": 1, "highlight": true},
-      {"id": "env", "box": true, "label": "AWS 環境\n（経路・権限）", "col": 3, "row": 2, "dim": true},
-      {"id": "cx", "box": true, "label": "Codex\n（修正・テスト）", "col": 5, "row": 1}
+      {"id": "pod", "icon": "eks", "label": "Amazon EKS\nの Pod", "col": 1, "row": 1.5},
+      {"id": "pi", "box": true, "label": "EKS Pod\nIdentity", "col": 2, "row": 1.5},
+      {"id": "id", "icon": "iam", "label": "エージェント・\nワークロードの ID", "col": 3, "row": 1.5, "badge": "NEW"},
+      {"id": "aws", "box": true, "label": "AWS の\nアクセス制御", "col": 4, "row": 1},
+      {"id": "ext", "box": true, "label": "他ワークロード・\n自社 API・他社", "col": 4, "row": 2}
     ],
     "edges": [
-      {"from": "db", "to": "cn", "label": "検出結果"},
-      {"from": "env", "to": "cn", "label": "根拠"},
-      {"from": "cn", "to": "cx", "accent": true, "label": "優先度"}
-    ]},
+      {"from": "pod", "to": "pi", "label": "要求"},
+      {"from": "pi", "to": "id", "label": "検証"},
+      {"from": "id", "to": "aws", "route": "hv"},
+      {"from": "id", "to": "ext", "route": "hv", "accent": true}
+    ],
+    "caption": "保存したシークレットなしで、自社 API や他社サービスに認証できる"},
   "facts": [
-    {"label": "リージョン", "value": "AWS Continuum の提供リージョン（リージョン表を参照）"}
+    {"label": "料金", "value": "追加料金なし"},
+    {"label": "リージョン", "value": "バーレーン・UAE を除く全商用リージョン"}
   ]
 }

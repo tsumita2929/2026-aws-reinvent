@@ -1,4 +1,4 @@
-# AWS アップデート 2026-12-01（PT）  29 件
+# AWS アップデート 2026-12-01（PT）  33 件
 
 取得元: 公開 RSS
 
@@ -140,7 +140,25 @@ Daybreak Red: GPT-6 Cyber and Daybreak Blue: GPT-6 Sol & GPT-6 Luna are now avai
 - [OpenAI models documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-openai.html)
 - [Private Safety Processing for OpenAI models](https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html)
 
-## 08. Amazon Bedrock AgentCore now brings third-party guardrails to AgentCore policy
+## 08. Amazon Ergo open weight foundation model is now available on Amazon Bedrock
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 08:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/
+
+Amazon Ergo, an open weight foundation model for software engineering and agentic AI workflows, is now available on Amazon Bedrock. It combines fast task completion and low cost per task with Amazon Bedrock’s enterprise-grade security and data privacy protections.
+
+Developers can use Amazon Ergo to build new features, debug and modernize code, and automate multistep workflows. Fast responses help agents spend less time waiting, while low cost per task helps customers complete more work within their budgets. Access to the weights gives customers the flexibility to customize the model and choose where and how they deploy it. You can fine-tune Amazon Ergo with your data on SageMaker AI, using ready-to-use recipes or your own.
+
+When customers run inference with Amazon Ergo on Amazon Bedrock, they benefit from the service’s built-in security and data privacy protections, including zero data retention and zero operator access, subject to automated abuse detection. Prompts and outputs are not used to train models, and AWS personnel cannot access customer data. AWS offers intellectual property (IP) indemnity coverage for outputs of generally available Amazon models, including Ergo, on Amazon Bedrock.
+
+Amazon Ergo is available through US and Global cross-Region inference. US cross-Region inference routes requests only among US East (N. Virginia), US West (Oregon), US West (N. California), and US East (Ohio), keeping data in the US. Global cross-Region inference can route requests to any Region where the model is enabled, including Regions in the EU and Asia Pacific. Amazon Ergo is not available in China. Learn more at the Amazon Ergo product page and the user guide.
+
+関連リンク:
+- [Amazon Ergo product page](https://aws.amazon.com/ergo)
+- [user guide](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html)
+
+## 09. Amazon Bedrock AgentCore now brings third-party guardrails to AgentCore policy
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 08:00（PT）
@@ -155,7 +173,7 @@ Third-party guardrails are available in all AWS Regions where AgentCore policy i
 関連リンク:
 - [AWS Regions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html)
 
-## 09. Amazon Bedrock AgentCore runtime now supports Strands Box
+## 10. Amazon Bedrock AgentCore runtime now supports Strands Box
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 08:00（PT）
@@ -172,7 +190,42 @@ Strands Box on AgentCore runtime is available in the AWS Regions listed in Suppo
 - [AgentCore Runtime documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html)
 - [AgentCore pricing.](https://aws.amazon.com/bedrock/agentcore/pricing/)
 
-## 10. AWS Context is now generally available
+## 11. Amazon Bedrock AgentCore adds cost visibility for every agent and fleet, plus lower-cost evaluations
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 08:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/
+
+Today at AWS re:Invent, AWS announced new cost visibility capabilities for Amazon Bedrock AgentCore, helping organizations monitor, allocate, and optimize AI agent spending at scale. Unlike traditional applications, AI agents dynamically select models, invoke tools, and execute multi-step workflows, making costs difficult to predict. AgentCore now provides near-real-time cost estimates across agents, sessions, and AWS accounts, helping teams manage spending as they scale from pilot to production.
+
+AWS Agent Registry gives teams a single view of agent cost and usage across AWS accounts, available in preview for agents on AgentCore Runtime. AgentCore Observability cost visibility (also in preview) shows estimated costs by session, trace, and span, with a breakdown by model inference, compute, memory, gateway, and tools. Builders can also set Amazon CloudWatch alarms for cost thresholds and proactive monitoring.
+
+Cost visibility in AgentCore Observability is available in US West (Oregon), US East (N. Virginia), and US East (Ohio). Alongside cost visibility, AgentCore Evaluations is also reducing prices for Built-in evaluators by 10x, and custom evaluators by 3x, so teams can evaluate every session without trade-off. Fleet-level cost visibility in AWS Agent Registry is available in preview in the following regions US West (Oregon), US East (N. Virginia), and US East (Ohio).
+
+To learn more, see the AWS Agent Registry documentation and AgentCore documentation. To learn about pricing, visit AgentCore pricing..
+
+関連リンク:
+- [AWS Agent Registry documentation](https://docs.aws.amazon.com/agent-registry/)
+- [AgentCore documentation](https://docs.aws.amazon.com/bedrock-agentcore/)
+- [AgentCore pricing](https://aws.amazon.com/bedrock/agentcore/pricing/)
+
+## 12. Amazon Bedrock AgentCore harness now supports Amazon Ergo
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 09:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-harness-amazon-ergo/
+
+Today, the managed agent harness in AgentCore supports Ergo from Amazon, on Bedrock. Ergo is a fast, cost effective open weight reasoning model built for software engineering and agentic work. Developers can set amazon.ergo-1.0 as a harness default or switch to it for a single invocation, even mid-session, and the conversation keeps its context with no change to agent logic.
+
+The harness calls Ergo through the Amazon Bedrock Converse API, using a cross-Region inference profile. Set the model ID to the profile ID, us.amazon.ergo-1.0 for US Geo or global.amazon.ergo-1.0 for Global, in the Bedrock model configuration with the CreateHarness or InvokeHarness APIs, or with the AgentCore CLI or Console.
+
+With US Geo, run your harness in US East (N. Virginia) (us-east-1), US East (Ohio) (us-east-2) or US West (Oregon) (us-west-2). With Global, run your harness in any AWS Region that supports the global profile. To learn more, see Models and instructions and Supported AWS Regions in the Amazon Bedrock AgentCore Developer Guide
+
+関連リンク:
+- [Models and instructions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-models.html)
+- [Supported AWS Regions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html)
+
+## 13. AWS Context is now generally available
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -187,7 +240,7 @@ AWS Context is generally available in the US East (N. Virginia), US West (Oregon
 関連リンク:
 - [https://aws.amazon.com/data/context](https://aws.amazon.com/data/context)
 
-## 11. AWS Greenlight (Preview)
+## 14. AWS Greenlight (Preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -205,7 +258,7 @@ To learn more, see the Greenlight product page. To get started, see the Greenlig
 - [Greenlight product page](https://aws.amazon.com/greenlight)
 - [Greenlight Getting Started Guide](https://docs.aws.amazon.com/greenlight/latest/userguide/what-is-greenlight.html)
 
-## 12. AWS Quick Now Consumes Agent Context from AWS Context
+## 15. AWS Quick Now Consumes Agent Context from AWS Context
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:07（PT）
@@ -222,7 +275,7 @@ To get started using AWS Context with AWS Quick, visit the Quick user guide.
 関連リンク:
 - [Quick user guide](https://docs.aws.amazon.com/quick/latest/userguide/connect-agent-context.html)
 
-## 13. AWS announces AI cost governance in AWS Billing and Cost Management
+## 16. AWS announces AI cost governance in AWS Billing and Cost Management
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:54（PT）
@@ -238,7 +291,7 @@ The AI cost dashboard and AI budgets are available at no additional cost in all 
 - [AWS Cost Management user guide](https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-costmanagement.html)
 - [AWS cost management page.](https://aws.amazon.com/aws-cost-management/ai-cost-governance/)
 
-## 14. Amazon EC2 C9gn instances powered by AWS Graviton5 now in preview
+## 17. Amazon EC2 C9gn instances powered by AWS Graviton5 now in preview
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -255,7 +308,7 @@ To learn more about Amazon EC2 C9gn instances, visit the C9g page.
 関連リンク:
 - [C9g page](https://aws.amazon.com/ec2/instance-types/c9g/)
 
-## 15. ​​​​Amazon EC2 M6 and Amazon EC2 M5 Pro Mac instances now in preview​​​
+## 18. ​​​​Amazon EC2 M6 and Amazon EC2 M5 Pro Mac instances now in preview​​​
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -270,7 +323,7 @@ To learn more about Amazon EC2 C9gn instances, visit the C9g page.
 関連リンク:
 - [Amazon EC2 Mac page](https://aws.amazon.com/ec2/instance-types/mac/)
 
-## 16. Introducing High-Frequency Graviton5-based Amazon EC2 X9gdz instances
+## 19. Introducing High-Frequency Graviton5-based Amazon EC2 X9gdz instances
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:08（PT）
@@ -287,7 +340,7 @@ X9gdz instances are now available in preview in the AWS US West (Oregon) region.
 - [Amazon EC2 X9g instance page](https://aws.amazon.com/ec2/instance-types/x9g)
 - [sign up for the preview](https://pages.awscloud.com/AmazonEC2x9gdz-Preview.html)
 
-## 17. Introducing storage-optimized Amazon EC2 I9g and I9ge instances
+## 20. Introducing storage-optimized Amazon EC2 I9g and I9ge instances
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -304,7 +357,7 @@ I9g and I9ge instances are available in US East (N. Virginia) and US West (Orego
 関連リンク:
 - [Amazon EC2 I9g instance page](https://aws.amazon.com/ec2/instance-types/i9g)
 
-## 18. Introducing memory-optimized Amazon EC2 X9g and X9gd instances
+## 21. Introducing memory-optimized Amazon EC2 X9g and X9gd instances
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -320,7 +373,27 @@ X9g and X9gd instances are available in eight virtual sizes from 1 vCPU to 192 v
 - [AWS Nitro System](https://aws.amazon.com/ec2/nitro/)
 - [Amazon EC2 X9g instance page](https://aws.amazon.com/ec2/instance-types/x9g)
 
-## 19. Amazon EKS announces support for agent and workload identity (Preview)
+## 22. Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances are now generally available
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-01 00:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/
+
+Today, AWS announces the general availability of Amazon Elastic Compute Cloud (Amazon EC2) P7-VeraRubin UltraServers, accelerated by NVIDIA Vera Rubin NVL72, and Amazon EC2 P7-Rubin instances, accelerated by NVIDIA Rubin GPUs. Together, they offer the highest GPU performance in Amazon EC2 for AI training and inference.
+
+Each P7-VeraRubin UltraServer connects 72 NVIDIA Rubin GPUs in a single NVLink domain, delivering 2.3x the GPU compute and 2.4x the GPU memory bandwidth of P6e-GB300 UltraServers. When deployed as standalone UltraServers, they are ideal for serving multi-trillion-parameter Mixture-of-Experts (MoE) and long-context reasoning models, as well as for fine-tuning large models. When deployed in Amazon EC2 UltraClusters with up to 115.2 Tbps of the latest AWS Elastic Fabric Adapter (EFAv5) scale-out networking bandwidth per UltraServer, they are well-suited for pretraining and serving the largest frontier models across multiple UltraServers.
+
+Each P7-Rubin instance features 8 NVIDIA Rubin GPUs, delivering 2.6x the GPU compute and 2x the GPU memory bandwidth of P6-B300 instances. P7-Rubin instances are built for reasoning and multimodal inference on models with up to about 1 trillion parameters, as well as for reinforcement learning (RL)-based post-training.
+
+P7-VeraRubin UltraServers and P7-Rubin instances are powered by the AWS Nitro System, which is designed so that no one, including AWS, can access your workloads. All data, including EFA traffic, is encrypted by default, and the Nitro System can apply updates while systems remain operational, minimizing downtime.
+
+P7-VeraRubin UltraServers and P7-Rubin instances are now available through Amazon EC2 Capacity Blocks for ML. P7-VeraRubin UltraServers are available in the US East (N. Virginia) Region, and P7-Rubin instances in the US West (Oregon) Region. Both are also available in AWS AI Factories to help meet digital sovereignty needs. To learn more, visit Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances.
+
+関連リンク:
+- [Amazon EC2 Capacity Blocks for ML](https://aws.amazon.com/ec2/capacityblocks/)
+- [Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances](https://aws.amazon.com/ec2/instance-types/p7/)
+
+## 23. Amazon EKS announces support for agent and workload identity (Preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -340,7 +413,7 @@ Agent and workload identity on Amazon EKS is available at no additional charge i
 - [Amazon EKS User Guide](https://docs.aws.amazon.com/eks/latest/userguide/pod-identity-workload-identity.html)
 - [IAM for agents](https://docs.aws.amazon.com/IAM/latest/UserGuide/iam-for-agents.html)
 
-## 20. Amazon CloudWatch Omni now includes agent experiments, agent cost, and SLOs
+## 24. Amazon CloudWatch Omni now includes agent experiments, agent cost, and SLOs
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -361,7 +434,7 @@ These features are available in all AWS Regions where CloudWatch Omni is availab
 - [Agent cost](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agent-cost.html)
 - [SLOs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-monitor-service-reliability-with-slos.html)
 
-## 21. Announcing AWS Assurance, an AI-powered compliance service for continuous monitoring and audit readiness
+## 25. Announcing AWS Assurance, an AI-powered compliance service for continuous monitoring and audit readiness
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 08:11（PT）
@@ -374,11 +447,11 @@ AWS Assurance evaluates both technical and non-technical controls, guides teams 
 AWS Assurance is available today in US East (N. Virginia), US West (Oregon), Asia Pacific (Sydney), Asia Pacific (Tokyo), and Europe (Ireland). To learn more, visit the AWS Assurance product page, documentation, and blog. Start your 60-day free trial today.
 
 関連リンク:
-- [AWS Assurance product page](https://aws.amazon.com/assurance%E2%80%8B)
+- [AWS Assurance product page](https://aws.amazon.com/assurance)
 - [documentation](https://docs.aws.amazon.com/assurance/)
 - [blog](https://aws.amazon.com/blogs/security/announcing-the-general-availability-of-aws-assurance)
 
-## 22. ​Introducing AWS Continuum for threats (Gated Preview)
+## 26. ​Introducing AWS Continuum for threats (Gated Preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -394,7 +467,7 @@ AWS Assurance is available today in US East (N. Virginia), US West (Oregon), Asi
 - [AWS Continuum product page](https://aws.amazon.com/continuum/)
 - [AWS Continuum preview page](https://pages.awscloud.com/continuum-Preview.html)
 
-## 23. AWS Continuum for code vulnerabilities now integrates with OpenAI Daybreak
+## 27. AWS Continuum for code vulnerabilities now integrates with OpenAI Daybreak
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -410,7 +483,7 @@ For the AWS Regions where AWS Continuum is available, see the AWS Region table. 
 - [AWS Region table](https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/)
 - [AWS Continuum product page](https://aws.amazon.com/continuum/)
 
-## 24. Introducing AWS Continuum for agents (Gated Preview)
+## 28. Introducing AWS Continuum for agents (Gated Preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:19（PT）
@@ -426,7 +499,7 @@ Continuum for agents is available in gated preview in the US East (N. Virginia),
 - [AWS Continuum product page.](https://aws.amazon.com/continuum/)
 - [AWS Continuum preview page.](https://pages.awscloud.com/continuum-Preview.html)
 
-## 25. Introducing AWS Continuum web app (Gated Preview)
+## 29. Introducing AWS Continuum web app (Gated Preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -442,7 +515,7 @@ You can access the Continuum web app through a dedicated URL and sign in with yo
 - [AWS Continuum product page](https://aws.amazon.com/continuum/)
 - [AWS Continuum preview page](https://pages.awscloud.com/continuum-Preview.html)
 
-## 26. AWS Continuum for penetration testing: continuous penetration testing and threat modeling now generally available
+## 30. AWS Continuum for penetration testing: continuous penetration testing and threat modeling now generally available
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -461,7 +534,7 @@ To learn more, visit the AWS Continuum product page and see the penetration test
 - [AWS Continuum product page](https://aws.amazon.com/continuum/)
 - [penetration testing documentation](https://docs.aws.amazon.com/securityagent/latest/userguide/cicd-pentest.html)
 
-## 27. Introducing AWS Continuum for software supply chain (Preview)
+## 31. Introducing AWS Continuum for software supply chain (Preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 08:00（PT）
@@ -480,7 +553,7 @@ You can enable Continuum for software supply chain from the AWS Management Conso
 - [pricing page](https://aws.amazon.com/continuum/pricing/)
 - [AWS Continuum preview page](https://pages.awscloud.com/continuum-Preview.html)
 
-## 28. AWS Identity and Access Management (IAM) announces support for agent and workload identity (preview)
+## 32. AWS Identity and Access Management (IAM) announces support for agent and workload identity (preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 00:00（PT）
@@ -503,7 +576,7 @@ Visit the IAM for agents page and the IAM User Guide to learn more.
 - [IAM for agents](https://aws.amazon.com/iam/agents/)
 - [IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/iam-for-agents.html)
 
-## 29. Service-affiliated operating mode is now generally available for AWS Private CA
+## 33. Service-affiliated operating mode is now generally available for AWS Private CA
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-01 07:00（PT）

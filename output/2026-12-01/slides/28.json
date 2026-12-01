@@ -1,32 +1,33 @@
 {
-  "service": "AWS IAM",
-  "icon": "iam",
+  "service": "AWS Continuum",
+  "icon": null,
+  "category": "Security-Identity",
   "kind": "プレビュー",
-  "pick": true,
-  "title": "IAM がエージェントとワークロードの ID に対応",
-  "lead": "エージェントやワークロードごとに**検証可能な ID** を発行。どのエージェントのリクエストかが CloudTrail で分かる。",
+  "title": "Continuum for agents が社内の AI エージェントを棚卸し",
+  "lead": "AWS・Azure・Google Cloud で動くエージェントを、**登録されていない shadow agent** も含めて見つけ、役割を超えたアクセスを指摘する。",
   "points": [
-    {"head": "何が変わった", "text": "ID は既存の IAM ロールの上に作られ、ロールが権限を、ID が呼び出し元を示す。IAM ポリシーで ID を参照できる。"},
-    {"head": "仕組み", "text": "**SPIFFE** 準拠。実行環境のサービスが正体を証明してから発行され、JWT・X.509 の短期の認証情報は自動で更新される。"},
-    {"head": "使うには", "text": "アカウントか組織ごとに 1 回設定し、数百万のエージェント・ワークロードまで拡張できる。"}
+    {"head": "何ができる", "text": "開発者のタグ付け・登録・コード変更なしで、最新のエージェント一覧を作る。ID・権限・モデル・ツールを根拠つきで示す。"},
+    {"head": "うれしい点", "text": "コンテナやサーバーレス関数の中で普通のアプリに見えるエージェントも、セキュリティチームから見えるようになる。"},
+    {"head": "AWS では", "text": "EKS 上のエージェントを AgentCore の **AWS Agent Registry** に公開し、持ち主が自分のものとして登録できる。"}
   ],
-  "visual": {"type": "architecture", "grid": [4, 2],
+  "visual": {"type": "architecture", "grid": [4, 3],
     "nodes": [
-      {"id": "eks", "icon": "eks", "label": "Amazon EKS", "col": 1, "row": 1},
-      {"id": "ac", "icon": "agentcore", "label": "Amazon Bedrock\nAgentCore", "col": 1, "row": 2},
-      {"id": "iam", "icon": "iam", "label": "エージェント・\nワークロードの ID", "col": 2.5, "row": 1.5, "badge": "NEW"},
-      {"id": "dst", "box": true, "label": "AWS・自社 API・\n他社サービス", "col": 4, "row": 1},
-      {"id": "ct", "icon": "cloudtrail", "label": "AWS CloudTrail", "col": 4, "row": 2}
+      {"id": "aws", "icon": "eks", "label": "AWS\n（Amazon EKS など）", "col": 1, "row": 1},
+      {"id": "az", "box": true, "label": "Microsoft Azure", "col": 1, "row": 2},
+      {"id": "gc", "box": true, "label": "Google Cloud", "col": 1, "row": 3},
+      {"id": "cn", "box": true, "label": "Continuum\nfor agents", "col": 2.5, "row": 2, "badge": "NEW"},
+      {"id": "reg", "icon": "agentcore", "label": "AWS Agent\nRegistry", "col": 4, "row": 1},
+      {"id": "sec", "icon": "users", "label": "セキュリティ\nチーム", "col": 4, "row": 3}
     ],
     "edges": [
-      {"from": "eks", "to": "iam"},
-      {"from": "ac", "to": "iam"},
-      {"from": "iam", "to": "dst", "accent": true, "label": "認証情報"},
-      {"from": "iam", "to": "ct", "dashed": true, "label": "監査"}
-    ],
-    "caption": "IAM for agents には IAM Credential Broker（プレビュー）なども含まれる"},
+      {"from": "aws", "to": "cn"},
+      {"from": "az", "to": "cn", "label": "発見"},
+      {"from": "gc", "to": "cn"},
+      {"from": "cn", "to": "reg"},
+      {"from": "cn", "to": "sec", "accent": true, "label": "一覧・指摘"}
+    ]},
   "facts": [
-    {"label": "リージョン", "value": "全商用リージョン"},
-    {"label": "対象", "value": "Amazon EKS、AgentCore Runtime・Gateway"}
+    {"label": "提供状況", "value": "gated preview"},
+    {"label": "リージョン", "value": "バージニア北部・オレゴン・フランクフルト・アイルランド"}
   ]
 }

@@ -2,32 +2,33 @@
   "service": "AWS Continuum",
   "icon": null,
   "category": "Security-Identity",
-  "kind": "一般提供",
-  "title": "継続的な侵入テストと脅威モデリングが一般提供",
-  "lead": "旧 AWS Security Agent の 2 機能がプレビューから GA に。**CI/CD のデプロイごと**にテストできる。",
+  "kind": "プレビュー",
+  "title": "Continuum for threats が脅威の調査と対応を自律実行",
+  "lead": "GuardDuty などの検出結果をインフラの文脈と突き合わせ、**調査レポート**と推奨する対応を出す。対応の一部は自動で実行できる。",
   "points": [
-    {"head": "継続的な侵入テスト", "text": "CI/CD パイプラインからデプロイ時に自動でテストし、修正の手引き付きの検出結果をパイプラインの出力に出す。"},
-    {"head": "脅威モデリング", "text": "設計書やソースコードを **STRIDE** フレームワークで分析し、開発の早い段階でリスクを洗い出す。"},
-    {"head": "注意", "text": "新しいコンソール画面はバージニア北部とオレゴンのみ。料金は Continuum for penetration testing と同じ。"}
+    {"head": "何が変わった", "text": "GuardDuty・CloudTrail・Config と独自の補足情報を、データパイプラインを作らずに関連付け、絞り込んだ脅威を調査する。"},
+    {"head": "対応の範囲", "text": "プレビューでは、侵害された **IAM 認証情報の隔離**と **EC2 インスタンスの隔離**ができる。"},
+    {"head": "注意", "text": "対応の種類ごとに最初は **learn mode**（毎回チームが承認）。信頼できたものから enforce mode に切り替える。"}
   ],
-  "visual": {"type": "architecture", "grid": [5, 2],
+  "visual": {"type": "architecture", "grid": [4, 3],
     "nodes": [
-      {"id": "cicd", "box": true, "label": "CI/CD\nパイプライン", "col": 1, "row": 1},
-      {"id": "pt", "box": true, "label": "継続的な\n侵入テスト", "col": 3, "row": 1, "badge": "GA"},
-      {"id": "out", "box": true, "label": "検出結果と\n修正の手引き", "col": 5, "row": 1},
-      {"id": "doc", "icon": "document", "label": "設計書・\nソースコード", "col": 1, "row": 2},
-      {"id": "tm", "box": true, "label": "脅威モデリング\n（STRIDE）", "col": 3, "row": 2, "badge": "GA"},
-      {"id": "risk", "box": true, "label": "セキュリティ\nリスク", "col": 5, "row": 2}
+      {"id": "gd", "icon": "guardduty", "label": "Amazon GuardDuty", "col": 1, "row": 1},
+      {"id": "ct", "icon": "cloudtrail", "label": "AWS CloudTrail", "col": 1, "row": 2},
+      {"id": "cfg", "icon": "config", "label": "AWS Config", "col": 1, "row": 3},
+      {"id": "cn", "box": true, "label": "Continuum\nfor threats", "col": 2, "row": 2, "badge": "NEW"},
+      {"id": "team", "icon": "users", "label": "セキュリティ\nチーム", "col": 3, "row": 2},
+      {"id": "act", "box": true, "label": "IAM 認証情報・\nEC2 を隔離", "col": 4, "row": 2}
     ],
     "edges": [
-      {"from": "cicd", "to": "pt", "label": "デプロイ時"},
-      {"from": "pt", "to": "out"},
-      {"from": "doc", "to": "tm", "label": "分析"},
-      {"from": "tm", "to": "risk"}
-    ]},
+      {"from": "gd", "to": "cn"},
+      {"from": "ct", "to": "cn"},
+      {"from": "cfg", "to": "cn"},
+      {"from": "cn", "to": "team", "label": "報告"},
+      {"from": "team", "to": "act", "accent": true, "label": "承認"}
+    ],
+    "caption": "Continuum コンソールのほか、Claude Code・ChatGPT Codex からも使える"},
   "facts": [
-    {"label": "提供状況", "value": "一般提供"},
-    {"label": "リージョン", "value": "15 リージョン"},
-    {"label": "料金", "value": "従来の侵入テストと同じ"}
+    {"label": "提供状況", "value": "gated preview"},
+    {"label": "リージョン", "value": "バージニア北部・オレゴン・フランクフルト"}
   ]
 }

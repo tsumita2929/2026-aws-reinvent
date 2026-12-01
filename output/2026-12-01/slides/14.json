@@ -1,26 +1,30 @@
 {
-  "service": "Amazon EC2",
-  "icon": "ec2",
+  "service": "AWS Greenlight",
+  "icon": null,
+  "category": "Artificial-Intelligence",
   "kind": "プレビュー",
-  "title": "Graviton5 の EC2 C9gn インスタンスがプレビュー",
-  "lead": "ネットワーク最適化型で**最大 600 Gbps**。EC2 のコンピューティングインスタンスで初めて **Nitro v7 Card** を載せた。",
+  "title": "AWS Greenlight、自動推論でエージェントの行動を制御",
+  "lead": "エージェントが守るルールを下書き・推定し、承認したルールで**実行前に毎回、決定的にチェック**する新サービス。",
   "points": [
-    {"head": "何が変わった", "text": "Graviton4 の C8gn と比べ、パケット性能は最大 50%、コンピューティング性能は最大 25% 高い。"},
-    {"head": "向く用途", "text": "次世代ファイアウォール・ロードバランサーなどの仮想アプライアンス、リアルタイム分析、AI/ML のデータ処理、キャッシュ。"},
-    {"head": "注意", "text": "プレビューはバージニア北部のみ。EFA v5 に対応するのは大きいサイズ。"}
+    {"head": "何ができる", "text": "規則や手順からルールを下書きし、書かれていないルールはエージェントの trace から推定。ルール同士の抜けや矛盾も見つける。"},
+    {"head": "うれしい点", "text": "ルールはエージェントの外で強制される。例: 返金できる顧客対応エージェントでも、必要なチェックを先に済ませる。"},
+    {"head": "使うには", "text": "Kiro の power、Claude Code と Codex の plugin として提供。ポリシーは AgentCore Gateway と Strands Box に配備する。"}
   ],
-  "visual": [
-    {"type": "metrics", "items": [
-      {"value": "600Gbps", "label": "最大ネットワーク帯域", "note": "ネットワーク最適化型 EC2 で最高"}
-    ]},
-    {"type": "bars", "title": "Graviton4 の C8gn を 100 とした場合", "items": [
-      {"label": "C8gn", "value": 100, "text": "基準 100"},
-      {"label": "C9gn パケット", "value": 150, "text": "最大 150", "highlight": true, "note": "最大 50% 高い"},
-      {"label": "C9gn 計算", "value": 125, "text": "最大 125", "note": "最大 25% 高い"}
-    ]}
-  ],
+  "visual": {"type": "architecture", "grid": [4, 1],
+    "nodes": [
+      {"id": "src", "box": true, "label": "規則・手順・\nエージェントの trace", "col": 1, "row": 1},
+      {"id": "gl", "box": true, "label": "Greenlight\n（自動推論）", "col": 2, "row": 1, "badge": "NEW"},
+      {"id": "gw", "icon": "agentcore", "label": "AgentCore Gateway・\nStrands Box", "col": 3, "row": 1},
+      {"id": "act", "box": true, "label": "エージェントの\n各アクション", "col": 4, "row": 1}
+    ],
+    "edges": [
+      {"from": "src", "to": "gl"},
+      {"from": "gl", "to": "gw", "label": "ポリシー"},
+      {"from": "gw", "to": "act", "accent": true}
+    ],
+    "caption": "承認したルールで、各アクションを実行前にエージェントの外から検査する"},
   "facts": [
     {"label": "提供状況", "value": "プレビュー"},
-    {"label": "リージョン", "value": "米国東部（バージニア北部）"}
+    {"label": "リージョン", "value": "米国 3・欧州 3・シドニーの 7 リージョン"}
   ]
 }

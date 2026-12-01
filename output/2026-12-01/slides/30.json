@@ -1,0 +1,33 @@
+{
+  "service": "AWS Continuum",
+  "icon": null,
+  "category": "Security-Identity",
+  "kind": "一般提供",
+  "title": "継続的な侵入テストと脅威モデリングが一般提供",
+  "lead": "旧 AWS Security Agent の 2 機能がプレビューから GA に。**CI/CD のデプロイごと**にテストできる。",
+  "points": [
+    {"head": "継続的な侵入テスト", "text": "CI/CD パイプラインからデプロイ時に自動でテストし、修正の手引き付きの検出結果をパイプラインの出力に出す。"},
+    {"head": "脅威モデリング", "text": "設計書やソースコードを **STRIDE** フレームワークで分析し、開発の早い段階でリスクを洗い出す。"},
+    {"head": "注意", "text": "新しいコンソール画面はバージニア北部とオレゴンのみ。料金は Continuum for penetration testing と同じ。"}
+  ],
+  "visual": {"type": "architecture", "grid": [5, 2],
+    "nodes": [
+      {"id": "cicd", "box": true, "label": "CI/CD\nパイプライン", "col": 1, "row": 1},
+      {"id": "pt", "box": true, "label": "継続的な\n侵入テスト", "col": 3, "row": 1, "badge": "GA"},
+      {"id": "out", "box": true, "label": "検出結果と\n修正の手引き", "col": 5, "row": 1},
+      {"id": "doc", "icon": "document", "label": "設計書・\nソースコード", "col": 1, "row": 2},
+      {"id": "tm", "box": true, "label": "脅威モデリング\n（STRIDE）", "col": 3, "row": 2, "badge": "GA"},
+      {"id": "risk", "box": true, "label": "セキュリティ\nリスク", "col": 5, "row": 2}
+    ],
+    "edges": [
+      {"from": "cicd", "to": "pt", "label": "デプロイ時"},
+      {"from": "pt", "to": "out"},
+      {"from": "doc", "to": "tm", "label": "分析"},
+      {"from": "tm", "to": "risk"}
+    ]},
+  "facts": [
+    {"label": "提供状況", "value": "一般提供"},
+    {"label": "リージョン", "value": "15 リージョン"},
+    {"label": "料金", "value": "従来の侵入テストと同じ"}
+  ]
+}

@@ -1,24 +1,35 @@
 {
-  "service": "Amazon EC2",
-  "icon": "ec2",
-  "kind": "プレビュー",
-  "title": "EC2 M6 Mac と M5 Pro Mac インスタンスがプレビュー",
-  "lead": "Apple **M6** と **M5 Pro** チップを搭載。iOS・macOS アプリのビルド・テスト・CI/CD や AI コーディングエージェントに。",
+  "service": "AWS Quick",
+  "icon": null,
+  "category": "Business-Applications",
+  "kind": "機能強化",
+  "title": "AWS Quick が AWS Context の文脈を使えるように",
+  "lead": "AWS Context が作る**コンテキストレイヤー**を Quick のエージェントが参照。社内の用語や略語を理解した対話になる。",
   "points": [
-    {"head": "M6 Mac", "text": "12 コア CPU・12 コア GPU・統合メモリ 32GB。M4 Mac 比でビルド性能が**最大 34%** 高い。"},
-    {"head": "M5 Pro Mac", "text": "18 コア CPU・20 コア GPU・統合メモリ 64GB。M4 Pro Mac 比でビルド性能が**最大 22%** 高い。"},
-    {"head": "使うには", "text": "プレビューは米国東部（オハイオ）。Amazon EC2 Mac のページから申し込む。"}
+    {"head": "何が変わった", "text": "Quick のすべてのエージェントによる対話が、AWS Context のコンテキストレイヤーを使うようになる。"},
+    {"head": "うれしい点", "text": "基盤モデルが知らない社内の用語・言い回し・略語を、すでに使っている Quick のエージェントが理解できる。"},
+    {"head": "使うには", "text": "管理者がアカウント管理の AWS Resources で **Add Agent Context** を選び、ARN を追加する。利用者ごとにオフにもできる。"}
   ],
-  "visual": {"type": "table", "head": ["", "M6 Mac", "M5 Pro Mac"],
-    "rows": [
-      ["CPU", "12 コア", "18 コア"],
-      ["GPU", "12 コア", "20 コア"],
-      ["統合メモリ", "32GB", "64GB"],
-      ["ビルド性能", "最大 34% 向上", "最大 22% 向上"],
-      ["比較対象", "M4 Mac", "M4 Pro Mac"]
-    ]},
+  "visual": [
+    {"type": "architecture", "grid": [5, 1],
+     "nodes": [
+       {"id": "data", "icon": "database", "label": "社内の\nデータ", "col": 1, "row": 1, "dim": true},
+       {"id": "ctx", "box": true, "label": "AWS Context の\nコンテキスト", "col": 2, "row": 1},
+       {"id": "quick", "box": true, "label": "AWS Quick の\nエージェント", "col": 4, "row": 1, "badge": "NEW"},
+       {"id": "user", "icon": "users", "label": "利用者", "col": 5, "row": 1}
+     ],
+     "edges": [
+       {"from": "data", "to": "ctx", "dim": true},
+       {"from": "ctx", "to": "quick", "accent": true, "label": "ARN"},
+       {"from": "user", "to": "quick", "dir": "both"}
+     ],
+     "caption": "利用者は自分の対話で AWS Context をいつでもオフにできる"},
+    {"type": "steps", "items": [
+      {"title": "使うエージェントコンテキストの ARN を用意", "text": "AWS Context のリソース ARN"},
+      {"title": "Add Agent Context を選んで追加", "text": "アカウント管理 > AWS Resources > AWS Context"}
+    ]}
+  ],
   "facts": [
-    {"label": "提供状況", "value": "プレビュー"},
-    {"label": "リージョン", "value": "米国東部（オハイオ）"}
+    {"label": "リージョン", "value": "バージニア北部・オレゴン・アイルランド"}
   ]
 }

@@ -7,7 +7,7 @@
     "2026-12-01T08:00:00+00:00",
     "2026-12-02T08:00:00+00:00"
   ],
-  "count": 29,
+  "count": 33,
   "updates": [
     {
       "no": 1,
@@ -271,6 +271,33 @@
     },
     {
       "no": 8,
+      "guid": "43918637c45be14418a3f45f66758e6dfda20553",
+      "slug": "amazon-ergo-open-weight-foundation-model-amazon-bedrock",
+      "title_jp": "",
+      "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/",
+      "published_utc": "2026-12-01T16:00:00+00:00",
+      "published_local": "2026-12-01 08:00",
+      "title_en": "Amazon Ergo open weight foundation model is now available on Amazon Bedrock",
+      "posted_on": "Dec 1, 2026",
+      "body": [
+        "Amazon Ergo, an open weight foundation model for software engineering and agentic AI workflows, is now available on Amazon Bedrock. It combines fast task completion and low cost per task with Amazon Bedrock’s enterprise-grade security and data privacy protections.",
+        "Developers can use Amazon Ergo to build new features, debug and modernize code, and automate multistep workflows. Fast responses help agents spend less time waiting, while low cost per task helps customers complete more work within their budgets. Access to the weights gives customers the flexibility to customize the model and choose where and how they deploy it. You can fine-tune Amazon Ergo with your data on SageMaker AI, using ready-to-use recipes or your own.",
+        "When customers run inference with Amazon Ergo on Amazon Bedrock, they benefit from the service’s built-in security and data privacy protections, including zero data retention and zero operator access, subject to automated abuse detection. Prompts and outputs are not used to train models, and AWS personnel cannot access customer data. AWS offers intellectual property (IP) indemnity coverage for outputs of generally available Amazon models, including Ergo, on Amazon Bedrock.",
+        "Amazon Ergo is available through US and Global cross-Region inference. US cross-Region inference routes requests only among US East (N. Virginia), US West (Oregon), US West (N. California), and US East (Ohio), keeping data in the US. Global cross-Region inference can route requests to any Region where the model is enabled, including Regions in the EU and Asia Pacific. Amazon Ergo is not available in China. Learn more at the Amazon Ergo product page and the user guide."
+      ],
+      "links": [
+        {
+          "text": "Amazon Ergo product page",
+          "href": "https://aws.amazon.com/ergo"
+        },
+        {
+          "text": "user guide",
+          "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+        }
+      ]
+    },
+    {
+      "no": 9,
       "guid": "70267e2cd21e1a2991f3edce2315cd328ab533fa",
       "slug": "agentcore-policy-3-p-guardrails",
       "title_jp": "",
@@ -292,7 +319,7 @@
       ]
     },
     {
-      "no": 9,
+      "no": 10,
       "guid": "a986abb82ce2a730000b463b25e15caf2dcf5bdd",
       "slug": "agentcore-runtime-strands-box",
       "title_jp": "",
@@ -322,7 +349,64 @@
       ]
     },
     {
-      "no": 10,
+      "no": 11,
+      "guid": "cb92a308c4ab20e52573869ae3703f1449149d08",
+      "slug": "agentcore-agent-fleet-cost-visibility",
+      "title_jp": "",
+      "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/",
+      "published_utc": "2026-12-01T16:00:00+00:00",
+      "published_local": "2026-12-01 08:00",
+      "title_en": "Amazon Bedrock AgentCore adds cost visibility for every agent and fleet, plus lower-cost evaluations",
+      "posted_on": "Dec 1, 2026",
+      "body": [
+        "Today at AWS re:Invent, AWS announced new cost visibility capabilities for Amazon Bedrock AgentCore, helping organizations monitor, allocate, and optimize AI agent spending at scale. Unlike traditional applications, AI agents dynamically select models, invoke tools, and execute multi-step workflows, making costs difficult to predict. AgentCore now provides near-real-time cost estimates across agents, sessions, and AWS accounts, helping teams manage spending as they scale from pilot to production.",
+        "AWS Agent Registry gives teams a single view of agent cost and usage across AWS accounts, available in preview for agents on AgentCore Runtime. AgentCore Observability cost visibility (also in preview) shows estimated costs by session, trace, and span, with a breakdown by model inference, compute, memory, gateway, and tools. Builders can also set Amazon CloudWatch alarms for cost thresholds and proactive monitoring.",
+        "Cost visibility in AgentCore Observability is available in US West (Oregon), US East (N. Virginia), and US East (Ohio). Alongside cost visibility, AgentCore Evaluations is also reducing prices for Built-in evaluators by 10x, and custom evaluators by 3x, so teams can evaluate every session without trade-off. Fleet-level cost visibility in AWS Agent Registry is available in preview in the following regions US West (Oregon), US East (N. Virginia), and US East (Ohio).",
+        "To learn more, see the AWS Agent Registry documentation and AgentCore documentation. To learn about pricing, visit AgentCore pricing.."
+      ],
+      "links": [
+        {
+          "text": "AWS Agent Registry documentation",
+          "href": "https://docs.aws.amazon.com/agent-registry/"
+        },
+        {
+          "text": "AgentCore documentation",
+          "href": "https://docs.aws.amazon.com/bedrock-agentcore/"
+        },
+        {
+          "text": "AgentCore pricing",
+          "href": "https://aws.amazon.com/bedrock/agentcore/pricing/"
+        }
+      ]
+    },
+    {
+      "no": 12,
+      "guid": "ff93e417ac365c45311a1907c0598300cb8d8219",
+      "slug": "agentcore-harness-amazon-ergo",
+      "title_jp": "",
+      "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-harness-amazon-ergo/",
+      "published_utc": "2026-12-01T17:00:00+00:00",
+      "published_local": "2026-12-01 09:00",
+      "title_en": "Amazon Bedrock AgentCore harness now supports Amazon Ergo",
+      "posted_on": "Dec 1, 2026",
+      "body": [
+        "Today, the managed agent harness in AgentCore supports Ergo from Amazon, on Bedrock. Ergo is a fast, cost effective open weight reasoning model built for software engineering and agentic work. Developers can set amazon.ergo-1.0 as a harness default or switch to it for a single invocation, even mid-session, and the conversation keeps its context with no change to agent logic.",
+        "The harness calls Ergo through the Amazon Bedrock Converse API, using a cross-Region inference profile. Set the model ID to the profile ID, us.amazon.ergo-1.0 for US Geo or global.amazon.ergo-1.0 for Global, in the Bedrock model configuration with the CreateHarness or InvokeHarness APIs, or with the AgentCore CLI or Console.",
+        "With US Geo, run your harness in US East (N. Virginia) (us-east-1), US East (Ohio) (us-east-2) or US West (Oregon) (us-west-2). With Global, run your harness in any AWS Region that supports the global profile. To learn more, see Models and instructions and Supported AWS Regions in the Amazon Bedrock AgentCore Developer Guide"
+      ],
+      "links": [
+        {
+          "text": "Models and instructions",
+          "href": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-models.html"
+        },
+        {
+          "text": "Supported AWS Regions",
+          "href": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html"
+        }
+      ]
+    },
+    {
+      "no": 13,
       "guid": "871b0110d0bc3ae8e583d91578823c335aca87fd",
       "slug": "aws-context-is-now-generally-available",
       "title_jp": "",
@@ -344,7 +428,7 @@
       ]
     },
     {
-      "no": 11,
+      "no": 14,
       "guid": "cb303bfff5ba475343806dbf0fbb88168a2b7fb5",
       "slug": "aws-greenlight-preview",
       "title_jp": "",
@@ -371,7 +455,7 @@
       ]
     },
     {
-      "no": 12,
+      "no": 15,
       "guid": "ea4dbd9f11c2096d1078d11a13a07fc0c2122e98",
       "slug": "aws-context-in-aws-quick",
       "title_jp": "",
@@ -394,7 +478,7 @@
       ]
     },
     {
-      "no": 13,
+      "no": 16,
       "guid": "440cc15aab065bf46553e169522d271624b68a8f",
       "slug": "ai-cost-governance",
       "title_jp": "",
@@ -420,7 +504,7 @@
       ]
     },
     {
-      "no": 14,
+      "no": 17,
       "guid": "8570247c9d0753b5992a492a673471d8c640f007",
       "slug": "ec2-c9gn-instances-preview",
       "title_jp": "",
@@ -443,7 +527,7 @@
       ]
     },
     {
-      "no": 15,
+      "no": 18,
       "guid": "21b88d24f9845b17fbba2acb0a94a1c411047823",
       "slug": "ec2-m6-m5-pro-mac-preview",
       "title_jp": "",
@@ -465,7 +549,7 @@
       ]
     },
     {
-      "no": 16,
+      "no": 19,
       "guid": "47dffed795df052844457ef79bae328d8aaf424d",
       "slug": "high-frequency-graviton5-ec2-x9gdz",
       "title_jp": "",
@@ -495,7 +579,7 @@
       ]
     },
     {
-      "no": 17,
+      "no": 20,
       "guid": "06e6971a654c8c126e35f837d2e4e6680c47ccef",
       "slug": "amazon-ec2-i9g-and-i9ge-instances",
       "title_jp": "",
@@ -518,7 +602,7 @@
       ]
     },
     {
-      "no": 18,
+      "no": 21,
       "guid": "f0f8dee6135a51e6931c014a23fef5b3edd1da8d",
       "slug": "memory-optimized-ec2-x9g-x9gd-instances",
       "title_jp": "",
@@ -544,7 +628,35 @@
       ]
     },
     {
-      "no": 19,
+      "no": 22,
+      "guid": "8d87281fee35ce70ce9f62028fab711475db164d",
+      "slug": "amazon-ec2-p7-verarubin-rubin-available",
+      "title_jp": "",
+      "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/",
+      "published_utc": "2026-12-01T08:00:00+00:00",
+      "published_local": "2026-12-01 00:00",
+      "title_en": "Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances are now generally available",
+      "posted_on": "Dec 1, 2026",
+      "body": [
+        "Today, AWS announces the general availability of Amazon Elastic Compute Cloud (Amazon EC2) P7-VeraRubin UltraServers, accelerated by NVIDIA Vera Rubin NVL72, and Amazon EC2 P7-Rubin instances, accelerated by NVIDIA Rubin GPUs. Together, they offer the highest GPU performance in Amazon EC2 for AI training and inference.",
+        "Each P7-VeraRubin UltraServer connects 72 NVIDIA Rubin GPUs in a single NVLink domain, delivering 2.3x the GPU compute and 2.4x the GPU memory bandwidth of P6e-GB300 UltraServers. When deployed as standalone UltraServers, they are ideal for serving multi-trillion-parameter Mixture-of-Experts (MoE) and long-context reasoning models, as well as for fine-tuning large models. When deployed in Amazon EC2 UltraClusters with up to 115.2 Tbps of the latest AWS Elastic Fabric Adapter (EFAv5) scale-out networking bandwidth per UltraServer, they are well-suited for pretraining and serving the largest frontier models across multiple UltraServers.",
+        "Each P7-Rubin instance features 8 NVIDIA Rubin GPUs, delivering 2.6x the GPU compute and 2x the GPU memory bandwidth of P6-B300 instances. P7-Rubin instances are built for reasoning and multimodal inference on models with up to about 1 trillion parameters, as well as for reinforcement learning (RL)-based post-training.",
+        "P7-VeraRubin UltraServers and P7-Rubin instances are powered by the AWS Nitro System, which is designed so that no one, including AWS, can access your workloads. All data, including EFA traffic, is encrypted by default, and the Nitro System can apply updates while systems remain operational, minimizing downtime.",
+        "P7-VeraRubin UltraServers and P7-Rubin instances are now available through Amazon EC2 Capacity Blocks for ML. P7-VeraRubin UltraServers are available in the US East (N. Virginia) Region, and P7-Rubin instances in the US West (Oregon) Region. Both are also available in AWS AI Factories to help meet digital sovereignty needs. To learn more, visit Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances."
+      ],
+      "links": [
+        {
+          "text": "Amazon EC2 Capacity Blocks for ML",
+          "href": "https://aws.amazon.com/ec2/capacityblocks/"
+        },
+        {
+          "text": "Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances",
+          "href": "https://aws.amazon.com/ec2/instance-types/p7/"
+        }
+      ]
+    },
+    {
+      "no": 23,
       "guid": "846c677c9ac28b23864fc6ad05cdfbc95200f4b1",
       "slug": "eks-supports-iam-for-agents-preview",
       "title_jp": "",
@@ -579,7 +691,7 @@
       ]
     },
     {
-      "no": 20,
+      "no": 24,
       "guid": "d6ad4dee49828e07cc5cc9c05984fc83d63c1e38",
       "slug": "cloudwatch-omni-agent-observability-v2",
       "title_jp": "",
@@ -618,7 +730,7 @@
       ]
     },
     {
-      "no": 21,
+      "no": 25,
       "guid": "f0e3f49a7ddcb56f2cc754f1059ed7e77c84cf7f",
       "slug": "aws-assurance-ga",
       "title_jp": "",
@@ -635,7 +747,7 @@
       "links": [
         {
           "text": "AWS Assurance product page",
-          "href": "https://aws.amazon.com/assurance%E2%80%8B"
+          "href": "https://aws.amazon.com/assurance"
         },
         {
           "text": "documentation",
@@ -648,7 +760,7 @@
       ]
     },
     {
-      "no": 22,
+      "no": 26,
       "guid": "74978cbf8264dd33316adccde02037561032d1f3",
       "slug": "aws-continuum-for-threats-gated-preview",
       "title_jp": "",
@@ -674,7 +786,7 @@
       ]
     },
     {
-      "no": 23,
+      "no": 27,
       "guid": "e484979145977753aae6ba042b16c3fd11afe88a",
       "slug": "continuum-integrates-openai-daybreak",
       "title_jp": "",
@@ -700,7 +812,7 @@
       ]
     },
     {
-      "no": 24,
+      "no": 28,
       "guid": "fa7475d21ad992c9f939bb0b8b2cfc812a7b94c2",
       "slug": "aws-continuum-for-agents-gated-preview",
       "title_jp": "",
@@ -726,7 +838,7 @@
       ]
     },
     {
-      "no": 25,
+      "no": 29,
       "guid": "dafc15a2052624671080cc7bb0d7f185cfa06a10",
       "slug": "aws-continuum-web-app-gated-preview",
       "title_jp": "",
@@ -752,7 +864,7 @@
       ]
     },
     {
-      "no": 26,
+      "no": 30,
       "guid": "d9f794faa529d0d738502dc54db3b45b0ca8ec26",
       "slug": "continuum-continuous-pentest-ga",
       "title_jp": "",
@@ -783,7 +895,7 @@
       ]
     },
     {
-      "no": 27,
+      "no": 31,
       "guid": "8e73e95db6c21d7866e3aadc4c7c8a3b69a22527",
       "slug": "continuum-software-supply-chain-preview",
       "title_jp": "",
@@ -814,7 +926,7 @@
       ]
     },
     {
-      "no": 28,
+      "no": 32,
       "guid": "8fc9a06be8cab25bae6669e96c6473607341d375",
       "slug": "aws-iam-agent-workload-identity",
       "title_jp": "",
@@ -854,7 +966,7 @@
       ]
     },
     {
-      "no": 29,
+      "no": 33,
       "guid": "68f9e6adc8977d33981f5479d9df7fd4c9039687",
       "slug": "private-ca-service-affiliated-mode",
       "title_jp": "",

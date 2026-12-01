@@ -1,27 +1,28 @@
 {
-  "service": "AWS Assurance",
-  "icon": null,
-  "category": "Security-Identity",
-  "kind": "新サービス",
-  "pick": true,
-  "title": "AWS Assurance でコンプライアンスの証跡収集を自動化",
-  "lead": "AI でリソースを継続的に検出し、証跡を集めて規制フレームワークに対応付け。GRC チームが**常に監査に備えられる**。",
+  "service": "Amazon EC2",
+  "icon": "ec2",
+  "kind": "一般提供",
+  "title": "メモリ最適化の EC2 X9g・X9gd が一般提供",
+  "lead": "Graviton5 搭載で X8g 比**最大 25%** 高速。メモリは最大 3TiB、L3 キャッシュは 5 倍。インメモリ DB やベクトル DB に。",
   "points": [
-    {"head": "何をする", "text": "SOC 2・PCI DSS・NIST 800-53・FedRAMP などに対応。AgentCore で作った AI エージェントも含めて 600 種以上のリソースを走査する。"},
-    {"head": "うれしい点", "text": "指摘は優先度付きで、対象のリソース・アカウント・リージョンを示す修正案が付く。非技術的な統制の書類は一度の登録で関連統制に紐づく。"},
-    {"head": "連携", "text": "MCP サーバーで AI アシスタントから監査準備の状況を照会できる。AWS Organizations と統合し、アカウントや OU 単位で有効化。"}
+    {"head": "構成", "text": "vCPU とメモリは 1:16、DDR5 8800 MT/s。X9gd はローカル NVMe SSD を最大 11.4TB 備える。"},
+    {"head": "うれしい点", "text": "X8g 比でネットワークは**最大 2 倍**、EBS 帯域は最大 1.8 倍。Nitro Isolation Engine にも対応。"},
+    {"head": "注意", "text": "提供はバージニア北部とオレゴンのみ。購入は Savings Plans・オンデマンド・スポット。"}
   ],
   "visual": [
     {"type": "metrics", "items": [
-      {"value": "15以上", "label": "規制フレームワーク", "note": "独自のフレームワークも追加可"},
-      {"value": "4,000以上", "label": "コントロール"},
-      {"value": "600以上", "label": "対応する AWS リソース"}]},
-    {"type": "regions",
-      "new": ["us-east-1", "us-west-2", "ap-southeast-2", "ap-northeast-1", "eu-west-1"],
-      "complete": true}
+      {"value": "3TiB", "label": "最大メモリ", "note": "vCPU:メモリ = 1:16"},
+      {"value": "5倍", "label": "L3 キャッシュ", "note": "X8g 比"},
+      {"value": "11.4TB", "label": "ローカル NVMe SSD", "note": "X9gd のみ"}
+    ]},
+    {"type": "bars", "title": "コンピュート性能（X8g を 100 とした場合）", "items": [
+      {"label": "X8g（Graviton4）", "value": 100, "text": "基準 100"},
+      {"label": "X9g・X9gd", "value": 125, "text": "最大 125", "highlight": true, "note": "最大 25% 高速"}
+    ]}
   ],
   "facts": [
     {"label": "提供状況", "value": "一般提供"},
-    {"label": "試用", "value": "60 日間の無料トライアル"}
+    {"label": "リージョン", "value": "バージニア北部・オレゴン"},
+    {"label": "サイズ", "value": "8 サイズ＋metal-48xl"}
   ]
 }

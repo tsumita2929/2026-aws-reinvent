@@ -1,30 +1,27 @@
 {
-  "service": "AWS Continuum",
+  "service": "AWS Assurance",
   "icon": null,
   "category": "Security-Identity",
-  "kind": "プレビュー",
-  "title": "Continuum web app で検出結果を 1 か所で調査",
-  "lead": "Continuum の各機能と Security Hub の検出結果を**ひとつの画面**に集約。自然言語で質問し、修正案まで確かめられる。",
+  "kind": "新サービス",
+  "pick": true,
+  "title": "AWS Assurance でコンプライアンスの証跡収集を自動化",
+  "lead": "AI でリソースを継続的に検出し、証跡を集めて規制フレームワークに対応付け。GRC チームが**常に監査に備えられる**。",
   "points": [
-    {"head": "何が変わった", "text": "コード脆弱性・侵入テスト・サプライチェーン・エージェント・脅威の検出結果をまとめて扱える。"},
-    {"head": "うれしい点", "text": "ツールを切り替えずにリスクを把握して対応できる。検出結果ごとに**根拠**が付き、定めたガードレールの中で動ける。"},
-    {"head": "注意", "text": "gated preview。専用の URL からシングルサインオンで入る。利用はプレビューのページから申し込む。"}
+    {"head": "何をする", "text": "SOC 2・PCI DSS・NIST 800-53・FedRAMP などに対応。AgentCore で作った AI エージェントも含めて 600 種以上のリソースを走査する。"},
+    {"head": "うれしい点", "text": "指摘は優先度付きで、対象のリソース・アカウント・リージョンを示す修正案が付く。非技術的な統制の書類は一度の登録で関連統制に紐づく。"},
+    {"head": "連携", "text": "MCP サーバーで AI アシスタントから監査準備の状況を照会できる。AWS Organizations と統合し、アカウントや OU 単位で有効化。"}
   ],
-  "visual": {"type": "architecture", "grid": [3, 2],
-    "nodes": [
-      {"id": "cn", "box": true, "label": "Continuum の\n各機能", "col": 1, "row": 1},
-      {"id": "sh", "icon": "security-hub", "label": "AWS Security Hub", "col": 1, "row": 2},
-      {"id": "web", "box": true, "label": "Continuum\nweb app", "col": 2, "row": 1.5, "badge": "NEW"},
-      {"id": "team", "icon": "users", "label": "セキュリティ\nチーム", "col": 3, "row": 1.5}
-    ],
-    "edges": [
-      {"from": "cn", "to": "web", "label": "検出結果"},
-      {"from": "sh", "to": "web", "label": "検出結果"},
-      {"from": "team", "to": "web", "dir": "both", "accent": true, "label": "質問・対応"}
-    ],
-    "caption": "各機能: code vulnerabilities・penetration testing・software supply chain・agents・threats"},
+  "visual": [
+    {"type": "metrics", "items": [
+      {"value": "15以上", "label": "規制フレームワーク", "note": "独自のフレームワークも追加可"},
+      {"value": "4,000以上", "label": "コントロール"},
+      {"value": "600以上", "label": "対応する AWS リソース"}]},
+    {"type": "regions",
+      "new": ["us-east-1", "us-west-2", "ap-southeast-2", "ap-northeast-1", "eu-west-1"],
+      "complete": true}
+  ],
   "facts": [
-    {"label": "提供状況", "value": "gated preview"},
-    {"label": "リージョン", "value": "バージニア北部・オレゴン・フランクフルト・アイルランド"}
+    {"label": "提供状況", "value": "一般提供"},
+    {"label": "試用", "value": "60 日間の無料トライアル"}
   ]
 }

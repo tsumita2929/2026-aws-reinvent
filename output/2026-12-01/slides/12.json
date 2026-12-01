@@ -1,35 +1,32 @@
 {
-  "service": "AWS Quick",
-  "icon": null,
-  "category": "Business-Applications",
-  "kind": "機能強化",
-  "title": "AWS Quick が AWS Context の文脈を使えるように",
-  "lead": "AWS Context が作る**コンテキストレイヤー**を Quick のエージェントが参照。社内の用語や略語を理解した対話になる。",
+  "service": "Amazon Bedrock AgentCore",
+  "icon": "agentcore",
+  "kind": "モデル追加",
+  "title": "AgentCore のハーネスで Amazon Ergo が使える",
+  "lead": "既定のモデルにも、**1 回の呼び出しだけ**の切り替えにも。セッションの途中で替えても**会話の文脈は保たれる**。",
   "points": [
-    {"head": "何が変わった", "text": "Quick のすべてのエージェントによる対話が、AWS Context のコンテキストレイヤーを使うようになる。"},
-    {"head": "うれしい点", "text": "基盤モデルが知らない社内の用語・言い回し・略語を、すでに使っている Quick のエージェントが理解できる。"},
-    {"head": "使うには", "text": "管理者がアカウント管理の AWS Resources で **Add Agent Context** を選び、ARN を追加する。利用者ごとにオフにもできる。"}
+    {"head": "何が変わった", "text": "マネージドのエージェントハーネスが Ergo に対応。エージェントのロジックを変えずにモデルを切り替えられる。"},
+    {"head": "使うには", "text": "`CreateHarness`・`InvokeHarness` の Bedrock モデル設定か、AgentCore CLI・コンソールで、モデル ID に推論プロファイルの ID を指定。"},
+    {"head": "注意", "text": "US Geo で動かせるのはバージニア北部・オハイオ・オレゴン。Global は global プロファイルに対応したリージョンで。"}
   ],
   "visual": [
-    {"type": "architecture", "grid": [5, 1],
-     "nodes": [
-       {"id": "data", "icon": "database", "label": "社内の\nデータ", "col": 1, "row": 1, "dim": true},
-       {"id": "ctx", "box": true, "label": "AWS Context の\nコンテキスト", "col": 2, "row": 1},
-       {"id": "quick", "box": true, "label": "AWS Quick の\nエージェント", "col": 4, "row": 1, "badge": "NEW"},
-       {"id": "user", "icon": "users", "label": "利用者", "col": 5, "row": 1}
-     ],
-     "edges": [
-       {"from": "data", "to": "ctx", "dim": true},
-       {"from": "ctx", "to": "quick", "accent": true, "label": "ARN"},
-       {"from": "user", "to": "quick", "dir": "both"}
-     ],
-     "caption": "利用者は自分の対話で AWS Context をいつでもオフにできる"},
-    {"type": "steps", "items": [
-      {"title": "使うエージェントコンテキストの ARN を用意", "text": "AWS Context のリソース ARN"},
-      {"title": "Add Agent Context を選んで追加", "text": "アカウント管理 > AWS Resources > AWS Context"}
-    ]}
+    {"type": "tiles", "cols": 2, "title": "モデル ID に指定する推論プロファイル", "items": [
+      {"label": "us.amazon.ergo-1.0", "note": "US Geo"},
+      {"label": "global.amazon.ergo-1.0", "note": "Global"}
+    ]},
+    {"type": "architecture", "grid": [3, 1],
+      "nodes": [
+        {"id": "h", "icon": "agentcore", "label": "AgentCore\nハーネス", "col": 1, "row": 1},
+        {"id": "br", "icon": "bedrock", "label": "Amazon Bedrock\nConverse API", "col": 2, "row": 1},
+        {"id": "ergo", "box": true, "label": "Amazon Ergo", "col": 3, "row": 1, "badge": "NEW"}
+      ],
+      "edges": [
+        {"from": "h", "to": "br", "label": "呼び出し"},
+        {"from": "br", "to": "ergo", "accent": true}
+      ]}
   ],
   "facts": [
-    {"label": "リージョン", "value": "バージニア北部・オレゴン・アイルランド"}
+    {"label": "モデル", "value": "amazon.ergo-1.0"},
+    {"label": "US Geo", "value": "us-east-1・us-east-2・us-west-2"}
   ]
 }

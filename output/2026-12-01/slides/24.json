@@ -1,33 +1,33 @@
 {
-  "service": "AWS Continuum",
-  "icon": null,
-  "category": "Security-Identity",
-  "kind": "プレビュー",
-  "title": "Continuum for agents が社内の AI エージェントを棚卸し",
-  "lead": "AWS・Azure・Google Cloud で動くエージェントを、**登録されていない shadow agent** も含めて見つけ、役割を超えたアクセスを指摘する。",
+  "service": "Amazon CloudWatch",
+  "icon": "cloudwatch",
+  "kind": "機能強化",
+  "title": "CloudWatch Omni にエージェント実験・コスト・SLO",
+  "lead": "リリース前に**品質の後退**を検出し、エージェントの費用を見積もり、サービスの信頼性目標を追える。",
   "points": [
-    {"head": "何ができる", "text": "開発者のタグ付け・登録・コード変更なしで、最新のエージェント一覧を作る。ID・権限・モデル・ツールを根拠つきで示す。"},
-    {"head": "うれしい点", "text": "コンテナやサーバーレス関数の中で普通のアプリに見えるエージェントも、セキュリティチームから見えるようになる。"},
-    {"head": "AWS では", "text": "EKS 上のエージェントを AgentCore の **AWS Agent Registry** に公開し、持ち主が自分のものとして登録できる。"}
+    {"head": "agent experiments", "text": "新バージョンをデータセットと評価器で採点し合否を出す。CI パイプラインにコマンドを足すだけでリリース前に止められる。"},
+    {"head": "agent cost", "text": "モデル呼び出しと評価の費用をエージェント・モデル・セッション別に見積もる。Bedrock のモデルが対象。"},
+    {"head": "注意", "text": "agent cost は**プレビュー**。提供は CloudWatch Omni が使える全リージョン。"}
   ],
-  "visual": {"type": "architecture", "grid": [4, 3],
-    "nodes": [
-      {"id": "aws", "icon": "eks", "label": "AWS\n（Amazon EKS など）", "col": 1, "row": 1},
-      {"id": "az", "box": true, "label": "Microsoft Azure", "col": 1, "row": 2},
-      {"id": "gc", "box": true, "label": "Google Cloud", "col": 1, "row": 3},
-      {"id": "cn", "box": true, "label": "Continuum\nfor agents", "col": 2.5, "row": 2, "badge": "NEW"},
-      {"id": "reg", "icon": "agentcore", "label": "AWS Agent\nRegistry", "col": 4, "row": 1},
-      {"id": "sec", "icon": "users", "label": "セキュリティ\nチーム", "col": 4, "row": 3}
-    ],
-    "edges": [
-      {"from": "aws", "to": "cn"},
-      {"from": "az", "to": "cn", "label": "発見"},
-      {"from": "gc", "to": "cn"},
-      {"from": "cn", "to": "reg"},
-      {"from": "cn", "to": "sec", "accent": true, "label": "一覧・指摘"}
+  "visual": [
+    {"type": "tiles", "cols": 3, "items": [
+      {"label": "agent experiments", "note": "リリース前の合否判定"},
+      {"label": "agent cost", "note": "プレビュー・しきい値で通知"},
+      {"label": "SLOs", "note": "可用性・レイテンシの目標", "highlight": true}
     ]},
+    {"type": "architecture", "grid": [3, 1],
+      "nodes": [
+        {"id": "cw", "icon": "cloudwatch", "label": "CloudWatch Omni\nの SLO", "col": 1, "row": 1},
+        {"id": "alert", "icon": "alert", "label": "SLO の\nアラート", "col": 2, "row": 1},
+        {"id": "devops", "icon": "devops-agent", "label": "AWS DevOps\nAgent など", "col": 3, "row": 1}
+      ],
+      "edges": [
+        {"from": "cw", "to": "alert"},
+        {"from": "alert", "to": "devops", "accent": true, "label": "調査を起動"}
+      ]}
+  ],
   "facts": [
-    {"label": "提供状況", "value": "gated preview"},
-    {"label": "リージョン", "value": "バージニア北部・オレゴン・フランクフルト・アイルランド"}
+    {"label": "リージョン", "value": "CloudWatch Omni の提供リージョン"},
+    {"label": "連携", "value": "AWS DevOps Agent、ResolveAI など"}
   ]
 }

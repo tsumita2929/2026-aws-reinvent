@@ -1,32 +1,28 @@
 {
-  "service": "Amazon Bedrock AgentCore",
-  "icon": "agentcore",
-  "kind": "一般提供",
-  "title": "AgentCore policy が他社のガードレールに対応",
-  "lead": "すでに使っているセキュリティ製品の検出結果をもとに、エージェントの操作を AgentCore が**許可・拒否**する。",
+  "service": "Amazon Bedrock",
+  "icon": "bedrock",
+  "kind": "モデル追加",
+  "title": "Amazon のオープンウェイトモデル Ergo が Bedrock に",
+  "lead": "ソフトウェア開発とエージェント型のワークフロー向け。**処理の速さ**と**タスクあたりの低コスト**が特長。",
   "points": [
-    {"head": "何が変わった", "text": "プロンプト・モデルの応答・ツールの呼び出しを他社のガードレールで検査し、AgentCore policy が最終判断を下す。"},
-    {"head": "うれしい点", "text": "判断はエージェントのコードの外で行われ、エージェントは回避できない。Amazon Bedrock Guardrails とも組み合わせられる。"},
-    {"head": "使うには", "text": "既存のライセンスと認証情報でプロバイダーを追加し、個別の検出器か既存のプロファイルを選ぶ。"}
+    {"head": "うれしい点", "text": "機能開発・デバッグ・コードのモダナイズや、複数ステップの自動化に。重みが公開され、SageMaker AI でのファインチューニングもできる。"},
+    {"head": "データの扱い", "text": "zero data retention・zero operator access。プロンプトと出力はモデルの学習に使われず、出力は IP 補償の対象。"},
+    {"head": "注意", "text": "提供は US と Global のクロスリージョン推論。Global は EU やアジア太平洋に送られることがある。中国では使えない。"}
   ],
-  "visual":
-    {"type": "architecture", "grid": [4, 3],
-     "nodes": [
-       {"id": "agent", "icon": "generic-application", "label": "AI エージェント", "col": 1, "row": 1},
-       {"id": "pol", "icon": "agentcore", "label": "AgentCore\npolicy", "col": 2.5, "row": 1},
-       {"id": "tool", "box": true, "label": "ツール・\nモデル", "col": 4, "row": 1},
-       {"id": "prov", "box": true, "label": "他社の\nガードレール", "col": 2.5, "row": 2.7, "highlight": true}
-     ],
-     "edges": [
-       {"from": "agent", "to": "pol"},
-       {"from": "pol", "to": "tool", "label": "許可時"},
-       {"from": "pol", "to": "prov", "dir": "both", "accent": true, "label": "検出結果", "dx": 50}
-     ],
-     "caption": "対応: Check Point Lakera Guard、Netskope AI Guardrails、Rubrik Agent Cloud、SentinelOne Prompt Security、Zscaler AI Guard（CrowdStrike は近日対応）"},
+  "visual": [
+    {"type": "tiles", "cols": 3, "title": "使い方の選択肢", "items": [
+      {"icon": "bedrock", "label": "Amazon Bedrock", "note": "推論", "highlight": true},
+      {"icon": "sagemaker", "label": "SageMaker AI", "note": "ファインチューニング"},
+      {"label": "オープンウェイト", "note": "配置先を自分で選べる"}
+    ]},
+    {"type": "table", "head": ["", "US", "Global"],
+      "rows": [
+        ["送り先", "米国の 4 リージョン", "モデルが有効な全リージョン"],
+        ["データ", "米国内にとどまる", "EU・アジア太平洋も含む"]
+      ]}
+  ],
   "facts": [
-    {"label": "提供状況", "value": "一般提供"},
-    {"label": "リージョン", "value": "AgentCore policy の対応リージョン"},
-    {"label": "可視化", "value": "AgentCore observability・CloudWatch"}
-  ],
-  "note": "原文の地域条件は 'except for AWS Cloud' と書かれており意味が不明確なため、除外条件はスライドに書いていない。"
+    {"label": "推論", "value": "US / Global クロスリージョン"},
+    {"label": "対象外", "value": "中国"}
+  ]
 }
