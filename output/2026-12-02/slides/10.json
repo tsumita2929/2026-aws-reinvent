@@ -1,0 +1,29 @@
+{
+  "service": "AWS Ops Agent",
+  "icon": "aws-devops-agent",
+  "kind": "プレビュー",
+  "title": "Ops Agent for FinOps が組織全体に対応",
+  "lead": "旧 AWS FinOps Agent。管理アカウントか委任管理者から**1 つのエージェントで組織全体**のコストを調べられる。",
+  "points": [
+    {"head": "何が変わった", "text": "メンバーアカウントのコスト・使用量に読み取り専用でアクセス。調査には CloudWatch と CloudTrail も使う。"},
+    {"head": "新しい機能", "text": "CUR を使い、リソース別・タグ別など**明細レベル**で自然言語の質問に回答。Savings Plans の推奨・購入分析も。"},
+    {"head": "他チームから", "text": "AWS Ops Agent の Agent Space をつなぐと、チャットでコストを質問できる。回答は接続先の権限に従う。"}
+  ],
+  "visual": {"type": "architecture", "grid": [4, 2],
+    "groups": [{"kind": "generic", "label": "AWS Organization", "cells": [1, 1, 2, 2]}],
+    "nodes": [
+      {"id": "mgmt", "icon": "organizations", "label": "管理アカウント /\n委任管理者", "col": 1, "row": 1},
+      {"id": "mem", "box": true, "label": "メンバー\nアカウント", "col": 1, "row": 2},
+      {"id": "fin", "icon": "aws-devops-agent", "label": "Ops Agent\nfor FinOps", "col": 3, "row": 1.5, "highlight": true},
+      {"id": "ops", "icon": "aws-devops-agent", "label": "Ops Agent の\nAgent Space", "col": 4, "row": 1.5}
+    ],
+    "edges": [
+      {"from": "fin", "to": "mgmt", "label": "設定"},
+      {"from": "fin", "to": "mem", "label": "読み取り", "accent": true},
+      {"from": "ops", "to": "fin", "label": "質問"}
+    ]},
+  "facts": [
+    {"label": "提供状況", "value": "プレビュー"},
+    {"label": "リージョン", "value": "米国東部（バージニア北部）"}
+  ]
+}

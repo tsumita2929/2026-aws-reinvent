@@ -1,0 +1,24 @@
+{
+  "service": "AWS Ops Agent",
+  "icon": "aws-devops-agent",
+  "kind": "機能強化",
+  "title": "AWS Ops Agent がネットワーク・AI・FinOps・設計に強く",
+  "lead": "旧 AWS DevOps Agent。4 つの専門知識を、**チャット・調査・改善**の中で別ツールや設定なしに使える。",
+  "points": [
+    {"head": "AI 運用", "text": "**3 万件超**の実際のサポート事例から作ったスキルで、Bedrock・AgentCore・SageMaker の構成や権限、トークン消費を点検。"},
+    {"head": "その他", "text": "ネットワーク（プレビュー）は自動推論で疎通を調査。FinOps（プレビュー）は Organizations 全体のコストに対応。"},
+    {"head": "使うには", "text": "Agent Space で機能をオンにする。AI 運用のスキルは AWS Ops Agent Tools リポジトリからも入手できる。"}
+  ],
+  "visual": {"type": "table", "head": ["分野", "状態", "リージョン"],
+    "rows": [
+      ["ネットワーク", "プレビュー", "東京など 10 リージョン"],
+      ["AI ワークロード運用", "記載なし", "記載なし"],
+      ["FinOps", "プレビュー", "バージニア北部"],
+      ["アーキテクチャ", "提供中", "全商用リージョン"]
+    ],
+    "caption": "アーキテクチャは Well-Architected optimization との連携"},
+  "facts": [
+    {"label": "旧名称", "value": "AWS DevOps Agent"}
+  ],
+  "note": "AI ワークロード運用のリージョンと提供状況は原文に記載なし"
+}

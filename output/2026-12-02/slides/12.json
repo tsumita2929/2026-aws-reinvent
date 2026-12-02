@@ -1,0 +1,22 @@
+{
+  "service": "AWS Ops Agent",
+  "icon": "aws-devops-agent",
+  "kind": "一般提供",
+  "pick": true,
+  "title": "AWS Ops Agent のコード変更リスク分析が一般提供に",
+  "lead": "デプロイ前のコード変更を、本番の**依存関係とトポロジー**をもとに点検。プルリクエストの自動分析もオンにできる。",
+  "points": [
+    {"head": "見ること", "text": "監視メトリクスやアラームを壊さないか、IAM・リソースポリシーで動かなくならないか、データフローが失敗しないか。"},
+    {"head": "新しい点", "text": "ブランチごとに深さを設定。速く安い**静的分析**と、より正確な**検証テスト**を `.aws-code-review.yaml` で選ぶ。"},
+    {"head": "注意", "text": "プレビューの release readiness review は本機能に改称。release testing は 2026/12/2 で提供終了。"}
+  ],
+  "visual": {"type": "timeline", "items": [
+    {"when": "2026.12.02", "title": "一般提供", "text": "release testing は提供終了", "now": true},
+    {"when": "〜2027.02.02", "title": "追加料金なし"},
+    {"when": "2027.02.02 以降", "title": "有料化", "text": "静的分析と検証テストを別の明細・別の単価で課金"}
+  ]},
+  "facts": [
+    {"label": "リージョン", "value": "Ops Agent がある全商用リージョン"},
+    {"label": "料金", "value": "2027/2/2 まで追加料金なし"}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "service": "AWS Ops Agent",
+  "icon": "aws-devops-agent",
+  "kind": "機能強化",
+  "title": "Ops Agent が Well-Architected optimization と連携",
+  "lead": "AWS Support の Well-Architected optimization で、**コスト・セキュリティ・回復性・性能**の推奨事項を出す。",
+  "points": [
+    {"head": "何が変わった", "text": "事業目標・影響・手間で推奨を優先付けし、対応できる修正は **SSM ランブック**で自動化できる。"},
+    {"head": "IaC にも", "text": "CloudFormation・Terraform・CDK のファイルを上げると、IaC への具体的な推奨が得られる。"},
+    {"head": "注意", "text": "Business+・Enterprise・Unified Operations のサポートプランでは追加料金なしで含まれる。"}
+  ],
+  "visual": {"type": "architecture", "grid": [4, 2],
+    "nodes": [
+      {"id": "iac", "box": true, "label": "CloudFormation /\nTerraform / CDK", "col": 1, "row": 1},
+      {"id": "oa", "icon": "aws-devops-agent", "label": "AWS Ops Agent", "col": 2, "row": 1},
+      {"id": "wa", "box": true, "label": "Well-Architected\noptimization", "col": 3, "row": 1, "highlight": true},
+      {"id": "rec", "box": true, "label": "優先度付きの\n推奨事項", "col": 4, "row": 1},
+      {"id": "ssm", "icon": "systems manager", "label": "SSM ランブック", "col": 4, "row": 2}
+    ],
+    "edges": [
+      {"from": "iac", "to": "oa"},
+      {"from": "oa", "to": "wa", "dir": "both", "accent": true},
+      {"from": "wa", "to": "rec"},
+      {"from": "rec", "to": "ssm", "label": "自動修正"}
+    ],
+    "caption": "評価はオンデマンドまたはスケジュールで更新。レポートを書き出して共有できる"},
+  "facts": [
+    {"label": "料金", "value": "対象サポートプランで追加料金なし"},
+    {"label": "リージョン", "value": "AWS Ops Agent の対応リージョン"}
+  ]
+}

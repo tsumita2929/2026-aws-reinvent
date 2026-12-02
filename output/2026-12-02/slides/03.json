@@ -1,0 +1,33 @@
+{
+  "service": "Amazon Aurora",
+  "icon": "aurora",
+  "kind": "プレビュー",
+  "title": "Aurora MySQL で複数クラスターをまとめて運用",
+  "lead": "新機能 **database cluster groups** で関連するクラスターをグループとして運用。**単一のルーティングエンドポイント**が、データを持つクラスターへクエリを振り分ける。",
+  "points": [
+    {"head": "何が変わった", "text": "マイナーバージョンのローリング更新・メンテナンス・監視・整合した時点へのバックアップをまとめて行える。"},
+    {"head": "うれしい点", "text": "schema・hash・modulo・prefix などで振り分け、独自のルーティング処理が減る。テーブルの移動中も移動元は稼働。"},
+    {"head": "注意", "text": "Aurora MySQL 8.4 が対象。プレビュー中は追加料金なし（クラスターは通常の Aurora 料金）。"}
+  ],
+  "visual": {"type": "architecture", "grid": [4, 2],
+    "groups": [{"kind": "generic-dashed", "label": "database cluster group", "cells": [3, 1, 4, 2]}],
+    "nodes": [
+      {"id": "app", "icon": "generic-application", "label": "アプリ", "col": 1, "row": 1.5},
+      {"id": "rt", "box": true, "label": "ルーティング\nエンドポイント", "col": 2, "row": 1.5, "badge": "NEW"},
+      {"id": "c1", "icon": "aurora", "label": "クラスター A", "col": 3, "row": 1},
+      {"id": "c2", "icon": "aurora", "label": "クラスター B", "col": 3, "row": 2},
+      {"id": "c3", "icon": "aurora", "label": "追加の\nクラスター", "col": 4, "row": 1.5, "dim": true}
+    ],
+    "edges": [
+      {"from": "app", "to": "rt", "label": "クエリ"},
+      {"from": "rt", "to": "c1", "accent": true},
+      {"from": "rt", "to": "c2", "accent": true},
+      {"from": "c1", "to": "c3", "dashed": true, "label": "移動", "dim": true}
+    ],
+    "caption": "サーバーレスのルーティング層。クラスターの追加・集約で容量とコストを調整（構成は一例）"},
+  "facts": [
+    {"label": "対象", "value": "Aurora MySQL 8.4"},
+    {"label": "リージョン", "value": "東京、バージニア北部など 9 リージョン"},
+    {"label": "料金", "value": "プレビュー中は追加料金なし"}
+  ]
+}

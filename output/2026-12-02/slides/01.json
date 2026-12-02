@@ -1,0 +1,34 @@
+{
+  "service": "AWS AI Factories",
+  "icon": null,
+  "category": "Artificial-Intelligence",
+  "kind": "モデル追加",
+  "pick": true,
+  "title": "AWS AI Factories で Claude と OpenAI のモデルが使える",
+  "lead": "Amazon Bedrock 経由で提供し、**推論は顧客自身のデータセンター内**で動く。厳しい規制・データ主権の要件があるワークロード向け。",
+  "points": [
+    {"head": "何が変わった", "text": "顧客のデータセンターに置く専用・フルマネージドの AI 基盤で、**Anthropic Claude** と **OpenAI** のモデルを提供。"},
+    {"head": "うれしい点", "text": "使い慣れた Bedrock の API で、推論・エージェント・コーディングなどのアプリを推論を外に出さずに作れる。"},
+    {"head": "注意", "text": "使えるモデルは地域（geography）によって異なる。"}
+  ],
+  "visual": {"type": "architecture", "grid": [4, 2],
+    "groups": [{"kind": "datacenter", "label": "顧客のデータセンター（AWS AI Factory）", "cells": [1, 1, 4, 2]}],
+    "nodes": [
+      {"id": "app", "icon": "generic-application", "label": "AI アプリ", "col": 1, "row": 1},
+      {"id": "br", "icon": "bedrock", "label": "Amazon Bedrock\nAPI", "col": 2, "row": 1},
+      {"id": "models", "box": true, "label": "Claude /\nOpenAI モデル", "col": 3, "row": 1, "badge": "NEW"},
+      {"id": "acc", "box": true, "label": "Trainium /\nNVIDIA GPU", "col": 4, "row": 1},
+      {"id": "nitro", "box": true, "label": "AWS Nitro System\n（オペレーター不可）", "col": 4, "row": 2, "dim": true}
+    ],
+    "edges": [
+      {"from": "app", "to": "br", "label": "API"},
+      {"from": "br", "to": "models", "label": "推論", "accent": true},
+      {"from": "models", "to": "acc"},
+      {"from": "acc", "to": "nitro", "dir": "none", "dashed": true, "dim": true}
+    ],
+    "caption": "Nitro System が AWS のオペレーターやモデル提供者からの機密データへのアクセスを防ぐ"},
+  "facts": [
+    {"label": "モデル", "value": "Anthropic Claude、OpenAI"},
+    {"label": "提供", "value": "地域によりモデルが異なる"}
+  ]
+}

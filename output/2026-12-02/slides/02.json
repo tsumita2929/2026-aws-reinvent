@@ -1,0 +1,22 @@
+{
+  "service": "Amazon Aurora",
+  "icon": "aurora",
+  "kind": "プレビュー",
+  "title": "Aurora PostgreSQL にテナント単位の「data groups」",
+  "lead": "共有クラスターのまま、テナントごとに **KMS キーで暗号化**・**単独で復元**・**数秒でクラスター間を移動**できる。アプリの変更は不要。",
+  "points": [
+    {"head": "何が変わった", "text": "テナント専用クラスター（高コスト）か共有クラスター（柔軟性なし）かを最初に選ぶ必要がなくなる。"},
+    {"head": "うれしい点", "text": "伸びたテナントを専用クラスターへ、データ量に関係なく数秒で移動。noisy neighbor の解消や集約にも。"},
+    {"head": "注意", "text": "Aurora PostgreSQL 19 beta 4、RDS Database Preview 環境の米国東部（オハイオ）のみ。"}
+  ],
+  "visual": {"type": "compare",
+    "left": {"label": "これまで：最初にどちらかを選ぶ",
+      "items": ["専用クラスター：費用と運用負担", "共有クラスター：テナント単位の制御なし", "1 テナントの復元も全体の復元"]},
+    "right": {"label": "これから：共有のままテナント単位",
+      "items": ["テナントごとに KMS キー", "1 テナントだけ復元", "数秒で別クラスターへ移動"]}},
+  "facts": [
+    {"label": "対象", "value": "Aurora PostgreSQL 19 beta 4"},
+    {"label": "リージョン", "value": "米国東部（オハイオ）"},
+    {"label": "操作", "value": "RDS コンソール、CLI、API"}
+  ]
+}

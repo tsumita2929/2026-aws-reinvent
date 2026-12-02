@@ -6,7 +6,7 @@
   "start": "2026-11-30",
   "end": "2026-12-04"
  },
- "updated_at": "2026-12-02T08:22+09:00",
+ "updated_at": "2026-12-03T02:36+09:00",
  "updates": [
   {
    "day": "2026-11-24",
@@ -1243,6 +1243,150 @@
    "pick": false,
    "cat": "セキュリティ / ID",
    "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-service-affiliated-mode/"
+  },
+  {
+   "day": "2026-12-02",
+   "no": 1,
+   "service": "AWS AI Factories",
+   "kind": "モデル追加",
+   "title": "AWS AI Factories で Claude と OpenAI のモデルが使える",
+   "lead": "Amazon Bedrock 経由で提供し、推論は顧客自身のデータセンター内で動く。厳しい規制・データ主権の要件があるワークロード向け。",
+   "title_en": "AWS AI Factories now bring Anthropic and OpenAI models to customers’ own data centers",
+   "pick": true,
+   "cat": "AI / 機械学習",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
+  },
+  {
+   "day": "2026-12-02",
+   "no": 2,
+   "service": "Amazon Aurora",
+   "kind": "プレビュー",
+   "title": "Aurora PostgreSQL にテナント単位の「data groups」",
+   "lead": "共有クラスターのまま、テナントごとに KMS キーで暗号化・単独で復元・数秒でクラスター間を移動できる。アプリの変更は不要。",
+   "title_en": "Announcing data groups to simplify multi-tenancy in Amazon Aurora (Preview)",
+   "pick": false,
+   "cat": "データベース",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-data-groups/"
+  },
+  {
+   "day": "2026-12-02",
+   "no": 3,
+   "service": "Amazon Aurora",
+   "kind": "プレビュー",
+   "title": "Aurora MySQL で複数クラスターをまとめて運用",
+   "lead": "新機能 database cluster groups で関連するクラスターをグループとして運用。単一のルーティングエンドポイントが、データを持つクラスターへクエリを振り分ける。",
+   "title_en": "Announcing database cluster groups for Amazon Aurora MySQL (Preview)",
+   "pick": false,
+   "cat": "データベース",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/announcing-database-cluster-groups-amazon-aurora-mysql-preview/"
+  },
+  {
+   "day": "2026-12-02",
+   "no": 4,
+   "service": "Amazon Aurora",
+   "kind": "プレビュー",
+   "title": "Aurora PostgreSQL から S3 Tables へ自動で複製",
+   "lead": "運用データを Apache Iceberg テーブルとして数分以内に継続的に複製。パイプラインを作る必要はない。",
+   "title_en": "Aurora PostgreSQL now supports integration with Amazon S3 Tables (Preview)",
+   "pick": true,
+   "cat": "データベース",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/"
+  },
+  {
+   "day": "2026-12-02",
+   "no": 5,
+   "service": "Amazon Aurora",
+   "kind": "プレビュー",
+   "title": "Aurora PostgreSQL に本番データベースのブランチ機能",
+   "lead": "開発者・AI コーディングエージェント・プルリクエストごとに、本番 DB の分離されたブランチでマイグレーションを並行して試せる。",
+   "title_en": "Announcing database branching for Amazon Aurora PostgreSQL (Preview)",
+   "pick": true,
+   "cat": "データベース",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/"
+  },
+  {
+   "day": "2026-12-02",
+   "no": 6,
+   "service": "AWS Ops Agent",
+   "kind": "機能強化",
+   "title": "AWS Ops Agent がネットワーク・AI・FinOps・設計に強く",
+   "lead": "旧 AWS DevOps Agent。4 つの専門知識を、チャット・調査・改善の中で別ツールや設定なしに使える。",
+   "title_en": "AWS Ops Agent adds expertise for networking, AI, FinOps, and architecture",
+   "pick": false,
+   "cat": "管理 / ガバナンス",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/"
+  },
+  {
+   "day": "2026-12-02",
+   "no": 7,
+   "service": "AWS Ops Agent",
+   "kind": "新機能",
+   "title": "AWS Ops Agent にチーム横断の「constellations」",
+   "lead": "複数チームにまたがるインシデントで、リードの Agent Space が指揮官となり、各チームの Agent Space に調査を任せる。",
+   "title_en": "AWS Ops Agent adds constellations for cross-team incident response",
+   "pick": false,
+   "cat": "管理 / ガバナンス",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/"
+  },
+  {
+   "day": "2026-12-02",
+   "no": 8,
+   "service": "AWS Ops Agent",
+   "kind": "新機能",
+   "title": "AWS Ops Agent が緩和策の実行まで案内",
+   "lead": "「directed mitigation plans」で、根本原因の特定から解決までを、人が承認しながら速く進められる。",
+   "title_en": "AWS Ops Agent adds directed mitigation plans to speed up incident response",
+   "pick": false,
+   "cat": "管理 / ガバナンス",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-directed-mitigation-plans/"
+  },
+  {
+   "day": "2026-12-02",
+   "no": 9,
+   "service": "AWS Ops Agent",
+   "kind": "機能強化",
+   "title": "Ops Agent が Well-Architected optimization と連携",
+   "lead": "AWS Support の Well-Architected optimization で、コスト・セキュリティ・回復性・性能の推奨事項を出す。",
+   "title_en": "AWS Ops Agent integrates with Well-Architected optimization",
+   "pick": false,
+   "cat": "管理 / ガバナンス",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/well-architected-optimization/"
+  },
+  {
+   "day": "2026-12-02",
+   "no": 10,
+   "service": "AWS Ops Agent",
+   "kind": "プレビュー",
+   "title": "Ops Agent for FinOps が組織全体に対応",
+   "lead": "旧 AWS FinOps Agent。管理アカウントか委任管理者から1 つのエージェントで組織全体のコストを調べられる。",
+   "title_en": "AWS Ops Agent for FinOps (Preview. Formerly known as AWS FinOps Agent) now works across your AWS Organization",
+   "pick": false,
+   "cat": "管理 / ガバナンス",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/"
+  },
+  {
+   "day": "2026-12-02",
+   "no": 11,
+   "service": "AWS Ops Agent",
+   "kind": "プレビュー",
+   "title": "AWS Ops Agent にネットワーク専門家が登場",
+   "lead": "全アカウント・リージョンの疎通、セキュリティ、回復性を調べる。経路は推測ではなく自動推論で検証する。",
+   "title_en": "Simplify your network operations with AWS Ops Agent for networking, now available in preview",
+   "pick": false,
+   "cat": "管理 / ガバナンス",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/announcing-AWS-ops-agent-for-networking-preview/"
+  },
+  {
+   "day": "2026-12-02",
+   "no": 12,
+   "service": "AWS Ops Agent",
+   "kind": "一般提供",
+   "title": "AWS Ops Agent のコード変更リスク分析が一般提供に",
+   "lead": "デプロイ前のコード変更を、本番の依存関係とトポロジーをもとに点検。プルリクエストの自動分析もオンにできる。",
+   "title_en": "AWS Ops Agent code change risk analysis is now generally available",
+   "pick": true,
+   "cat": "管理 / ガバナンス",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/"
   }
  ]
 }

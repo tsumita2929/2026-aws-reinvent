@@ -1,0 +1,31 @@
+{
+  "service": "Amazon Aurora",
+  "icon": "aurora",
+  "kind": "プレビュー",
+  "pick": true,
+  "title": "Aurora PostgreSQL から S3 Tables へ自動で複製",
+  "lead": "運用データを **Apache Iceberg テーブル**として**数分以内**に継続的に複製。パイプラインを作る必要はない。",
+  "points": [
+    {"head": "何が変わった", "text": "クラスター・宛先の S3 Tables バケット・テーブルを選ぶだけ。挿入・更新・削除・スキーマ変更も反映。"},
+    {"head": "うれしい点", "text": "数分前のデータでダッシュボードやレポート。列フィルターで PII などを送信元で除外できる。"},
+    {"head": "対象と条件", "text": "16.4 以上・17.4 以上・18.3 以上。プロビジョンドと Aurora Serverless の両方。"}
+  ],
+  "visual": {"type": "architecture", "grid": [4, 2],
+    "nodes": [
+      {"id": "au", "icon": "aurora", "label": "Aurora\nPostgreSQL", "col": 1, "row": 1},
+      {"id": "s3t", "icon": "s3 tables", "label": "Amazon S3 Tables\n（Iceberg）", "col": 2.5, "row": 1, "highlight": true},
+      {"id": "ath", "icon": "athena", "label": "Amazon Athena", "col": 4, "row": 1},
+      {"id": "emr", "icon": "emr", "label": "Amazon EMR", "col": 4, "row": 2}
+    ],
+    "edges": [
+      {"from": "au", "to": "s3t", "label": "数分で複製", "accent": true},
+      {"from": "ath", "to": "s3t", "label": "クエリ"},
+      {"from": "emr", "to": "s3t", "label": "クエリ", "route": "hv"}
+    ],
+    "caption": "Iceberg 互換の他のエンジンからもクエリできる"},
+  "facts": [
+    {"label": "バージョン", "value": "16.4+ / 17.4+ / 18.3+"},
+    {"label": "リージョン", "value": "両サービスがある全商用リージョン"},
+    {"label": "設定", "value": "コンソール、CLI、SDK、CloudFormation"}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "service": "AWS Ops Agent",
+  "icon": "aws-devops-agent",
+  "kind": "新機能",
+  "title": "AWS Ops Agent にチーム横断の「constellations」",
+  "lead": "複数チームにまたがるインシデントで、**リードの Agent Space が指揮官**となり、各チームの Agent Space に調査を任せる。",
+  "points": [
+    {"head": "何が変わった", "text": "チームごとの Agent Space の関係を学び、必要なチームの Agent Space を横断調査に自動で呼び込む。"},
+    {"head": "うれしい点", "text": "調査結果はリアルタイムに共有。エスカレーションの繰り返しや引き継ぎでの文脈の欠落を防ぎ、原因に早く届く。"},
+    {"head": "チームの裁量", "text": "スキル・メモリー・機能・権限は、各チームが自分のエージェントで設定・管理する。"}
+  ],
+  "visual": {"type": "architecture", "grid": [4, 2],
+    "nodes": [
+      {"id": "inc", "icon": "alert", "label": "インシデント", "col": 1, "row": 1.5},
+      {"id": "lead", "icon": "aws-devops-agent", "label": "リード\nAgent Space", "col": 2, "row": 1.5, "highlight": true},
+      {"id": "a", "box": true, "label": "チーム A の\nAgent Space", "col": 3.5, "row": 1},
+      {"id": "b", "box": true, "label": "チーム B の\nAgent Space", "col": 3.5, "row": 2}
+    ],
+    "edges": [
+      {"from": "inc", "to": "lead"},
+      {"from": "lead", "to": "a", "label": "調査依頼", "accent": true},
+      {"from": "lead", "to": "b", "label": "調査依頼", "accent": true}
+    ],
+    "caption": "各チームは自分が持つリソースを調査し、結果をリアルタイムに共有"},
+  "facts": [
+    {"label": "リージョン", "value": "AWS Ops Agent の対応リージョン"}
+  ]
+}
