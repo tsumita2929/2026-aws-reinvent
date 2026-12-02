@@ -16,8 +16,8 @@ venv/
 .env.*
 *.pem
 
-# Claude Code（個人用の設定）
-.claude/settings.local.json
+# Claude Code（スキルと設定。手元だけに置き、リポジトリには入れない）
+.claude/
 
 # エディタ
 .vscode/
