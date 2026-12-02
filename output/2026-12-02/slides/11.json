@@ -2,22 +2,28 @@
   "service": "AWS Ops Agent",
   "icon": "aws-devops-agent",
   "kind": "プレビュー",
-  "title": "AWS Ops Agent にネットワーク専門家が登場",
-  "lead": "全アカウント・リージョンの疎通、セキュリティ、回復性を調べる。経路は推測ではなく**自動推論で検証**する。",
+  "title": "Ops Agent for FinOps が組織全体に対応",
+  "lead": "旧 AWS FinOps Agent。管理アカウントか委任管理者から**1 つのエージェントで組織全体**のコストを調べられる。",
   "points": [
-    {"head": "何が変わった", "text": "API を個別に呼んで構成を集める方式から、**事前に作ったトポロジー**で数千の VPC にまたがり速く答える方式へ。"},
-    {"head": "答えられる例", "text": "「開発 VPC は本番 VPC から隔離されている？」に、全経路を調べて隔離の破れ・成立を示す。WAF の回避可否も。"},
-    {"head": "使うには", "text": "AWS Ops Agent コンソールで、Agent Space に Networking specialist を追加する。"}
+    {"head": "何が変わった", "text": "メンバーアカウントのコスト・使用量に読み取り専用でアクセス。調査には CloudWatch と CloudTrail も使う。"},
+    {"head": "新しい機能", "text": "CUR を使い、リソース別・タグ別など**明細レベル**で自然言語の質問に回答。Savings Plans の推奨・購入分析も。"},
+    {"head": "他チームから", "text": "AWS Ops Agent の Agent Space をつなぐと、チャットでコストを質問できる。回答は接続先の権限に従う。"}
   ],
-  "visual": {"type": "compare",
-    "left": {"label": "これまで",
-      "items": ["個々の API 呼び出しで構成を収集", "CloudTrail・メトリクス・ログと突き合わせ", "経路は推測"]},
-    "right": {"label": "networking specialist",
-      "items": ["実インシデント由来のランブック", "事前に作ったネットワークのトポロジー", "自動推論で経路を検証"]},
-    "marks": false},
+  "visual": {"type": "architecture", "grid": [4, 2],
+    "groups": [{"kind": "generic", "label": "AWS Organization", "cells": [1, 1, 2, 2]}],
+    "nodes": [
+      {"id": "mgmt", "icon": "organizations", "label": "管理アカウント /\n委任管理者", "col": 1, "row": 1},
+      {"id": "mem", "box": true, "label": "メンバー\nアカウント", "col": 1, "row": 2},
+      {"id": "fin", "icon": "aws-devops-agent", "label": "Ops Agent\nfor FinOps", "col": 3, "row": 1.5, "highlight": true},
+      {"id": "ops", "icon": "aws-devops-agent", "label": "Ops Agent の\nAgent Space", "col": 4, "row": 1.5}
+    ],
+    "edges": [
+      {"from": "fin", "to": "mgmt", "label": "設定"},
+      {"from": "fin", "to": "mem", "label": "読み取り", "accent": true},
+      {"from": "ops", "to": "fin", "label": "質問"}
+    ]},
   "facts": [
-    {"label": "料金", "value": "プレビュー中は無料"},
-    {"label": "リージョン", "value": "一部のリージョン"}
-  ],
-  "note": "対応リージョンは本文ではリンクのみ（#06 の本文には東京など 10 リージョンの記載あり）"
+    {"label": "提供状況", "value": "プレビュー"},
+    {"label": "リージョン", "value": "米国東部（バージニア北部）"}
+  ]
 }

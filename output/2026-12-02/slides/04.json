@@ -2,30 +2,32 @@
   "service": "Amazon Aurora",
   "icon": "aurora",
   "kind": "プレビュー",
-  "pick": true,
-  "title": "Aurora PostgreSQL から S3 Tables へ自動で複製",
-  "lead": "運用データを **Apache Iceberg テーブル**として**数分以内**に継続的に複製。パイプラインを作る必要はない。",
+  "title": "Aurora MySQL で複数クラスターをまとめて運用",
+  "lead": "新機能 **database cluster groups** で関連するクラスターをグループとして運用。**単一のルーティングエンドポイント**が、データを持つクラスターへクエリを振り分ける。",
   "points": [
-    {"head": "何が変わった", "text": "クラスター・宛先の S3 Tables バケット・テーブルを選ぶだけ。挿入・更新・削除・スキーマ変更も反映。"},
-    {"head": "うれしい点", "text": "数分前のデータでダッシュボードやレポート。列フィルターで PII などを送信元で除外できる。"},
-    {"head": "対象と条件", "text": "16.4 以上・17.4 以上・18.3 以上。プロビジョンドと Aurora Serverless の両方。"}
+    {"head": "何が変わった", "text": "マイナーバージョンのローリング更新・メンテナンス・監視・整合した時点へのバックアップをまとめて行える。"},
+    {"head": "うれしい点", "text": "schema・hash・modulo・prefix などで振り分け、独自のルーティング処理が減る。テーブルの移動中も移動元は稼働。"},
+    {"head": "注意", "text": "Aurora MySQL 8.4 が対象。プレビュー中は追加料金なし（クラスターは通常の Aurora 料金）。"}
   ],
   "visual": {"type": "architecture", "grid": [4, 2],
+    "groups": [{"kind": "generic-dashed", "label": "database cluster group", "cells": [3, 1, 4, 2]}],
     "nodes": [
-      {"id": "au", "icon": "aurora", "label": "Aurora\nPostgreSQL", "col": 1, "row": 1},
-      {"id": "s3t", "icon": "s3 tables", "label": "Amazon S3 Tables\n（Iceberg）", "col": 2.5, "row": 1, "highlight": true},
-      {"id": "ath", "icon": "athena", "label": "Amazon Athena", "col": 4, "row": 1},
-      {"id": "emr", "icon": "emr", "label": "Amazon EMR", "col": 4, "row": 2}
+      {"id": "app", "icon": "generic-application", "label": "アプリ", "col": 1, "row": 1.5},
+      {"id": "rt", "box": true, "label": "ルーティング\nエンドポイント", "col": 2, "row": 1.5, "badge": "NEW"},
+      {"id": "c1", "icon": "aurora", "label": "クラスター A", "col": 3, "row": 1},
+      {"id": "c2", "icon": "aurora", "label": "クラスター B", "col": 3, "row": 2},
+      {"id": "c3", "icon": "aurora", "label": "追加の\nクラスター", "col": 4, "row": 1.5, "dim": true}
     ],
     "edges": [
-      {"from": "au", "to": "s3t", "label": "数分で複製", "accent": true},
-      {"from": "ath", "to": "s3t", "label": "クエリ"},
-      {"from": "emr", "to": "s3t", "label": "クエリ", "route": "hv"}
+      {"from": "app", "to": "rt", "label": "クエリ"},
+      {"from": "rt", "to": "c1", "accent": true},
+      {"from": "rt", "to": "c2", "accent": true},
+      {"from": "c1", "to": "c3", "dashed": true, "label": "移動", "dim": true}
     ],
-    "caption": "Iceberg 互換の他のエンジンからもクエリできる"},
+    "caption": "サーバーレスのルーティング層。クラスターの追加・集約で容量とコストを調整（構成は一例）"},
   "facts": [
-    {"label": "バージョン", "value": "16.4+ / 17.4+ / 18.3+"},
-    {"label": "リージョン", "value": "両サービスがある全商用リージョン"},
-    {"label": "設定", "value": "コンソール、CLI、SDK、CloudFormation"}
+    {"label": "対象", "value": "Aurora MySQL 8.4"},
+    {"label": "リージョン", "value": "東京、バージニア北部など 9 リージョン"},
+    {"label": "料金", "value": "プレビュー中は追加料金なし"}
   ]
 }

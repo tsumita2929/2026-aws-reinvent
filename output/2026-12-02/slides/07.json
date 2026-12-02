@@ -1,28 +1,24 @@
 {
   "service": "AWS Ops Agent",
   "icon": "aws-devops-agent",
-  "kind": "新機能",
-  "title": "AWS Ops Agent にチーム横断の「constellations」",
-  "lead": "複数チームにまたがるインシデントで、**リードの Agent Space が指揮官**となり、各チームの Agent Space に調査を任せる。",
+  "kind": "機能強化",
+  "title": "AWS Ops Agent がネットワーク・AI・FinOps・設計に強く",
+  "lead": "旧 AWS DevOps Agent。4 つの専門知識を、**チャット・調査・改善**の中で別ツールや設定なしに使える。",
   "points": [
-    {"head": "何が変わった", "text": "チームごとの Agent Space の関係を学び、必要なチームの Agent Space を横断調査に自動で呼び込む。"},
-    {"head": "うれしい点", "text": "調査結果はリアルタイムに共有。エスカレーションの繰り返しや引き継ぎでの文脈の欠落を防ぎ、原因に早く届く。"},
-    {"head": "チームの裁量", "text": "スキル・メモリー・機能・権限は、各チームが自分のエージェントで設定・管理する。"}
+    {"head": "AI 運用", "text": "**3 万件超**の実際のサポート事例から作ったスキルで、Bedrock・AgentCore・SageMaker の構成や権限、トークン消費を点検。"},
+    {"head": "その他", "text": "ネットワーク（プレビュー）は自動推論で疎通を調査。FinOps（プレビュー）は Organizations 全体のコストに対応。"},
+    {"head": "使うには", "text": "Agent Space で機能をオンにする。AI 運用のスキルは AWS Ops Agent Tools リポジトリからも入手できる。"}
   ],
-  "visual": {"type": "architecture", "grid": [4, 2],
-    "nodes": [
-      {"id": "inc", "icon": "alert", "label": "インシデント", "col": 1, "row": 1.5},
-      {"id": "lead", "icon": "aws-devops-agent", "label": "リード\nAgent Space", "col": 2, "row": 1.5, "highlight": true},
-      {"id": "a", "box": true, "label": "チーム A の\nAgent Space", "col": 3.5, "row": 1},
-      {"id": "b", "box": true, "label": "チーム B の\nAgent Space", "col": 3.5, "row": 2}
+  "visual": {"type": "table", "head": ["分野", "状態", "リージョン"],
+    "rows": [
+      ["ネットワーク", "プレビュー", "東京など 10 リージョン"],
+      ["AI ワークロード運用", "記載なし", "記載なし"],
+      ["FinOps", "プレビュー", "バージニア北部"],
+      ["アーキテクチャ", "提供中", "全商用リージョン"]
     ],
-    "edges": [
-      {"from": "inc", "to": "lead"},
-      {"from": "lead", "to": "a", "label": "調査依頼", "accent": true},
-      {"from": "lead", "to": "b", "label": "調査依頼", "accent": true}
-    ],
-    "caption": "各チームは自分が持つリソースを調査し、結果をリアルタイムに共有"},
+    "caption": "アーキテクチャは Well-Architected optimization との連携"},
   "facts": [
-    {"label": "リージョン", "value": "AWS Ops Agent の対応リージョン"}
-  ]
+    {"label": "旧名称", "value": "AWS DevOps Agent"}
+  ],
+  "note": "AI ワークロード運用のリージョンと提供状況は原文に記載なし"
 }

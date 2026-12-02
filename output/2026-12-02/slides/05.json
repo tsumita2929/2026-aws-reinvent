@@ -3,30 +3,29 @@
   "icon": "aurora",
   "kind": "プレビュー",
   "pick": true,
-  "title": "Aurora PostgreSQL に本番データベースのブランチ機能",
-  "lead": "開発者・AI コーディングエージェント・プルリクエストごとに、本番 DB の**分離されたブランチ**でマイグレーションを並行して試せる。",
+  "title": "Aurora PostgreSQL から S3 Tables へ自動で複製",
+  "lead": "運用データを **Apache Iceberg テーブル**として**数分以内**に継続的に複製。パイプラインを作る必要はない。",
   "points": [
-    {"head": "仕組み", "text": "ブランチごとに**ゼロまで縮む**サーバーレスのコンピュートと copy-on-write ストレージ。本番データは変わらない。"},
-    {"head": "守られる点", "text": "親クラスターの暗号化・IAM・DB ユーザーとロール・動的データマスキングを引き継ぐ。TTL で自動削除。"},
-    {"head": "注意", "text": "ブランチ機能は無料だが、使ったサーバーレスのコンピュートと変更データ分は Aurora Serverless の料金。"}
+    {"head": "何が変わった", "text": "クラスター・宛先の S3 Tables バケット・テーブルを選ぶだけ。挿入・更新・削除・スキーマ変更も反映。"},
+    {"head": "うれしい点", "text": "数分前のデータでダッシュボードやレポート。列フィルターで PII などを送信元で除外できる。"},
+    {"head": "対象と条件", "text": "16.4 以上・17.4 以上・18.3 以上。プロビジョンドと Aurora Serverless の両方。"}
   ],
   "visual": {"type": "architecture", "grid": [4, 2],
     "nodes": [
-      {"id": "prod", "icon": "aurora", "label": "本番クラスター", "col": 1, "row": 1.5},
-      {"id": "b1", "box": true, "label": "ブランチ\n（開発者）", "col": 3, "row": 1, "highlight": true},
-      {"id": "b2", "box": true, "label": "ブランチ\n（AI エージェント）", "col": 3, "row": 2},
-      {"id": "dev", "icon": "user", "label": "開発者", "col": 4, "row": 1},
-      {"id": "ag", "icon": "generic-application", "label": "コーディング\nエージェント", "col": 4, "row": 2}
+      {"id": "au", "icon": "aurora", "label": "Aurora\nPostgreSQL", "col": 1, "row": 1},
+      {"id": "s3t", "icon": "s3 tables", "label": "Amazon S3 Tables\n（Iceberg）", "col": 2.5, "row": 1, "highlight": true},
+      {"id": "ath", "icon": "athena", "label": "Amazon Athena", "col": 4, "row": 1},
+      {"id": "emr", "icon": "emr", "label": "Amazon EMR", "col": 4, "row": 2}
     ],
     "edges": [
-      {"from": "prod", "to": "b1", "label": "CoW", "accent": true},
-      {"from": "prod", "to": "b2", "label": "CoW", "accent": true},
-      {"from": "dev", "to": "b1"},
-      {"from": "ag", "to": "b2"}
+      {"from": "au", "to": "s3t", "label": "数分で複製", "accent": true},
+      {"from": "ath", "to": "s3t", "label": "クエリ"},
+      {"from": "emr", "to": "s3t", "label": "クエリ", "route": "hv"}
     ],
-    "caption": "コンソール、CLI、SDK、AWS MCP Server でブランチを作成・管理"},
+    "caption": "Iceberg 互換の他のエンジンからもクエリできる"},
   "facts": [
-    {"label": "対象", "value": "Aurora PostgreSQL 17 以上"},
-    {"label": "リージョン", "value": "オハイオ、フランクフルト、ムンバイ"}
+    {"label": "バージョン", "value": "16.4+ / 17.4+ / 18.3+"},
+    {"label": "リージョン", "value": "両サービスがある全商用リージョン"},
+    {"label": "設定", "value": "コンソール、CLI、SDK、CloudFormation"}
   ]
 }

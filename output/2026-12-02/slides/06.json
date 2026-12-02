@@ -1,24 +1,32 @@
 {
-  "service": "AWS Ops Agent",
-  "icon": "aws-devops-agent",
-  "kind": "機能強化",
-  "title": "AWS Ops Agent がネットワーク・AI・FinOps・設計に強く",
-  "lead": "旧 AWS DevOps Agent。4 つの専門知識を、**チャット・調査・改善**の中で別ツールや設定なしに使える。",
+  "service": "Amazon Aurora",
+  "icon": "aurora",
+  "kind": "プレビュー",
+  "pick": true,
+  "title": "Aurora PostgreSQL に本番データベースのブランチ機能",
+  "lead": "開発者・AI コーディングエージェント・プルリクエストごとに、本番 DB の**分離されたブランチ**でマイグレーションを並行して試せる。",
   "points": [
-    {"head": "AI 運用", "text": "**3 万件超**の実際のサポート事例から作ったスキルで、Bedrock・AgentCore・SageMaker の構成や権限、トークン消費を点検。"},
-    {"head": "その他", "text": "ネットワーク（プレビュー）は自動推論で疎通を調査。FinOps（プレビュー）は Organizations 全体のコストに対応。"},
-    {"head": "使うには", "text": "Agent Space で機能をオンにする。AI 運用のスキルは AWS Ops Agent Tools リポジトリからも入手できる。"}
+    {"head": "仕組み", "text": "ブランチごとに**ゼロまで縮む**サーバーレスのコンピュートと copy-on-write ストレージ。本番データは変わらない。"},
+    {"head": "守られる点", "text": "親クラスターの暗号化・IAM・DB ユーザーとロール・動的データマスキングを引き継ぐ。TTL で自動削除。"},
+    {"head": "注意", "text": "ブランチ機能は無料だが、使ったサーバーレスのコンピュートと変更データ分は Aurora Serverless の料金。"}
   ],
-  "visual": {"type": "table", "head": ["分野", "状態", "リージョン"],
-    "rows": [
-      ["ネットワーク", "プレビュー", "東京など 10 リージョン"],
-      ["AI ワークロード運用", "記載なし", "記載なし"],
-      ["FinOps", "プレビュー", "バージニア北部"],
-      ["アーキテクチャ", "提供中", "全商用リージョン"]
+  "visual": {"type": "architecture", "grid": [4, 2],
+    "nodes": [
+      {"id": "prod", "icon": "aurora", "label": "本番クラスター", "col": 1, "row": 1.5},
+      {"id": "b1", "box": true, "label": "ブランチ\n（開発者）", "col": 3, "row": 1, "highlight": true},
+      {"id": "b2", "box": true, "label": "ブランチ\n（AI エージェント）", "col": 3, "row": 2},
+      {"id": "dev", "icon": "user", "label": "開発者", "col": 4, "row": 1},
+      {"id": "ag", "icon": "generic-application", "label": "コーディング\nエージェント", "col": 4, "row": 2}
     ],
-    "caption": "アーキテクチャは Well-Architected optimization との連携"},
+    "edges": [
+      {"from": "prod", "to": "b1", "label": "CoW", "accent": true},
+      {"from": "prod", "to": "b2", "label": "CoW", "accent": true},
+      {"from": "dev", "to": "b1"},
+      {"from": "ag", "to": "b2"}
+    ],
+    "caption": "コンソール、CLI、SDK、AWS MCP Server でブランチを作成・管理"},
   "facts": [
-    {"label": "旧名称", "value": "AWS DevOps Agent"}
-  ],
-  "note": "AI ワークロード運用のリージョンと提供状況は原文に記載なし"
+    {"label": "対象", "value": "Aurora PostgreSQL 17 以上"},
+    {"label": "リージョン", "value": "オハイオ、フランクフルト、ムンバイ"}
+  ]
 }

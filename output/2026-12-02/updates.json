@@ -7,7 +7,7 @@
     "2026-12-02T08:00:00+00:00",
     "2026-12-03T08:00:00+00:00"
   ],
-  "count": 12,
+  "count": 13,
   "updates": [
     {
       "no": 1,
@@ -20,7 +20,7 @@
       "title_en": "AWS AI Factories now bring Anthropic and OpenAI models to customers’ own data centers",
       "posted_on": "Dec 2, 2026",
       "body": [
-        "AWS AI Factories now offer Anthropic Claude and OpenAI models through Amazon Bedrock, with inference running in customers’ own data centers. AWS AI Factories provide dedicated, fully managed AI infrastructure and AWS services in customers’ data centers. With this launch, customers can use Claude and OpenAI models for workloads with strict security, regulatory, and data sovereignty requirements.",
+        "AWS AI Factories now offer Claude models from Anthropic and models from OpenAI through Amazon Bedrock, with inference running in customers’ own data centers. AWS AI Factories provide dedicated, fully managed AI infrastructure and AWS services in customers’ data centers. With this launch, customers can use Claude and OpenAI models for workloads with strict security, regulatory, and data sovereignty requirements.",
         "Each AWS AI Factory combines AI accelerators, high-performance networking, compute, storage, and a broad set of AWS services. Using familiar Amazon Bedrock APIs, customers can build advanced reasoning, agentic, coding, and enterprise AI applications while keeping inference in customers’ data centers. The AWS Nitro System provides zero operator access for AWS Trainium and NVIDIA GPUs, enforcing restrictions designed to prevent anyone, including AWS operators and model providers, from accessing sensitive customer data.",
         "Claude and OpenAI models are available in AWS AI Factories, with model availability varying by geography. To learn more, visit the AWS AI Factories product page, FAQs, and the Anthropic and OpenAI and blog posts."
       ],
@@ -35,7 +35,7 @@
         },
         {
           "text": "Anthropic",
-          "href": "https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai"
+          "href": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents"
         },
         {
           "text": "OpenAI",
@@ -45,6 +45,28 @@
     },
     {
       "no": 2,
+      "guid": "015c8e38866a401910c631a6566afc880a781562",
+      "slug": "amazon-ses-global-shared-delivery",
+      "title_jp": "",
+      "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-global-shared-delivery/",
+      "published_utc": "2026-12-02T08:00:00+00:00",
+      "published_local": "2026-12-02 00:00",
+      "title_en": "Amazon SES introduces Global Shared Delivery for improved deliverability across AWS Regions",
+      "posted_on": "Dec 2, 2026",
+      "body": [
+        "Amazon Simple Email Service (SES) today announces Global Shared Delivery, a new capability that lets your email benefit from warmed shared IP addresses that SES operates across AWS Regions. This gives your email better inbox placement and deliverability that scales with your sending, automatically and at no additional cost.",
+        "Mailbox providers such as Gmail, Yahoo, and Outlook consider the reputation of the sending IP address when deciding whether to accept a message. Until now, the shared IP addresses behind your sending were limited to the AWS Region you sent from. With Global Shared Delivery, SES prefers a shared IP address in the AWS Region that you send from. If it improves deliverability, SES might instead choose one with established sending history in another AWS Region. Your email is still accepted, processed, and logged in the AWS Region that you send from.",
+        "Global Shared Delivery is enabled by default for accounts that start using Amazon SES in an AWS Region on or after November 19, 2026. Existing customers can enable it from the Account dashboard in the SES console or with a single API call, and can also control it at the individual configuration set level. It is available today in all commercial AWS Regions where Amazon SES is offered. To learn more, see Global Shared Delivery in the Amazon SES Developer Guide."
+      ],
+      "links": [
+        {
+          "text": "Amazon SES Developer Guide",
+          "href": "https://docs.aws.amazon.com/ses/latest/dg/global-shared-delivery.html"
+        }
+      ]
+    },
+    {
+      "no": 3,
       "guid": "97a1e5577fde870baff54e71912d88a1883a4d28",
       "slug": "amazon-aurora-data-groups",
       "title_jp": "",
@@ -66,7 +88,7 @@
       ]
     },
     {
-      "no": 3,
+      "no": 4,
       "guid": "3610d5b5a3f7ea0053b090b810cc6f6c87072dbc",
       "slug": "announcing-database-cluster-groups-amazon-aurora-mysql-preview",
       "title_jp": "",
@@ -97,7 +119,7 @@
       ]
     },
     {
-      "no": 4,
+      "no": 5,
       "guid": "9953e1203be0531ee0af2ae61a15f4e8d0245df5",
       "slug": "aurora-postgresql-s3-tables-preview",
       "title_jp": "",
@@ -120,7 +142,7 @@
       ]
     },
     {
-      "no": 5,
+      "no": 6,
       "guid": "6ba1805b15092e895b3fe58b6f76949086b7138c",
       "slug": "aurora-postgresql-branching-preview",
       "title_jp": "",
@@ -142,7 +164,7 @@
       ]
     },
     {
-      "no": 6,
+      "no": 7,
       "guid": "ec30bf3b97d1ad2c9d1eb7970f46290ff391085d",
       "slug": "aws-ops-agent-adds-domain-expertise",
       "title_jp": "",
@@ -171,7 +193,7 @@
       ]
     },
     {
-      "no": 7,
+      "no": 8,
       "guid": "9eeee8900eedfbcefb00091781a31a4b71ff2c72",
       "slug": "aws-ops-agent-constellations",
       "title_jp": "",
@@ -197,7 +219,7 @@
       ]
     },
     {
-      "no": 8,
+      "no": 9,
       "guid": "02fbfdb52106de552ec55e126a227ff076503bd8",
       "slug": "aws-ops-agent-directed-mitigation-plans",
       "title_jp": "",
@@ -223,7 +245,7 @@
       ]
     },
     {
-      "no": 9,
+      "no": 10,
       "guid": "e48741e65a55c9690e09c1012bf6ada01d70e3d0",
       "slug": "well-architected-optimization",
       "title_jp": "",
@@ -251,7 +273,7 @@
       ]
     },
     {
-      "no": 10,
+      "no": 11,
       "guid": "65652883e00bbcfeb77528277cf772748e6325b7",
       "slug": "aws-ops-agent-finops",
       "title_jp": "",
@@ -278,7 +300,7 @@
       ]
     },
     {
-      "no": 11,
+      "no": 12,
       "guid": "79ee05ca6b5c4ca8325924efc783b5f70a96d2d6",
       "slug": "announcing-AWS-ops-agent-for-networking-preview",
       "title_jp": "",
@@ -308,7 +330,7 @@
       ]
     },
     {
-      "no": 12,
+      "no": 13,
       "guid": "bc24e39c8703a9c15ed357f6ef4d6e457241ec2b",
       "slug": "ops-agent-code-change-analysis",
       "title_jp": "",

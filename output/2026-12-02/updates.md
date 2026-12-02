@@ -1,4 +1,4 @@
-# AWS アップデート 2026-12-02（PT）  12 件
+# AWS アップデート 2026-12-02（PT）  13 件
 
 取得元: 公開 RSS
 
@@ -11,7 +11,7 @@
 - 公開: 2026-12-02 00:00（PT）
 - 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/
 
-AWS AI Factories now offer Anthropic Claude and OpenAI models through Amazon Bedrock, with inference running in customers’ own data centers. AWS AI Factories provide dedicated, fully managed AI infrastructure and AWS services in customers’ data centers. With this launch, customers can use Claude and OpenAI models for workloads with strict security, regulatory, and data sovereignty requirements.
+AWS AI Factories now offer Claude models from Anthropic and models from OpenAI through Amazon Bedrock, with inference running in customers’ own data centers. AWS AI Factories provide dedicated, fully managed AI infrastructure and AWS services in customers’ data centers. With this launch, customers can use Claude and OpenAI models for workloads with strict security, regulatory, and data sovereignty requirements.
 
 Each AWS AI Factory combines AI accelerators, high-performance networking, compute, storage, and a broad set of AWS services. Using familiar Amazon Bedrock APIs, customers can build advanced reasoning, agentic, coding, and enterprise AI applications while keeping inference in customers’ data centers. The AWS Nitro System provides zero operator access for AWS Trainium and NVIDIA GPUs, enforcing restrictions designed to prevent anyone, including AWS operators and model providers, from accessing sensitive customer data.
 
@@ -20,10 +20,25 @@ Claude and OpenAI models are available in AWS AI Factories, with model availabil
 関連リンク:
 - [AWS AI Factories product page](https://aws.amazon.com/about-aws/global-infrastructure/ai-factories)
 - [FAQs](https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/)
-- [Anthropic](https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai)
+- [Anthropic](https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents)
 - [OpenAI](https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai)
 
-## 02. Announcing data groups to simplify multi-tenancy in Amazon Aurora (Preview)
+## 02. Amazon SES introduces Global Shared Delivery for improved deliverability across AWS Regions
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-02 00:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-global-shared-delivery/
+
+Amazon Simple Email Service (SES) today announces Global Shared Delivery, a new capability that lets your email benefit from warmed shared IP addresses that SES operates across AWS Regions. This gives your email better inbox placement and deliverability that scales with your sending, automatically and at no additional cost.
+
+Mailbox providers such as Gmail, Yahoo, and Outlook consider the reputation of the sending IP address when deciding whether to accept a message. Until now, the shared IP addresses behind your sending were limited to the AWS Region you sent from. With Global Shared Delivery, SES prefers a shared IP address in the AWS Region that you send from. If it improves deliverability, SES might instead choose one with established sending history in another AWS Region. Your email is still accepted, processed, and logged in the AWS Region that you send from.
+
+Global Shared Delivery is enabled by default for accounts that start using Amazon SES in an AWS Region on or after November 19, 2026. Existing customers can enable it from the Account dashboard in the SES console or with a single API call, and can also control it at the individual configuration set level. It is available today in all commercial AWS Regions where Amazon SES is offered. To learn more, see Global Shared Delivery in the Amazon SES Developer Guide.
+
+関連リンク:
+- [Amazon SES Developer Guide](https://docs.aws.amazon.com/ses/latest/dg/global-shared-delivery.html)
+
+## 03. Announcing data groups to simplify multi-tenancy in Amazon Aurora (Preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 00:00（PT）
@@ -38,7 +53,7 @@ You can use data groups with Amazon Aurora PostgreSQL version 19 beta 4 in the A
 関連リンク:
 - [user guide](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-data-groups.html)
 
-## 03. Announcing database cluster groups for Amazon Aurora MySQL (Preview)
+## 04. Announcing database cluster groups for Amazon Aurora MySQL (Preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 00:00（PT）
@@ -57,7 +72,7 @@ To learn more, see database cluster groups for Aurora. Get started with database
 - [database cluster groups for Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/databaseclustergroups.html)
 - [RDS console](https://console.aws.amazon.com/rds/)
 
-## 04. Aurora PostgreSQL now supports integration with Amazon S3 Tables (Preview)
+## 05. Aurora PostgreSQL now supports integration with Amazon S3 Tables (Preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 00:00（PT）
@@ -74,7 +89,7 @@ You can configure an integration through the Amazon RDS console, AWS CLI, AWS SD
 関連リンク:
 - [documentation](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/s3tables-integration.html)
 
-## 05. Announcing database branching for Amazon Aurora PostgreSQL (Preview)
+## 06. Announcing database branching for Amazon Aurora PostgreSQL (Preview)
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 08:00（PT）
@@ -89,7 +104,7 @@ Database branching is available in preview for Aurora PostgreSQL versions 17 and
 関連リンク:
 - [Aurora User Guide.](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching.html)
 
-## 06. AWS Ops Agent adds expertise for networking, AI, FinOps, and architecture
+## 07. AWS Ops Agent adds expertise for networking, AI, FinOps, and architecture
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 00:00（PT）
@@ -111,7 +126,7 @@ To get started, turn on these capabilities in your Agent Space, or download the 
 - [AWS Ops Agent Tools repository.](https://aws.github.io/tools-for-devops-agent/)
 - [release history](https://docs.aws.amazon.com/devopsagent/latest/userguide/whats-new.html)
 
-## 07. AWS Ops Agent adds constellations for cross-team incident response
+## 08. AWS Ops Agent adds constellations for cross-team incident response
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 00:00（PT）
@@ -127,7 +142,7 @@ See the latest AWS Ops Agent features on the release history page. For the list 
 - [release history](https://docs.aws.amazon.com/devopsagent/latest/userguide/whats-new.html)
 - [supported Regions table](https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent-supported-regions.html)
 
-## 08. AWS Ops Agent adds directed mitigation plans to speed up incident response
+## 09. AWS Ops Agent adds directed mitigation plans to speed up incident response
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 00:00（PT）
@@ -143,7 +158,7 @@ See all the latest AWS Ops Agent features on the release history page. For the l
 - [release history](https://docs.aws.amazon.com/devopsagent/latest/userguide/whats-new.html)
 - [supported Regions table](https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent-supported-regions.html)
 
-## 09. AWS Ops Agent integrates with Well-Architected optimization
+## 10. AWS Ops Agent integrates with Well-Architected optimization
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 00:00（PT）
@@ -163,7 +178,7 @@ Get started here.
 - [supported Regions table](https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent-supported-regions.html?refid=77f1fbea-4ad5-4c1d-b16e-e5634ca5086e)
 - [here](https://us-east-1.console.aws.amazon.com/wellarchitected/home?region=us-east-1#/)
 
-## 10. AWS Ops Agent for FinOps (Preview. Formerly known as AWS FinOps Agent) now works across your AWS Organization
+## 11. AWS Ops Agent for FinOps (Preview. Formerly known as AWS FinOps Agent) now works across your AWS Organization
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 00:24（PT）
@@ -181,7 +196,7 @@ AWS Ops Agent for FinOps is available in preview in US East (N. Virginia). To ge
 - [site](https://aws.amazon.com/finops-agent/)
 - [documentation](https://docs.aws.amazon.com/finops-agent/)
 
-## 11. Simplify your network operations with AWS Ops Agent for networking, now available in preview
+## 12. Simplify your network operations with AWS Ops Agent for networking, now available in preview
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 04:00（PT）
@@ -205,7 +220,7 @@ AWS Ops Agent for networking is available in preview at no charge in select AWS 
 - [AWS Regions](https://docs.aws.amazon.com/network-manager/latest/ops-agent-networking/ops-agent-networking-supported-regions.html)
 - [console](https://signin.aws.amazon.com/signin?redirect_uri=https%3A%2F%2Fus-east-1.console.aws.amazon.com%2Faidevops%2Fhome%3Fca-oauth-flow-id%3D268c%26hashArgs%3D%2523%26isauthcode%3Dtrue%26oauthStart%3D1795985193125%26region%3Dus-east-1%26state%3DhashArgsFromTB_us-east-1_3bca8e074496e75e&client_id=arn%3Aaws%3Asignin%3A%3A%3Aconsole%2Fcloudsmith&forceMobileApp=0&oauth_region=us-east-1&code_challenge=3psxCYjhuJh9xbg6TUbnDrLV39m7Vs7uSMWnNtE-nJ0&code_challenge_method=SHA-256)
 
-## 12. AWS Ops Agent code change risk analysis is now generally available
+## 13. AWS Ops Agent code change risk analysis is now generally available
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 08:00（PT）
