@@ -1,4 +1,4 @@
-# AWS アップデート 2026-12-02（PT）  13 件
+# AWS アップデート 2026-12-02（PT）  14 件
 
 取得元: 公開 RSS
 
@@ -196,31 +196,7 @@ AWS Ops Agent for FinOps is available in preview in US East (N. Virginia). To ge
 - [site](https://aws.amazon.com/finops-agent/)
 - [documentation](https://docs.aws.amazon.com/finops-agent/)
 
-## 12. Simplify your network operations with AWS Ops Agent for networking, now available in preview
-
-- 機械翻訳の見出し: （なし）
-- 公開: 2026-12-02 04:00（PT）
-- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/announcing-AWS-ops-agent-for-networking-preview/
-
-Today, AWS announces the preview of AWS Ops Agent for networking, an AWS networking specialist in AWS Ops Agent that helps you troubleshoot connectivity, strengthen network security, and improve network resiliency across all your accounts and Regions. It quickly gives you accurate, verified answers to networking questions, at the scale of your entire network, so they can resolve issues faster and prevent future ones.
-
-Until now, AWS Ops Agent answered networking questions by gathering resource configuration by making individual AWS API calls, and correlating with AWS CloudTrail changes, metrics, and logs. With the networking specialist, AWS Ops Agent improves the accuracy, efficiency, and confidence of its reasoning. It does so by applying AWS networking runbooks and best practices learned from real AWS networking incidents, builds a topology of your network ahead of time to answer faster across thousands of Amazon Virtual Private Clouds (Amazon VPCs) across accounts and Regions, and uses automated reasoning to verify paths rather than infer them.
-
-You can ask questions such as:
-
-・"Why did payments slow down after the routing change?" The specialist uses networking runbooks to find that a firewall had expired idle connections, so requests retried, a cause a route check would miss.
-
-・"Can any of my AWS WAF WebACLs be bypassed?" The specialist analyzes your network to raise findings for firewall configurations that don't meet AWS best practices and prioritizes them based on Internet reachability.
-
-・"Is my development VPC isolated from my production VPC?" Automated reasoning checks every path between them and shows where isolation breaks or confirms that it holds, so the answer is verified.
-
-AWS Ops Agent for networking is available in preview at no charge in select AWS Regions. To get started, add the Networking specialist to your Agent Space in the AWS Ops Agent console.
-
-関連リンク:
-- [AWS Regions](https://docs.aws.amazon.com/network-manager/latest/ops-agent-networking/ops-agent-networking-supported-regions.html)
-- [console](https://signin.aws.amazon.com/signin?redirect_uri=https%3A%2F%2Fus-east-1.console.aws.amazon.com%2Faidevops%2Fhome%3Fca-oauth-flow-id%3D268c%26hashArgs%3D%2523%26isauthcode%3Dtrue%26oauthStart%3D1795985193125%26region%3Dus-east-1%26state%3DhashArgsFromTB_us-east-1_3bca8e074496e75e&client_id=arn%3Aaws%3Asignin%3A%3A%3Aconsole%2Fcloudsmith&forceMobileApp=0&oauth_region=us-east-1&code_challenge=3psxCYjhuJh9xbg6TUbnDrLV39m7Vs7uSMWnNtE-nJ0&code_challenge_method=SHA-256)
-
-## 13. AWS Ops Agent code change risk analysis is now generally available
+## 12. AWS Ops Agent code change risk analysis is now generally available
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 08:00（PT）
@@ -241,3 +217,33 @@ Code change risk analysis is available in all commercial AWS Regions where AWS O
 - [AWS Regions](https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent-supported-regions.html)
 - [pricing page](https://aws.amazon.com/devops-agent/pricing/)
 - [User Guide](https://docs.aws.amazon.com/devopsagent/latest/userguide/working-with-devops-agent-code-change-risk-analysis-index.html)
+
+## 13. AWS Cloud WAN now supports Policy Dry Run
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-02 12:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cloud-wan-policy-dry-run/
+
+AWS Cloud WAN now supports Policy Dry Run. You can preview the impact of a core network policy change before it goes live. As global networks grow across Regions, segments, and hybrid connections, one policy update can affect connectivity everywhere. Dry Run lets you validate changes safely, catch misconfigurations before they cause outages, and make changes to your network with confidence.
+
+Dry Run compares the routes your new policy version would produce with the routes in effect today, in every segment, network function group, and edge location. It marks each route as added, removed, modified, or unmodified, and flags overlapping routes. For a network-wide view, you can onboard AWS Ops Agent for networking to get an impact summary of the Regions, attachments, and routes that change, broken down by segment. You can also ask Network Agent more detailed questions about your latest dry run. Dry Run is read-only. It never changes how traffic is forwarded, and it doesn't block deployment. Core network owners can run it on any policy version that's ready to deploy, using the AWS Console, AWS CLI, or AWS SDKs.
+
+AWS Cloud WAN Policy Dry Run is available in all AWS Regions where AWS Cloud WAN is available. To learn more, see the AWS Cloud WAN User Guide.
+
+関連リンク:
+- [AWS Cloud WAN User Guide](https://docs.aws.amazon.com/network-manager/latest/cloudwan/what-is-cloudwan.html#cloudwan-policy-dry-run-impact-summary)
+
+## 14. AWS Cloud WAN now supports Policy Dry Run
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-02 04:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/announcing-AWS-ops-agent-for-networking-preview/
+
+AWS Cloud WAN now supports Policy Dry Run. You can preview the impact of a core network policy change before it goes live. As global networks grow across Regions, segments, and hybrid connections, one policy update can affect connectivity everywhere. Dry Run lets you validate changes safely, catch misconfigurations before they cause outages, and make changes to your network with confidence.
+
+Dry Run compares the routes your new policy version would produce with the routes in effect today, in every segment, network function group, and edge location. It marks each route as added, removed, modified, or unmodified, and flags overlapping routes. For a network-wide view, you can onboard AWS Ops Agent for networking to get an impact summary of the Regions, attachments, and routes that change, broken down by segment. You can also ask Network Agent more detailed questions about your latest dry run. Dry Run is read-only. It never changes how traffic is forwarded, and it doesn't block deployment. Core network owners can run it on any policy version that's ready to deploy, using the AWS Console, AWS CLI, or AWS SDKs.
+
+AWS Cloud WAN Policy Dry Run is available in all AWS Regions where AWS Cloud WAN is available. To learn more, see the AWS Cloud WAN User Guide.
+
+関連リンク:
+- [AWS Cloud WAN User Guide](https://docs.aws.amazon.com/network-manager/latest/cloudwan/what-is-cloudwan.html#cloudwan-policy-dry-run-impact-summary)
