@@ -3,7 +3,7 @@
   "icon": "cloudformation",
   "kind": "機能強化",
   "title": "CloudFormation が 206 種類のリソースタイプを追加",
-  "lead": "**88 サービス**にわたる**206 種類**を追加し、対応の穴をふさいだ。AWS Cloud Control API も新しいタイプすべてに対応する。",
+  "lead": "**88 サービス**にわたる **206 種類**を追加し、対応の穴をふさいだ。AWS Cloud Control API も新しいタイプすべてに対応する。",
   "points": [
     {
       "head": "何が変わった",

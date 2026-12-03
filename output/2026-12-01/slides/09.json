@@ -22,7 +22,7 @@
        {"from": "pol", "to": "tool", "label": "許可時"},
        {"from": "pol", "to": "prov", "dir": "both", "accent": true, "label": "検出結果", "dx": 50}
      ],
-     "caption": "対応: Check Point Lakera Guard、Netskope AI Guardrails、Rubrik Agent Cloud、SentinelOne Prompt Security、Zscaler AI Guard（CrowdStrike は近日対応）"},
+     "caption": "対応：Check Point Lakera Guard、Netskope AI Guardrails、Rubrik Agent Cloud、SentinelOne Prompt Security、Zscaler AI Guard（CrowdStrike は近日対応）"},
   "facts": [
     {"label": "提供状況", "value": "一般提供"},
     {"label": "リージョン", "value": "AgentCore policy の対応リージョン"},

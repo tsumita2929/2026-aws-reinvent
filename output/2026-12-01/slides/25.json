@@ -14,7 +14,7 @@
   "visual": [
     {"type": "metrics", "items": [
       {"value": "15以上", "label": "規制フレームワーク", "note": "独自のフレームワークも追加可"},
-      {"value": "4,000以上", "label": "コントロール"},
+      {"value": "4,000以上", "label": "統制"},
       {"value": "600以上", "label": "対応する AWS リソース"}]},
     {"type": "regions",
       "new": ["us-east-1", "us-west-2", "ap-southeast-2", "ap-northeast-1", "eu-west-1"],

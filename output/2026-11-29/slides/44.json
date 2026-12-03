@@ -44,7 +44,7 @@
       {
         "id": "idp",
         "box": true,
-        "label": "既存の IdP\n(Okta など)",
+        "label": "既存の IdP\n（Okta など）",
         "col": 3,
         "row": 1
       },

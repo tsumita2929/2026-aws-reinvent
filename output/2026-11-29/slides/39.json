@@ -2,7 +2,7 @@
   "service": "AWS Systems Manager",
   "icon": "systems-manager",
   "kind": "一般提供",
-  "title": "Cloud Extensions が GA、AWS への呼び出しを手元で応答",
+  "title": "Cloud Extensions が GA、AWS への呼び出しに手元で応答",
   "lead": "Lambda 関数や OCI 準拠コンテナの**横で動く**軽量コンポーネント。AWS サービスへの呼び出しの多くを、ローカルキャッシュから**マイクロ秒**で返す。",
   "points": [
     {

@@ -35,14 +35,14 @@
       {
         "id": "cfn",
         "icon": "cloudformation",
-        "label": "AWS CloudFormation\n(CDK・SAM も)",
+        "label": "AWS CloudFormation\n（CDK・SAM も）",
         "col": 2,
         "row": 1
       },
       {
         "id": "ctl",
         "box": true,
-        "label": "事前コントロール\n(88 個追加)",
+        "label": "事前コントロール\n（88 個追加）",
         "col": 3,
         "row": 1,
         "badge": "NEW"
@@ -96,7 +96,7 @@
         "route": "vh"
       }
     ],
-    "caption": "例: まだトラフィックのある DynamoDB テーブルを消すと、変更セットで指摘される"
+    "caption": "例：まだトラフィックのある DynamoDB テーブルを消すと、変更セットで指摘される"
   },
   "facts": [
     {

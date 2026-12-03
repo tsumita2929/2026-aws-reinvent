@@ -28,6 +28,6 @@
   "facts": [
     {"label": "提供状況", "value": "一般提供"},
     {"label": "リージョン", "value": "15 リージョン"},
-    {"label": "料金", "value": "従来の侵入テストと同じ"}
+    {"label": "料金", "value": "Continuum の侵入テストと同じ"}
   ]
 }

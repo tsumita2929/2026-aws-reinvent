@@ -15,7 +15,7 @@
     },
     {
       "head": "使い方",
-      "text": "SageMaker AI Studio で検索・注釈付け・再利用。監査チームは S3 tables の資産とリネージを Athena などから SQL で調べる。"
+      "text": "SageMaker AI Studio で検索・注釈付け・再利用。監査チームは S3 Tables の資産とリネージを Athena などから SQL で調べる。"
     }
   ],
   "visual": {

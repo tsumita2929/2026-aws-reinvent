@@ -2,7 +2,7 @@
   "service": "Amazon Bedrock AgentCore",
   "icon": "agentcore",
   "kind": "新機能",
-  "title": "AgentCore Runtime が Strands Box に対応",
+  "title": "AgentCore runtime が Strands Box に対応",
   "lead": "AI エージェントを閉じ込め、**Dogwood** のポリシーで行動を制御する OSS サンドボックス。手作業だったクラウドでの実行が**数コマンド**に。",
   "points": [
     {"head": "何が変わった", "text": "AgentCore CLI で最初から Box で動くプロジェクトを作り、本番と同じポリシーでローカルテストしてそのままデプロイできる。"},

@@ -14,7 +14,7 @@
       {"id": "up", "icon": "client", "label": "アップロード元", "col": 1, "row": 1},
       {"id": "s3", "icon": "amazon-simple-storage-service-bucket", "label": "汎用バケット", "col": 2, "row": 1},
       {"id": "evt", "box": true, "label": "PartUploaded\nイベント通知", "col": 3, "row": 1, "badge": "NEW"},
-      {"id": "app", "icon": "generic-application", "label": "後続の処理\n(トランスコードなど)", "col": 3, "row": 2}
+      {"id": "app", "icon": "generic-application", "label": "後続の処理\n（トランスコードなど）", "col": 3, "row": 2}
     ],
     "edges": [
       {"from": "up", "to": "s3", "step": 1, "label": "パート送信"},

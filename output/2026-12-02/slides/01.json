@@ -8,7 +8,7 @@
   "lead": "Amazon Bedrock 経由で提供し、**推論は顧客自身のデータセンター内**で動く。厳しい規制・データ主権の要件があるワークロード向け。",
   "points": [
     {"head": "何が変わった", "text": "顧客のデータセンターに置く専用・フルマネージドの AI 基盤で、**Anthropic Claude** と **OpenAI** のモデルを提供。"},
-    {"head": "うれしい点", "text": "使い慣れた Bedrock の API で、推論・エージェント・コーディングなどのアプリを推論を外に出さずに作れる。"},
+    {"head": "うれしい点", "text": "使い慣れた Bedrock の API で、エージェントやコーディングなどの AI アプリを、推論を自社データセンター内に保ったまま作れる。"},
     {"head": "注意", "text": "使えるモデルは地域（geography）によって異なる。"}
   ],
   "visual": {"type": "architecture", "grid": [4, 2],
@@ -26,7 +26,7 @@
       {"from": "models", "to": "acc"},
       {"from": "acc", "to": "nitro", "dir": "none", "dashed": true, "dim": true}
     ],
-    "caption": "Nitro System が AWS のオペレーターやモデル提供者からの機密データへのアクセスを防ぐ"},
+    "caption": "Nitro System が AWS のオペレーターやモデル提供者による機密データへのアクセスを防ぐ"},
   "facts": [
     {"label": "モデル", "value": "Anthropic Claude、OpenAI"},
     {"label": "提供", "value": "地域によりモデルが異なる"}

@@ -6,7 +6,7 @@
   "lead": "Pod ごとのワークロードに**検証可能な ID** を付与。どのロールを使っても ID は変わらず、AWS の内外で 1 つの ID で監査できる。",
   "points": [
     {"head": "何が変わった", "text": "これまでは IAM ロールで Pod の権限を決めるだけだった。今後はワークロード自身の ID で特定のワークロードに権限を与えられる。"},
-    {"head": "仕組み", "text": "**SPIFFE** 準拠。EKS が Pod を検証してから発行し、JWT・X.509 の短期の認証情報は自動で更新される。"},
+    {"head": "仕組み", "text": "**SPIFFE** 準拠。EKS が Pod を検証してから ID が発行され、JWT・X.509 の短期の認証情報は自動で更新される。"},
     {"head": "使うには", "text": "IAM で設定してから、EKS Pod Identity で有効にする（コンソール・CLI・API・CloudFormation）。"}
   ],
   "visual": {"type": "architecture", "grid": [4, 2],

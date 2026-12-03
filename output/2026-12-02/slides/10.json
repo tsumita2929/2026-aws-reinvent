@@ -6,7 +6,7 @@
   "lead": "AWS Support の Well-Architected optimization で、**コスト・セキュリティ・回復性・性能**の推奨事項を出す。",
   "points": [
     {"head": "何が変わった", "text": "事業目標・影響・手間で推奨を優先付けし、対応できる修正は **SSM ランブック**で自動化できる。"},
-    {"head": "IaC にも", "text": "CloudFormation・Terraform・CDK のファイルを上げると、IaC への具体的な推奨が得られる。"},
+    {"head": "IaC にも", "text": "CloudFormation・Terraform・CDK のファイルをアップロードすると、IaC への具体的な推奨が得られる。"},
     {"head": "注意", "text": "Business+・Enterprise・Unified Operations のサポートプランでは追加料金なしで含まれる。"}
   ],
   "visual": {"type": "architecture", "grid": [4, 2],

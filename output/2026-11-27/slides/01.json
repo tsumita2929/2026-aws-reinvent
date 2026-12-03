@@ -18,7 +18,7 @@
     {"type": "architecture", "grid": [4, 1],
      "groups": [{"kind": "aws-cloud", "cells": [2, 1, 4, 1]}],
      "nodes": [
-       {"id": "agent", "icon": "generic-application", "label": "AI エージェント\n(GraphRAG など)", "col": 1, "row": 1},
+       {"id": "agent", "icon": "generic-application", "label": "AI エージェント\n（GraphRAG など）", "col": 1, "row": 1},
        {"id": "g1", "icon": "neptune", "label": "グラフ A\n稼働中", "col": 2, "row": 1, "badge": "NEW"},
        {"id": "g2", "icon": "neptune", "label": "グラフ B\nゼロに縮小", "col": 3, "row": 1},
        {"id": "g3", "icon": "neptune", "label": "グラフ C\nゼロに縮小", "col": 4, "row": 1}
@@ -26,5 +26,5 @@
      "edges": [{"from": "agent", "to": "g1", "label": "クエリ", "accent": true}],
      "caption": "会話・タスクごとに 1 グラフ。使っていないグラフには稼働料金がかからない"}
   ],
-  "facts": [{"label": "提供状況", "value": "一般提供 (GA)"}]
+  "facts": [{"label": "提供状況", "value": "一般提供（GA）"}]
 }

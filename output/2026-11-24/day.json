@@ -1,4 +1,4 @@
 {
   "headline": "OpenSearch の新エンジンが分散 JOIN に対応、RDS for SQL Server は DB 数上限 500 に",
-  "summary": "OpenSearch Service の新エンジンが**分散 JOIN とクエリ DSL** に対応しました。RDS for SQL Server は 1 インスタンスあたりの DB 数上限が **100 から 500** に上がり、CloudFormation は 206 種類のリソースタイプを追加しました。"
+  "summary": "OpenSearch Service の新エンジンが**分散 JOIN とquery DSL** に対応しました。RDS for SQL Server は 1 インスタンスあたりの DB 数上限が **100 から 500** に上がり、CloudFormation は 206 種類のリソースタイプを追加しました。"
 }

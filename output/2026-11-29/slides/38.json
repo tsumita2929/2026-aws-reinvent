@@ -28,7 +28,7 @@
       {
         "id": "app",
         "icon": "generic-application",
-        "label": "アプリ\n(OTel プロファイラ)",
+        "label": "アプリ\n（OTel プロファイラ）",
         "col": 1,
         "row": 1
       },

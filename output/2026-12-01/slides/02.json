@@ -6,7 +6,7 @@
   "lead": "オープンソースの **Redshift extension for DuckDB** が登場。結果は DuckDB の relation で返り、ローカルのファイルと**同じ文で結合**できる。",
   "points": [
     {"head": "何が変わった", "text": "ローカルの DuckDB セッションから Redshift の SQL を実行できる。provisioned クラスターと Redshift Serverless の両方に対応。"},
-    {"head": "うれしい点", "text": "1 台に収まらないクエリをデータを動かさずに Redshift へ。S3 へ書き出して DuckDB で読んでいたテーブルも、最新のまま直接引ける。"},
+    {"head": "うれしい点", "text": "1 台に収まらないクエリを、データを動かさずに Redshift へ。S3 へ書き出して DuckDB で読んでいたテーブルも、最新のまま直接引ける。"},
     {"head": "使うには", "text": "DuckDB に aws.amazon.com の拡張リポジトリを登録し、`LOAD redshift FROM aws.amazon.com` を実行する。"}
   ],
   "visual": {"type": "architecture", "grid": [4, 2],

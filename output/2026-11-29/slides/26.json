@@ -58,7 +58,7 @@
         {
           "id": "kiro",
           "box": true,
-          "label": "Kiro セッション\n(複数を並行)",
+          "label": "Kiro セッション\n（複数を並行）",
           "col": 3.8,
           "row": 1,
           "badge": "NEW"

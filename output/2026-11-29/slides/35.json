@@ -54,7 +54,7 @@
       {
         "id": "agent",
         "box": true,
-        "label": "AI エージェント\n(サンドボックス)",
+        "label": "AI エージェント\n（サンドボックス）",
         "col": 3,
         "row": 1,
         "badge": "NEW"
@@ -62,7 +62,7 @@
       {
         "id": "bedrock",
         "icon": "bedrock",
-        "label": "Amazon Bedrock\n(自社アカウント)",
+        "label": "Amazon Bedrock\n（自社アカウント）",
         "col": 4,
         "row": 1
       },

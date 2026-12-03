@@ -3,9 +3,9 @@
   "icon": "agentcore",
   "kind": "新機能",
   "title": "AgentCore でエージェントごとのコストが見える",
-  "lead": "セッション・トレース・span 単位の**推定コストをほぼリアルタイム**に。AgentCore Evaluations は組み込み評価が**10 分の 1 の料金**に。",
+  "lead": "セッション・トレース・span 単位の**推定コストをほぼリアルタイム**に。AgentCore Evaluations は組み込み評価が **10 分の 1 の料金**に。",
   "points": [
-    {"head": "何が見える", "text": "Observability で推定コストを、モデル推論・compute・memory・gateway・tools の内訳つきで表示。CloudWatch アラームも設定できる。"},
+    {"head": "何が見える", "text": "Observability で推定コストを、モデル推論・compute・memory・gateway・tools の内訳付きで表示。CloudWatch アラームも設定できる。"},
     {"head": "組織全体", "text": "AWS Agent Registry で、アカウントをまたいだエージェントのコストと利用状況を 1 か所に。対象は AgentCore Runtime のエージェント。"},
     {"head": "注意", "text": "コストの表示は 2 つともプレビューで、オレゴン・バージニア北部・オハイオのみ。"}
   ],

@@ -15,7 +15,7 @@
     },
     {
       "head": "使うには",
-      "text": "OpenAI の **Daybreak access** に登録が必要。承認後、アカウントチームと AWS でのアクセスを申請する。"
+      "text": "OpenAI の **Daybreak access** に登録が必要。承認後は、アカウントチームと連携して AWS でのアクセスを申請する。"
     }
   ],
   "visual": {

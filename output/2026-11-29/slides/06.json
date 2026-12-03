@@ -4,7 +4,7 @@
   "category": "Analytics",
   "kind": "新機能",
   "title": "AWS Glue Data Catalog がリネージを自動で記録",
-  "lead": "ジョブが読み書きしたデータを**列単位**で記録し、データと AI アセットの依存グラフにまとめる。SageMaker AI と対応版の EMR・Glue では**既定でオン**。",
+  "lead": "ジョブが読み書きしたデータを**列レベル**で記録し、データと AI アセットの依存グラフにまとめる。SageMaker AI と対応版の EMR・Glue では**既定でオン**。",
   "points": [
     {
       "head": "何が変わった",
@@ -16,7 +16,7 @@
     },
     {
       "head": "使うには",
-      "text": "Glue コンソールか GDC の API で依存グラフを参照。リネージのシステムテーブルを有効にすれば SQL でも分析できる。"
+      "text": "Glue コンソールか Data Catalog の API で依存グラフを参照。リネージのシステムテーブルを有効にすれば SQL でも分析できる。"
     }
   ],
   "visual": {
@@ -58,7 +58,7 @@
       {
         "id": "graph",
         "icon": "console",
-        "label": "依存グラフ\n(コンソール / API)",
+        "label": "依存グラフ\n（コンソール / API）",
         "col": 4,
         "row": 1
       },

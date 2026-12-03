@@ -6,7 +6,7 @@
   "lead": "ホスティング、**PostgreSQL**、認証、自動生成の Data API を 1 サービスで。コードから公開 URL まで **1 分以内**。",
   "points": [
     {"head": "何が変わった", "text": "Next.js・SvelteKit・Astro などの SSR に対応。ホスティング・DB・サインインを**月額プラン 1 つ**で、席ごとの料金なし。"},
-    {"head": "うれしい点", "text": "Kiro や Claude Code などの AI エージェントが、別の事業者をつながずに DB とサインインを足せる。プレビュー環境には専用の DB。"},
+    {"head": "うれしい点", "text": "Kiro や Claude Code などの AI エージェントが、他社のサービスをつながずに DB とサインインを足せる。プレビュー環境には専用の DB。"},
     {"head": "使うには", "text": "エージェントに手順のドキュメントを渡すか、Amplify CLI・コンソールから。既存の Amplify アプリはコード変更なしで動き続ける。"}
   ],
   "visual": [

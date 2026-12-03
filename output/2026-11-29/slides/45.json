@@ -28,7 +28,7 @@
       {
         "id": "idp",
         "box": true,
-        "label": "IdP\n(Okta など)",
+        "label": "Okta などの\nIdP",
         "col": 1,
         "row": 1
       },

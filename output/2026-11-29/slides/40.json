@@ -3,15 +3,15 @@
   "icon": "transform",
   "kind": "プレビュー",
   "title": "メインフレームのモダナイズで要件からアプリを自動ビルド",
-  "lead": "**modernization build agent** が、承認済みの要件と推奨アーキテクチャから、業務機能 1 つから**アプリ全体まで 1 回の自動ビルド**で作る。",
+  "lead": "**modernization build agent** が、承認済みの要件と推奨アーキテクチャをもとに、業務機能 1 つから**アプリ全体まで 1 回の自動ビルド**で作る。",
   "points": [
     {
       "head": "何が変わった",
       "text": "これまではコーディングエージェントでサービスを個別に作り、受け渡しを手で調整。その途中で業務ルールが抜け落ちることがあった。"
     },
     {
-      "head": "しくみ",
-      "text": "エージェントが並列にビルドし、要件から先に作った受け入れテストで全変更を検証。各要件が実装済みか、判断待ちかをレポートで示す。"
+      "head": "仕組み",
+      "text": "エージェントが並列にビルドし、要件をもとに先に作った受け入れテストで全変更を検証。各要件が実装済みか、判断待ちかをレポートで示す。"
     },
     {
       "head": "使うには",
@@ -57,7 +57,7 @@
       {
         "id": "s3",
         "icon": "amazon-simple-storage-service-bucket",
-        "label": "S3 バケット\n(コード・レポート)",
+        "label": "S3 バケット\n（コード・レポート）",
         "col": 4,
         "row": 2
       }
@@ -84,7 +84,7 @@
         "accent": true
       }
     ],
-    "caption": "MCP 対応エージェントの例: Kiro、Claude Code、OpenAI Codex、Cursor、Devin"
+    "caption": "MCP 対応エージェントの例：Kiro、Claude Code、OpenAI Codex、Cursor、Devin"
   },
   "facts": [
     {

@@ -7,7 +7,7 @@
   "points": [
     {"head": "うれしい点", "text": "機能開発・デバッグ・コードのモダナイズや、複数ステップの自動化に。重みが公開され、SageMaker AI でのファインチューニングもできる。"},
     {"head": "データの扱い", "text": "zero data retention・zero operator access。プロンプトと出力はモデルの学習に使われず、出力は IP 補償の対象。"},
-    {"head": "注意", "text": "提供は US と Global のクロスリージョン推論。Global は EU やアジア太平洋に送られることがある。中国では使えない。"}
+    {"head": "注意", "text": "提供は US と Global のクロスリージョン推論。Global では EU やアジア太平洋に送られることがある。中国では使えない。"}
   ],
   "visual": [
     {"type": "tiles", "cols": 3, "title": "使い方の選択肢", "items": [

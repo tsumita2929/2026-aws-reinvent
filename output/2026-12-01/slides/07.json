@@ -6,8 +6,8 @@
   "lead": "OpenAI の Daybreak から **GPT-6 Cyber**・GPT-6 Sol・GPT-6 Luna の 3 モデル。対象の顧客が、防御のためのセキュリティ業務に使える。",
   "points": [
     {"head": "何が変わった", "text": "Blue は脆弱性発見・検知エンジニアリング・インシデント対応に。Red は脆弱性研究やエクスプロイト再現など、認可済みの高度な作業に。"},
-    {"head": "データの扱い", "text": "推論中はチップで zero-operator access。GPT-6 Cyber は PSP（プレビュー）で、安全審査用の入出力を自分の S3・KMS キーで保管できる。"},
-    {"head": "注意", "text": "OpenAI の Daybreak access への登録が必要。承認後、アカウントチームと AWS 側のアクセスを申請する。"}
+    {"head": "データの扱い", "text": "zero-operator access をチップで強制。GPT-6 Cyber は Private Safety Processing（プレビュー）で、審査用の入出力を自分の S3・KMS キーで保管。"},
+    {"head": "注意", "text": "OpenAI の Daybreak access への登録が必要。承認後は、アカウントチームと連携して AWS 側のアクセスを申請する。"}
   ],
   "visual": [
     {"type": "bars", "title": "ExploitGym のスコア", "items": [

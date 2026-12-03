@@ -7,7 +7,7 @@
   "lead": "AWS 組織で動く**すべてのエージェント**を 1 画面に。リスクシグナル、**ワンクリックの隔離**、discovery policies で統制する。",
   "points": [
     {"head": "何が変わった", "text": "自動検出の対象に Amazon Quick・Amazon EKS・AWS DevOps Agent が加わる。EKS は deployment に予約ラベルを付けて登録する。"},
-    {"head": "統制の手段", "text": "AgentCore Runtime のエージェントを 1 クリックか API で隔離し、実行中のセッションを終了・新規を遮断。独自のリスクデータも承認に使える。"},
+    {"head": "統制の手段", "text": "AgentCore runtime のエージェントをワンクリックか API で隔離し、実行中のセッションを終了・新規を遮断。独自のリスクデータも承認に使える。"},
     {"head": "注意", "text": "Continuum 連携による shadow agents の表示、workload identity、コストと利用状況の表示はプレビュー。"}
   ],
   "visual": {"type": "tiles", "cols": 3, "title": "fleet view で見えるエージェント",

@@ -2,7 +2,7 @@
   "service": "Amazon OpenSearch Service",
   "icon": "opensearch",
   "kind": "新機能",
-  "title": "OpenSearch の新エンジンが分散 JOIN とクエリ DSL に対応",
+  "title": "OpenSearch の新エンジンが分散 JOIN と query DSL に対応",
   "lead": "PPL / SQL の **1 クエリ**で、エラーログをトレースやデプロイ情報と結び付けられる。関連データを 1 つのインデックスに**コピーする必要がない**。",
   "points": [
     {

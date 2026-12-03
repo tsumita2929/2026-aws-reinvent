@@ -78,7 +78,7 @@
       {
         "id": "vault",
         "icon": "aws-backup-backup-vault",
-        "label": "ボールト\n(標準 / エアギャップ)",
+        "label": "ボールト（標準 /\nエアギャップ）",
         "col": 4,
         "row": 1.5
       }

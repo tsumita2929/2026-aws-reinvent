@@ -3,7 +3,7 @@
   "icon": "aws-devops-agent",
   "kind": "プレビュー",
   "title": "Ops Agent for FinOps が組織全体に対応",
-  "lead": "旧 AWS FinOps Agent。管理アカウントか委任管理者から**1 つのエージェントで組織全体**のコストを調べられる。",
+  "lead": "旧 AWS FinOps Agent。管理アカウントか委任管理者から **1 つのエージェントで組織全体**のコストを調べられる。",
   "points": [
     {"head": "何が変わった", "text": "メンバーアカウントのコスト・使用量に読み取り専用でアクセス。調査には CloudWatch と CloudTrail も使う。"},
     {"head": "新しい機能", "text": "CUR を使い、リソース別・タグ別など**明細レベル**で自然言語の質問に回答。Savings Plans の推奨・購入分析も。"},

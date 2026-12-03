@@ -30,7 +30,7 @@
   if (today && start && end) {
     var label = '', live = false;
     if (today < start) label = '開幕まであと ' + (dayNumber(start) - dayNumber(today)) + ' 日';
-    else if (today > end) label = '閉幕しました';
+    else if (today > end) label = '閉幕';
     else { label = 'Day ' + (dayNumber(today) - dayNumber(start) + 1) + ' 開催中'; live = true; }
     document.querySelectorAll('[data-event-state]').forEach(function (node) {
       node.textContent = label;
