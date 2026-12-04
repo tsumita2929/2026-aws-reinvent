@@ -1,1 +1,32 @@
-{"skip": "発表ページの URL と内容が変わった（同じ発表を 13 番で解説）"}
+{
+  "service": "AWS Cloud WAN",
+  "icon": "aws-cloud-wan",
+  "kind": "新機能",
+  "title": "AWS Cloud WAN でポリシー変更を事前に試せるように",
+  "lead": "Policy Dry Run で、コアネットワークポリシーの変更が**反映前に**経路へどう影響するかを確かめられる。",
+  "points": [
+    {"head": "何が変わった", "text": "新しいポリシーで生じる経路を現在の経路と比べ、追加・削除・変更・変更なしに分類。重複する経路も知らせる。"},
+    {"head": "うれしい点", "text": "1 つの変更が全体の接続に響くグローバルなネットワークで、設定ミスを障害になる前に見つけられる。"},
+    {"head": "注意", "text": "**読み取り専用**で、転送には影響せずデプロイも止めない。デプロイ可能なポリシーバージョンが対象。"}
+  ],
+  "visual": [
+    {"type": "architecture", "grid": [4, 1],
+     "nodes": [
+       {"id": "new", "box": true, "label": "新しい\nポリシーバージョン", "col": 1, "row": 1},
+       {"id": "dry", "box": true, "label": "Policy\nDry Run", "col": 2.5, "row": 1, "badge": "NEW"},
+       {"id": "cur", "box": true, "label": "現在\n有効な経路", "col": 4, "row": 1, "dim": true}
+     ],
+     "edges": [
+       {"from": "new", "to": "dry", "label": "経路を算出", "accent": true},
+       {"from": "cur", "to": "dry", "label": "比較"}
+     ],
+     "caption": "セグメント・network function group・エッジロケーションごとに比較"},
+    {"type": "tiles", "cols": 4, "title": "経路ごとの分類", "items": [
+      {"label": "追加"}, {"label": "削除"}, {"label": "変更"}, {"label": "変更なし"}]}
+  ],
+  "facts": [
+    {"label": "リージョン", "value": "Cloud WAN の全提供リージョン"},
+    {"label": "使い方", "value": "コンソール・CLI・SDK"}
+  ],
+  "note": "AWS Ops Agent for networking を使うとリージョン・アタッチメント・経路の変化をセグメント別に要約でき、Network Agent に質問もできる（スライドでは省略）。料金は発表に記載なし"
+}

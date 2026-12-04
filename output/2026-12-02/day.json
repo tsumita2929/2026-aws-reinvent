@@ -1,4 +1,4 @@
 {
-  "headline": "AI Factories に Claude と OpenAI、Aurora のブランチ機能など 13 件",
-  "summary": "注目は、顧客のデータセンターで Claude と OpenAI のモデルを使える **AWS AI Factories**、本番 DB を分岐して試せる **Aurora PostgreSQL のブランチ機能**（プレビュー）、Aurora PostgreSQL から S3 Tables への自動複製、AWS Ops Agent のコード変更リスク分析の一般提供です。**AWS Ops Agent** 関連は 6 件、Amazon Aurora 関連は 4 件です。ほかに AWS Cloud WAN のポリシー変更を事前に試せる機能や、Amazon SES が他リージョンの共有 IP から送信できる機能も加わりました。"
+  "headline": "AI Factories に Claude と OpenAI、Aurora のブランチ機能など 14 件",
+  "summary": "注目は、顧客のデータセンターで Claude と OpenAI のモデルを使える **AWS AI Factories**、本番 DB を分岐して試せる **Aurora PostgreSQL のブランチ機能**（プレビュー）、Aurora PostgreSQL から S3 Tables への自動複製、AWS Ops Agent のコード変更リスク分析の一般提供です。**AWS Ops Agent** 関連はネットワークの専門役（プレビュー）を含めて 7 件、Amazon Aurora 関連は 4 件です。ほかに AWS Cloud WAN のポリシー変更を事前に試せる機能や、Amazon SES が他リージョンの共有 IP から送信できる機能も加わりました。"
 }
