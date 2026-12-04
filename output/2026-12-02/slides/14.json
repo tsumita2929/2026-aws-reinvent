@@ -1,32 +1,31 @@
 {
-  "service": "AWS Cloud WAN",
-  "icon": "aws-cloud-wan",
-  "kind": "新機能",
-  "title": "AWS Cloud WAN でポリシー変更を事前に試せるように",
-  "lead": "Policy Dry Run で、コアネットワークポリシーの変更が**反映前に**経路へどう影響するかを確かめられる。",
+  "service": "AWS Ops Agent",
+  "icon": "aws-devops-agent",
+  "kind": "プレビュー",
+  "title": "AWS Ops Agent にネットワークの専門役が加わる",
+  "lead": "AWS Ops Agent for networking が**プレビュー**に。全アカウント・リージョンのネットワークの疑問に、**検証済みの答え**を数分で返す。",
   "points": [
-    {"head": "何が変わった", "text": "新しいポリシーで生じる経路を現在の経路と比べ、追加・削除・変更・変更なしに分類。重複する経路も知らせる。"},
-    {"head": "うれしい点", "text": "1 つの変更が全体の接続に響くグローバルなネットワークで、設定ミスを障害になる前に見つけられる。"},
-    {"head": "注意", "text": "**読み取り専用**で、転送には影響せずデプロイも止めない。デプロイ可能なポリシーバージョンが対象。"}
+    {"head": "何が変わった", "text": "ネットワークのトポロジーを事前に構築し、数千の VPC にまたがる質問にも速く答える。経路は推測でなく**自動推論**で検証。"},
+    {"head": "聞ける例", "text": "「開発 VPC は本番 VPC から分離されているか」「AWS WAF の WebACL が回避されるおそれはないか」など。"},
+    {"head": "使うには", "text": "AWS Ops Agent コンソールで、Agent Space に Networking specialist を追加する。プレビュー中は無料。"}
   ],
-  "visual": [
-    {"type": "architecture", "grid": [4, 1],
-     "nodes": [
-       {"id": "new", "box": true, "label": "新しい\nポリシーバージョン", "col": 1, "row": 1},
-       {"id": "dry", "box": true, "label": "Policy\nDry Run", "col": 2.5, "row": 1, "badge": "NEW"},
-       {"id": "cur", "box": true, "label": "現在\n有効な経路", "col": 4, "row": 1, "dim": true}
-     ],
-     "edges": [
-       {"from": "new", "to": "dry", "label": "経路を算出", "accent": true},
-       {"from": "cur", "to": "dry", "label": "比較"}
-     ],
-     "caption": "セグメント・network function group・エッジロケーションごとに比較"},
-    {"type": "tiles", "cols": 4, "title": "経路ごとの分類", "items": [
-      {"label": "追加"}, {"label": "削除"}, {"label": "変更"}, {"label": "変更なし"}]}
-  ],
+  "visual": {"type": "compare", "marks": false,
+    "left": {"label": "これまで：その都度調べる",
+      "diagram": {"grid": [3, 1], "nodes": [
+        {"id": "a", "icon": "aws-devops-agent", "label": "AWS\nOps Agent", "col": 1, "row": 1},
+        {"id": "b", "box": true, "label": "API を個別に\n呼んで収集", "col": 3, "row": 1, "dim": true}],
+        "edges": [{"from": "a", "to": "b", "dim": true}]},
+      "items": ["API を個別に呼んで設定を収集", "メトリクス・ログ・CloudTrail の変更と突き合わせ"]},
+    "right": {"label": "これから：ネットワークの専門役",
+      "diagram": {"grid": [3, 1], "nodes": [
+        {"id": "a", "icon": "aws-devops-agent", "label": "AWS\nOps Agent", "col": 1, "row": 1},
+        {"id": "b", "box": true, "label": "事前構築の\nトポロジー", "col": 3, "row": 1, "badge": "NEW"}],
+        "edges": [{"from": "a", "to": "b", "accent": true}]},
+      "items": ["トポロジーを事前に構築", "実際のインシデント由来のランブックを適用", "自動推論で経路を検証"]}},
   "facts": [
-    {"label": "リージョン", "value": "Cloud WAN の全提供リージョン"},
-    {"label": "使い方", "value": "コンソール・CLI・SDK"}
+    {"label": "提供状況", "value": "プレビュー"},
+    {"label": "料金", "value": "プレビュー中は無料"},
+    {"label": "リージョン", "value": "一部のリージョン"}
   ],
-  "note": "AWS Ops Agent for networking を使うとリージョン・アタッチメント・経路の変化をセグメント別に要約でき、Network Agent に質問もできる（スライドでは省略）。料金は発表に記載なし"
+  "note": "対象リージョンは発表本文に列挙なし（リンク先の一覧のみ）。07 番（ドメイン知識の発表）に 10 リージョンの記載があるが、この発表の根拠ではないので書かない"
 }

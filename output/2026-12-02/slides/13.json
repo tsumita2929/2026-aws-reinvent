@@ -1,31 +1,22 @@
 {
   "service": "AWS Ops Agent",
   "icon": "aws-devops-agent",
-  "kind": "プレビュー",
-  "title": "AWS Ops Agent にネットワークの専門役が加わる",
-  "lead": "AWS Ops Agent for networking が**プレビュー**に。全アカウント・リージョンのネットワークの疑問に、**検証済みの答え**を数分で返す。",
+  "kind": "一般提供",
+  "pick": true,
+  "title": "AWS Ops Agent のコード変更リスク分析が一般提供に",
+  "lead": "デプロイ前のコード変更を、本番の**依存関係とトポロジー**をもとに点検。プルリクエストの自動分析もオンにできる。",
   "points": [
-    {"head": "何が変わった", "text": "ネットワークのトポロジーを事前に構築し、数千の VPC にまたがる質問にも速く答える。経路は推測でなく**自動推論**で検証。"},
-    {"head": "聞ける例", "text": "「開発 VPC は本番 VPC から分離されているか」「AWS WAF の WebACL が回避されるおそれはないか」など。"},
-    {"head": "使うには", "text": "AWS Ops Agent コンソールで、Agent Space に Networking specialist を追加する。プレビュー中は無料。"}
+    {"head": "見ること", "text": "監視メトリクスやアラームを壊さないか、IAM・リソースポリシーで動かなくならないか、データフローが失敗しないか。"},
+    {"head": "新しい点", "text": "ブランチごとに深さを設定。速く安い**静的分析**と、より正確な**検証テスト**を `.aws-code-review.yaml` で選ぶ。"},
+    {"head": "注意", "text": "プレビューの release readiness review は本機能に改称。release testing は 2026/12/2 で提供終了。"}
   ],
-  "visual": {"type": "compare", "marks": false,
-    "left": {"label": "これまで：その都度調べる",
-      "diagram": {"grid": [3, 1], "nodes": [
-        {"id": "a", "icon": "aws-devops-agent", "label": "AWS\nOps Agent", "col": 1, "row": 1},
-        {"id": "b", "box": true, "label": "API を個別に\n呼んで収集", "col": 3, "row": 1, "dim": true}],
-        "edges": [{"from": "a", "to": "b", "dim": true}]},
-      "items": ["API を個別に呼んで設定を収集", "メトリクス・ログ・CloudTrail の変更と突き合わせ"]},
-    "right": {"label": "これから：ネットワークの専門役",
-      "diagram": {"grid": [3, 1], "nodes": [
-        {"id": "a", "icon": "aws-devops-agent", "label": "AWS\nOps Agent", "col": 1, "row": 1},
-        {"id": "b", "box": true, "label": "事前構築の\nトポロジー", "col": 3, "row": 1, "badge": "NEW"}],
-        "edges": [{"from": "a", "to": "b", "accent": true}]},
-      "items": ["トポロジーを事前に構築", "実際のインシデント由来のランブックを適用", "自動推論で経路を検証"]}},
+  "visual": {"type": "timeline", "items": [
+    {"when": "2026.12.02", "title": "一般提供", "text": "release testing は提供終了", "now": true},
+    {"when": "〜2027.02.02", "title": "追加料金なし"},
+    {"when": "2027.02.02 以降", "title": "有料化", "text": "静的分析と検証テストを別の明細・別の単価で課金"}
+  ]},
   "facts": [
-    {"label": "提供状況", "value": "プレビュー"},
-    {"label": "料金", "value": "プレビュー中は無料"},
-    {"label": "リージョン", "value": "一部のリージョン"}
-  ],
-  "note": "対象リージョンは発表本文に列挙なし（リンク先の一覧のみ）。07 番（ドメイン知識の発表）に 10 リージョンの記載があるが、この発表の根拠ではないので書かない"
+    {"label": "リージョン", "value": "Ops Agent がある全商用リージョン"},
+    {"label": "料金", "value": "2027/2/2 まで追加料金なし"}
+  ]
 }

@@ -7,7 +7,7 @@
     "2026-12-02T08:00:00+00:00",
     "2026-12-03T08:00:00+00:00"
   ],
-  "count": 15,
+  "count": 16,
   "updates": [
     {
       "no": 1,
@@ -165,6 +165,37 @@
     },
     {
       "no": 7,
+      "guid": "2c0214a01e30500a9187fa68c99129e4f979ae09",
+      "slug": "aws-codedeploy-agent-now-supports-macos",
+      "title_jp": "",
+      "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-codedeploy-agent-now-supports-macos/",
+      "published_utc": "2026-12-02T08:00:00+00:00",
+      "published_local": "2026-12-02 00:00",
+      "title_en": "AWS CodeDeploy agent now supports macOS",
+      "posted_on": "Dec 2, 2026",
+      "body": [
+        "AWS CodeDeploy now supports macOS in CodeDeploy agent version 2.1.2 and later, extending deployment capabilities beyond Linux and Windows. CodeDeploy is a fully managed deployment service that automates software deployments to a variety of compute services: Amazon EC2, on-premises servers, Amazon ECS, and AWS Lambda. Teams building for Apple platforms can now bring their Mac infrastructure into the same automated deployment workflows as the rest of their fleet.",
+        "With macOS support, you can use CodeDeploy to automate application deployments to Mac-based build servers, development machines, and test environments. You can also build unified pipelines across Windows, Linux, and macOS through a single service, maintaining consistent deployment practices across all platforms. The 2.x agent also adds support for Windows Server 2025, RHEL 10, Oracle Linux 8–10, Rocky Linux 9–10, CentOS Stream 9–10, SLES 15, Debian 11–13, Ubuntu Server 24.04–26.04, and ARM (aarch64) architectures.",
+        "These latest CodeDeploy agent versions are available in all commercial AWS Regions, the AWS GovCloud (US) Regions, and the AWS European Sovereign Cloud.",
+        "To get started, visit the AWS CodeDeploy product page and refer to the CodeDeploy agent documentation for installation and configuration instructions. For pricing details, see the AWS CodeDeploy pricing page."
+      ],
+      "links": [
+        {
+          "text": "AWS CodeDeploy product page",
+          "href": "https://aws.amazon.com/codedeploy/"
+        },
+        {
+          "text": "CodeDeploy agent documentation",
+          "href": "https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent.html"
+        },
+        {
+          "text": "AWS CodeDeploy pricing page",
+          "href": "https://aws.amazon.com/codedeploy/pricing/"
+        }
+      ]
+    },
+    {
+      "no": 8,
       "guid": "ec30bf3b97d1ad2c9d1eb7970f46290ff391085d",
       "slug": "aws-ops-agent-adds-domain-expertise",
       "title_jp": "",
@@ -193,7 +224,7 @@
       ]
     },
     {
-      "no": 8,
+      "no": 9,
       "guid": "9eeee8900eedfbcefb00091781a31a4b71ff2c72",
       "slug": "aws-ops-agent-constellations",
       "title_jp": "",
@@ -219,7 +250,7 @@
       ]
     },
     {
-      "no": 9,
+      "no": 10,
       "guid": "02fbfdb52106de552ec55e126a227ff076503bd8",
       "slug": "aws-ops-agent-directed-mitigation-plans",
       "title_jp": "",
@@ -245,7 +276,7 @@
       ]
     },
     {
-      "no": 10,
+      "no": 11,
       "guid": "e48741e65a55c9690e09c1012bf6ada01d70e3d0",
       "slug": "well-architected-optimization",
       "title_jp": "",
@@ -273,7 +304,7 @@
       ]
     },
     {
-      "no": 11,
+      "no": 12,
       "guid": "65652883e00bbcfeb77528277cf772748e6325b7",
       "slug": "aws-ops-agent-finops",
       "title_jp": "",
@@ -300,7 +331,7 @@
       ]
     },
     {
-      "no": 12,
+      "no": 13,
       "guid": "bc24e39c8703a9c15ed357f6ef4d6e457241ec2b",
       "slug": "ops-agent-code-change-analysis",
       "title_jp": "",
@@ -336,7 +367,7 @@
       ]
     },
     {
-      "no": 13,
+      "no": 14,
       "guid": "290cfc47726a9f1f0ce562ef1b96c8fdcc7833fa",
       "slug": "announcing-aws-ops-agent-for-networking-preview",
       "title_jp": "",
@@ -366,7 +397,7 @@
       ]
     },
     {
-      "no": 14,
+      "no": 15,
       "guid": "79ee05ca6b5c4ca8325924efc783b5f70a96d2d6",
       "slug": "aws-cloud-wan-policy-dry-run",
       "title_jp": "",
@@ -388,7 +419,7 @@
       ]
     },
     {
-      "no": 15,
+      "no": 16,
       "guid": "79ee05ca6b5c4ca8325924efc783b5f70a96d2d6",
       "slug": "announcing-AWS-ops-agent-for-networking-preview",
       "title_jp": "",

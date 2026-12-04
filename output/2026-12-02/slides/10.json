@@ -1,31 +1,20 @@
 {
   "service": "AWS Ops Agent",
   "icon": "aws-devops-agent",
-  "kind": "機能強化",
-  "title": "Ops Agent が Well-Architected optimization と連携",
-  "lead": "AWS Support の Well-Architected optimization で、**コスト・セキュリティ・回復性・性能**の推奨事項を出す。",
+  "kind": "新機能",
+  "title": "AWS Ops Agent が緩和策の実行まで案内",
+  "lead": "「directed mitigation plans」で、根本原因の特定から**解決まで**を、人が**承認しながら**速く進められる。",
   "points": [
-    {"head": "何が変わった", "text": "事業目標・影響・手間で推奨を優先付けし、対応できる修正は **SSM ランブック**で自動化できる。"},
-    {"head": "IaC にも", "text": "CloudFormation・Terraform・CDK のファイルをアップロードすると、IaC への具体的な推奨が得られる。"},
-    {"head": "注意", "text": "Business+・Enterprise・Unified Operations のサポートプランでは追加料金なしで含まれる。"}
+    {"head": "何が変わった", "text": "エージェントに許す操作を定義し、実行前に人が承認する。各手順は進行に合わせて表示される。"},
+    {"head": "うれしい点", "text": "実行前に安全か確かめ、実行後に解決したかを確認。監督を手放さずに緩和までの時間を縮める。"},
+    {"head": "リージョン", "text": "AWS Ops Agent の対応リージョン（supported Regions table を参照）。"}
   ],
-  "visual": {"type": "architecture", "grid": [4, 2],
-    "nodes": [
-      {"id": "iac", "box": true, "label": "CloudFormation /\nTerraform / CDK", "col": 1, "row": 1},
-      {"id": "oa", "icon": "aws-devops-agent", "label": "AWS Ops Agent", "col": 2, "row": 1},
-      {"id": "wa", "box": true, "label": "Well-Architected\noptimization", "col": 3, "row": 1, "highlight": true},
-      {"id": "rec", "box": true, "label": "優先度付きの\n推奨事項", "col": 4, "row": 1},
-      {"id": "ssm", "icon": "systems manager", "label": "SSM ランブック", "col": 4, "row": 2}
-    ],
-    "edges": [
-      {"from": "iac", "to": "oa"},
-      {"from": "oa", "to": "wa", "dir": "both", "accent": true},
-      {"from": "wa", "to": "rec"},
-      {"from": "rec", "to": "ssm", "label": "自動修正"}
-    ],
-    "caption": "評価はオンデマンドまたはスケジュールで更新。レポートを書き出して共有できる"},
+  "visual": {"type": "steps", "items": [
+    {"title": "取れる操作を定義", "text": "エージェントに許す操作を決める"},
+    {"title": "操作を承認", "text": "人が承認。エージェントも安全性を確認"},
+    {"title": "実行と確認", "text": "実行後に問題の解決を確かめる"}
+  ]},
   "facts": [
-    {"label": "料金", "value": "対象サポートプランで追加料金なし"},
-    {"label": "リージョン", "value": "AWS Ops Agent の対応リージョン"}
+    {"label": "旧名称", "value": "AWS DevOps Agent"}
   ]
 }

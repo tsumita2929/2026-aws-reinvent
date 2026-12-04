@@ -1,4 +1,4 @@
-# AWS アップデート 2026-12-02（PT）  15 件
+# AWS アップデート 2026-12-02（PT）  16 件
 
 取得元: 公開 RSS
 
@@ -104,7 +104,26 @@ Database branching is available in preview for Aurora PostgreSQL versions 17 and
 関連リンク:
 - [Aurora User Guide.](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching.html)
 
-## 07. AWS Ops Agent adds expertise for networking, AI, FinOps, and architecture
+## 07. AWS CodeDeploy agent now supports macOS
+
+- 機械翻訳の見出し: （なし）
+- 公開: 2026-12-02 00:00（PT）
+- 出典: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-codedeploy-agent-now-supports-macos/
+
+AWS CodeDeploy now supports macOS in CodeDeploy agent version 2.1.2 and later, extending deployment capabilities beyond Linux and Windows. CodeDeploy is a fully managed deployment service that automates software deployments to a variety of compute services: Amazon EC2, on-premises servers, Amazon ECS, and AWS Lambda. Teams building for Apple platforms can now bring their Mac infrastructure into the same automated deployment workflows as the rest of their fleet.
+
+With macOS support, you can use CodeDeploy to automate application deployments to Mac-based build servers, development machines, and test environments. You can also build unified pipelines across Windows, Linux, and macOS through a single service, maintaining consistent deployment practices across all platforms. The 2.x agent also adds support for Windows Server 2025, RHEL 10, Oracle Linux 8–10, Rocky Linux 9–10, CentOS Stream 9–10, SLES 15, Debian 11–13, Ubuntu Server 24.04–26.04, and ARM (aarch64) architectures.
+
+These latest CodeDeploy agent versions are available in all commercial AWS Regions, the AWS GovCloud (US) Regions, and the AWS European Sovereign Cloud.
+
+To get started, visit the AWS CodeDeploy product page and refer to the CodeDeploy agent documentation for installation and configuration instructions. For pricing details, see the AWS CodeDeploy pricing page.
+
+関連リンク:
+- [AWS CodeDeploy product page](https://aws.amazon.com/codedeploy/)
+- [CodeDeploy agent documentation](https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent.html)
+- [AWS CodeDeploy pricing page](https://aws.amazon.com/codedeploy/pricing/)
+
+## 08. AWS Ops Agent adds expertise for networking, AI, FinOps, and architecture
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 00:00（PT）
@@ -126,7 +145,7 @@ To get started, turn on these capabilities in your Agent Space, or download the 
 - [AWS Ops Agent Tools repository.](https://aws.github.io/tools-for-devops-agent/)
 - [release history](https://docs.aws.amazon.com/devopsagent/latest/userguide/whats-new.html)
 
-## 08. AWS Ops Agent adds constellations for cross-team incident response
+## 09. AWS Ops Agent adds constellations for cross-team incident response
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 00:00（PT）
@@ -142,7 +161,7 @@ See the latest AWS Ops Agent features on the release history page. For the list 
 - [release history](https://docs.aws.amazon.com/devopsagent/latest/userguide/whats-new.html)
 - [supported Regions table](https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent-supported-regions.html)
 
-## 09. AWS Ops Agent adds directed mitigation plans to speed up incident response
+## 10. AWS Ops Agent adds directed mitigation plans to speed up incident response
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 00:00（PT）
@@ -158,7 +177,7 @@ See all the latest AWS Ops Agent features on the release history page. For the l
 - [release history](https://docs.aws.amazon.com/devopsagent/latest/userguide/whats-new.html)
 - [supported Regions table](https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent-supported-regions.html)
 
-## 10. AWS Ops Agent integrates with Well-Architected optimization
+## 11. AWS Ops Agent integrates with Well-Architected optimization
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 00:00（PT）
@@ -178,7 +197,7 @@ Get started here.
 - [supported Regions table](https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent-supported-regions.html?refid=77f1fbea-4ad5-4c1d-b16e-e5634ca5086e)
 - [here](https://us-east-1.console.aws.amazon.com/wellarchitected/home?region=us-east-1#/)
 
-## 11. AWS Ops Agent for FinOps (Preview. Formerly known as AWS FinOps Agent) now works across your AWS Organization
+## 12. AWS Ops Agent for FinOps (Preview. Formerly known as AWS FinOps Agent) now works across your AWS Organization
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 00:24（PT）
@@ -196,7 +215,7 @@ AWS Ops Agent for FinOps is available in preview in US East (N. Virginia). To ge
 - [site](https://aws.amazon.com/finops-agent/)
 - [documentation](https://docs.aws.amazon.com/finops-agent/)
 
-## 12. AWS Ops Agent code change risk analysis is now generally available
+## 13. AWS Ops Agent code change risk analysis is now generally available
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 08:00（PT）
@@ -218,7 +237,7 @@ Code change risk analysis is available in all commercial AWS Regions where AWS O
 - [pricing page](https://aws.amazon.com/devops-agent/pricing/)
 - [User Guide](https://docs.aws.amazon.com/devopsagent/latest/userguide/working-with-devops-agent-code-change-risk-analysis-index.html)
 
-## 13. Simplify your network operations with AWS Ops Agent for networking, now available in preview
+## 14. Simplify your network operations with AWS Ops Agent for networking, now available in preview
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 07:00（PT）
@@ -242,7 +261,7 @@ AWS Ops Agent for networking is available in preview at no charge in select AWS 
 - [AWS Regions](https://docs.aws.amazon.com/network-manager/latest/ops-agent-networking/ops-agent-networking-supported-regions.html)
 - [console](https://us-east-1.console.aws.amazon.com/aidevops/home?region=us-east-1)
 
-## 14. AWS Cloud WAN now supports Policy Dry Run
+## 15. AWS Cloud WAN now supports Policy Dry Run
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 12:00（PT）
@@ -257,7 +276,7 @@ AWS Cloud WAN Policy Dry Run is available in all AWS Regions where AWS Cloud WAN
 関連リンク:
 - [AWS Cloud WAN User Guide](https://docs.aws.amazon.com/network-manager/latest/cloudwan/what-is-cloudwan.html#cloudwan-policy-dry-run-impact-summary)
 
-## 15. AWS Cloud WAN now supports Policy Dry Run
+## 16. AWS Cloud WAN now supports Policy Dry Run
 
 - 機械翻訳の見出し: （なし）
 - 公開: 2026-12-02 04:00（PT）

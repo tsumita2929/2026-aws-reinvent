@@ -1,24 +1,36 @@
 {
-  "service": "AWS Ops Agent",
-  "icon": "aws-devops-agent",
+  "service": "AWS CodeDeploy",
+  "icon": "codedeploy",
   "kind": "機能強化",
-  "title": "AWS Ops Agent がネットワーク・AI・FinOps・設計に強く",
-  "lead": "旧 AWS DevOps Agent。4 つの専門知識を、**チャット・調査・改善**の中で別ツールや設定なしに使える。",
+  "title": "CodeDeploy エージェントが macOS に対応",
+  "lead": "エージェント **2.1.2 以降**で macOS へのデプロイを自動化。Linux・Windows・macOS を **1 つのサービス**でそろえて扱える。",
   "points": [
-    {"head": "AI 運用", "text": "**3 万件超**の実際のサポート事例から作ったスキルで、Bedrock・AgentCore・SageMaker の構成や権限、トークン消費を点検。"},
-    {"head": "その他", "text": "ネットワーク（プレビュー）は自動推論で疎通を調査。FinOps（プレビュー）は Organizations 全体のコストに対応。"},
-    {"head": "使うには", "text": "Agent Space で機能をオンにする。AI 運用のスキルは AWS Ops Agent Tools リポジトリからも入手できる。"}
+    {"head": "何が変わった", "text": "これまでの Linux と Windows に加え、macOS でも CodeDeploy エージェントが動くように。"},
+    {"head": "うれしい点", "text": "Mac のビルドサーバー・開発機・テスト環境を、他の環境と同じ自動デプロイの流れに組み込める。"},
+    {"head": "ほかの対応", "text": "2.x のエージェントは Windows Server 2025、RHEL 10、Rocky Linux 9–10、SLES 15、ARM（aarch64）などにも対応。"}
   ],
-  "visual": {"type": "table", "head": ["分野", "状態", "リージョン"],
-    "rows": [
-      ["ネットワーク", "プレビュー", "東京など 10 リージョン"],
-      ["AI ワークロード運用", "発表に記載なし", "発表に記載なし"],
-      ["FinOps", "プレビュー", "バージニア北部"],
-      ["アーキテクチャ", "提供中", "全商用リージョン"]
-    ],
-    "caption": "アーキテクチャは Well-Architected optimization との連携"},
+  "visual": [
+    {"type": "architecture", "grid": [4, 1],
+     "nodes": [
+       {"id": "cd", "icon": "codedeploy", "label": "AWS\nCodeDeploy", "col": 1, "row": 1},
+       {"id": "agent", "box": true, "label": "エージェント\n2.1.2 以降", "col": 2.5, "row": 1},
+       {"id": "mac", "icon": "server", "label": "Mac の\nビルドサーバーなど", "col": 4, "row": 1, "badge": "NEW"}
+     ],
+     "edges": [
+       {"from": "cd", "to": "agent", "label": "デプロイ"},
+       {"from": "agent", "to": "mac", "accent": true}
+     ]},
+    {"type": "tiles", "cols": 3, "title": "2.x エージェントの対応 OS（一部）", "items": [
+      {"label": "macOS", "highlight": true},
+      {"label": "Windows Server 2025"},
+      {"label": "RHEL 10"},
+      {"label": "Ubuntu Server", "note": "24.04–26.04"},
+      {"label": "Debian", "note": "11–13"},
+      {"label": "Oracle Linux", "note": "8–10"}
+    ]}
+  ],
   "facts": [
-    {"label": "旧名称", "value": "AWS DevOps Agent"}
-  ],
-  "note": "AI ワークロード運用のリージョンと提供状況は原文に記載なし"
+    {"label": "対象", "value": "エージェント 2.1.2 以降"},
+    {"label": "リージョン", "value": "全商用・GovCloud (US)・European Sovereign Cloud"}
+  ]
 }
