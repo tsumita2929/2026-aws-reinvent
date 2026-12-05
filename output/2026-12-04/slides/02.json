@@ -1,0 +1,35 @@
+{
+  "service": "AWS Interconnect - last mile",
+  "icon": null,
+  "category": "Networking-Content-Delivery",
+  "kind": "一般提供",
+  "title": "Interconnect - last mile が Megaport で一般提供に",
+  "lead": "Megaport の **31 か国・1,200 か所以上**のデータセンターから、マネージドな専用接続で AWS につなげる。",
+  "points": [
+    {"head": "何が変わった", "text": "10 月にプレビューだった Megaport 対応が一般提供に。Lumen、AT&T と同じ操作で使える（Equinix はプレビュー）。"},
+    {"head": "うれしい点", "text": "クロスコネクトの手配やルーターの設定が不要。既定で物理的に異なる 2 拠点・**4 本の冗長リンク**、MACsec 暗号化付き。"},
+    {"head": "使うには", "text": "コンソール、Megaport のポータル、AWS CLI、AWS Interconnect API で作成。帯域は 1〜100 Gbps を随時変更できる。"}
+  ],
+  "visual": [
+    {"type": "metrics", "items": [
+      {"value": "1,200+", "label": "対応データセンター", "note": "31 か国"},
+      {"value": "99.99%", "label": "可用性 SLA", "note": "Direct Connect ポートまで"},
+      {"value": "100Gbps", "from": "1Gbps", "label": "帯域", "note": "コンソールで随時変更"}
+    ]},
+    {"type": "architecture", "grid": [3, 1],
+     "nodes": [
+       {"id": "dc", "icon": "office", "label": "データセンター・\n拠点", "col": 1, "row": 1},
+       {"id": "mp", "box": true, "label": "Megaport", "col": 2, "row": 1, "badge": "GA"},
+       {"id": "dx", "icon": "aws-direct-connect", "label": "AWS Direct\nConnect", "col": 3, "row": 1}
+     ],
+     "edges": [
+       {"from": "dc", "to": "mp", "dir": "both", "label": "接続"},
+       {"from": "mp", "to": "dx", "dir": "both", "label": "MACsec", "accent": true}
+     ],
+     "caption": "既定で物理的に異なる 2 拠点・4 本の冗長リンクで構成"}
+  ],
+  "facts": [
+    {"label": "提供状況", "value": "一般提供"},
+    {"label": "経由するメトロ", "value": "サンノゼ・バージニア北部"}
+  ]
+}

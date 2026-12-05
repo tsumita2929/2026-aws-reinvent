@@ -6,7 +6,7 @@
   "start": "2026-11-30",
   "end": "2026-12-04"
  },
- "updated_at": "2026-12-05T09:57+09:00",
+ "updated_at": "2026-12-06T06:02+09:00",
  "updates": [
   {
    "day": "2026-11-24",
@@ -1427,6 +1427,18 @@
   {
    "day": "2026-12-04",
    "no": 1,
+   "service": "Amazon Bedrock",
+   "kind": "モデル追加",
+   "title": "Z.ai の GLM 5.4 が Amazon Bedrock で一般提供に",
+   "lead": "Z.ai の最新フラッグシップモデル。1M トークンのコンテキストと最大 128K の出力トークンに対応する。",
+   "title_en": "GLM 5.4 by Z.ai is now generally available on Amazon Bedrock",
+   "pick": false,
+   "cat": "AI / 機械学習",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/"
+  },
+  {
+   "day": "2026-12-04",
+   "no": 2,
    "service": "AWS Interconnect - last mile",
    "kind": "一般提供",
    "title": "Interconnect - last mile が Megaport で一般提供に",

@@ -1,4 +1,4 @@
 {
-  "headline": "AWS Interconnect - last mile が Megaport で一般提供、これまでに 1 件",
-  "summary": "これまでの発表は 1 件です。**AWS Interconnect - last mile** が Megaport で一般提供になり、31 か国・1,200 か所以上のデータセンターから、クロスコネクトの手配やルーターの設定なしで AWS に接続できるようになりました。接続は既定で **4 本の冗長リンク**で構成され、MACsec で暗号化されます。"
+  "headline": "Interconnect - last mile の Megaport 対応と Bedrock の GLM 5.4、これまでに 2 件",
+  "summary": "これまでの発表は 2 件です。**AWS Interconnect - last mile** が Megaport で一般提供になり、31 か国・1,200 か所以上のデータセンターから、クロスコネクトの手配やルーターの設定なしで AWS に接続できるようになりました。Amazon Bedrock では、1M トークンのコンテキストに対応する Z.ai の **GLM 5.4** が一般提供になりました。"
 }
