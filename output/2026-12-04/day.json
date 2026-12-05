@@ -1,0 +1,4 @@
+{
+  "headline": "AWS Interconnect - last mile が Megaport で一般提供、これまでに 1 件",
+  "summary": "これまでの発表は 1 件です。**AWS Interconnect - last mile** が Megaport で一般提供になり、31 か国・1,200 か所以上のデータセンターから、クロスコネクトの手配やルーターの設定なしで AWS に接続できるようになりました。接続は既定で **4 本の冗長リンク**で構成され、MACsec で暗号化されます。"
+}

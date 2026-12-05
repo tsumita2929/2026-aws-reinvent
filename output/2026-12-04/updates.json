@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-04",
+  "tz": "America/Los_Angeles",
+  "tz_label": "PT",
+  "source": "rss",
+  "window_utc": [
+    "2026-12-04T08:00:00+00:00",
+    "2026-12-05T08:00:00+00:00"
+  ],
+  "count": 1,
+  "updates": [
+    {
+      "no": 1,
+      "guid": "406ce1a17c58d534fa0930de891778fa9fe4df2e",
+      "slug": "interconnect-last-mile-ga-megaport",
+      "title_jp": "",
+      "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/",
+      "published_utc": "2026-12-04T22:55:00+00:00",
+      "published_local": "2026-12-04 14:55",
+      "title_en": "AWS Interconnect - last mile is now generally available with Megaport",
+      "posted_on": "Dec 4, 2026",
+      "body": [
+        "Today, AWS announced the general availability of AWS Interconnect - last mile with Megaport. You can now connect your data center, branch office, or colocation facility to AWS through Megaport's network of more than 1,200 enabled data centers across 31 countries.",
+        "AWS Interconnect - last mile gives you managed, private, resilient connections to AWS, so you don't have to order cross-connects or configure routers. Every connection is provisioned by default across two physically diverse locations with four redundant links. It is backed by a 99.99% availability SLA up to the Direct Connect port, with zero downtime maintenance. Traffic between AWS and partner edge devices is encrypted with MACsec by default. You can scale bandwidth from 1 Gbps to 100 Gbps on demand in the AWS Management Console.",
+        "In October, Megaport launched support for AWS Interconnect - last mile in preview and adopted the open specification that powers the service. With today's GA launch, you get the same consistent, simple experience across Lumen, AT&T, and Megaport, with Equinix available in preview.",
+        "Interconnect - last mile connections with Megaport are available through the San Jose and Northern Virginia metros. You can create connections from the AWS Management Console or the Megaport portal, or using AWS CLI, or AWS Interconnect API. For pricing, see AWS Interconnect - last mile pricing. To learn more, see the AWS Interconnect - last mile documentation."
+      ],
+      "links": [
+        {
+          "text": "AWS CLI",
+          "href": "https://docs.aws.amazon.com/cli/latest/reference/interconnect/"
+        },
+        {
+          "text": "AWS Interconnect API",
+          "href": "https://docs.aws.amazon.com/pdfs/interconnect/latest/api/interconnect-api.pdf"
+        },
+        {
+          "text": "AWS Interconnect - last mile pricing",
+          "href": "https://aws.amazon.com/interconnect/lastmile/pricing/"
+        },
+        {
+          "text": "AWS Interconnect - last mile documentation",
+          "href": "https://docs.aws.amazon.com/interconnect/latest/userguide/what-is-interconnect.html"
+        }
+      ]
+    }
+  ]
+}

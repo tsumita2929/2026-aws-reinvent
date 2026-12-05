@@ -6,7 +6,7 @@
   "start": "2026-11-30",
   "end": "2026-12-04"
  },
- "updated_at": "2026-12-05T04:54+09:00",
+ "updated_at": "2026-12-05T09:57+09:00",
  "updates": [
   {
    "day": "2026-11-24",
@@ -1423,6 +1423,18 @@
    "pick": false,
    "cat": "ネットワーク / CDN",
    "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cloud-wan-policy-dry-run/"
+  },
+  {
+   "day": "2026-12-04",
+   "no": 1,
+   "service": "AWS Interconnect - last mile",
+   "kind": "一般提供",
+   "title": "Interconnect - last mile が Megaport で一般提供に",
+   "lead": "Megaport の 31 か国・1,200 か所以上のデータセンターから、マネージドな専用接続で AWS につなげる。",
+   "title_en": "AWS Interconnect - last mile is now generally available with Megaport",
+   "pick": false,
+   "cat": "ネットワーク / CDN",
+   "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/"
   }
  ]
 }
